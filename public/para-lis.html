@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Lis</title>
+<style>
+:root{color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:#070516;color:#fff;font-family:Georgia,serif;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.abajo{position:absolute;left:16px;right:16px;bottom:6%;text-align:center;pointer-events:none}
+p{font-size:1.15rem;line-height:1.5;margin:0 auto 16px;max-width:400px;min-height:3.4em;text-shadow:0 0 12px #000}
+button{pointer-events:auto;font:inherit;border:1px solid #ffb6d5;border-radius:40px;padding:13px 32px;background:rgba(255,120,180,.18);color:#fff;cursor:pointer;box-shadow:0 0 22px rgba(255,110,180,.55)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="abajo">
+  <p id="m" aria-live="polite">Hay unas luces que quieren decirte algo ✨</p>
+  <button id="b">Tocar la magia</button>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),m=document.getElementById('m'),b=document.getElementById('b');
+const N=1800;let W,H,paso=0,dedo=null,chispas=[];
+const escenas=[
+ [null,'Hay unas luces que quieren decirte algo ✨','Tocar la magia'],
+ [g=>texto(g,'Hola',130),'Pasa el dedo sobre las luces 👆','Seguir'],
+ [g=>texto(g,'Lis',170),'Sí, esto lo hicieron solo para ti.','Seguir'],
+ [paraguas,'Por si hoy también te agarra la lluvia.','Seguir'],
+ [flor,'Una flor que no se marchita.','Falta una'],
+ [carita,'Ojalá te haya sacado una sonrisa 😊','Ver otra vez']
+];
+function texto(g,t,s){g.font=`italic bold ${s}px Georgia`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,200,200,370)}
+function paraguas(g){g.beginPath();g.arc(200,200,150,Math.PI,0);for(let i=0;i<4;i++)g.arc(312.5-i*75,200,37.5,0,Math.PI,true);g.fill();g.lineWidth=14;g.beginPath();g.moveTo(200,180);g.lineTo(200,320);g.arc(175,320,25,0,Math.PI);g.stroke()}
+function flor(g){for(let i=0;i<6;i++){g.beginPath();g.ellipse(200+Math.cos(i*1.047)*68,145+Math.sin(i*1.047)*68,55,34,i*1.047,0,7);g.fill()}g.globalCompositeOperation='destination-out';g.beginPath();g.arc(200,145,42,0,7);g.fill();g.globalCompositeOperation='source-over';g.beginPath();g.arc(200,145,28,0,7);g.fill();g.fillRect(193,260,14,130);g.beginPath();g.ellipse(240,325,45,18,-.6,0,7);g.fill()}
+function carita(g){g.lineWidth=20;g.lineCap='round';g.beginPath();g.arc(200,200,150,0,7);g.stroke();for(const px of[145,255]){g.beginPath();g.arc(px,155,22,0,7);g.fill()}g.beginPath();g.arc(200,205,85,.35,2.8);g.stroke()}
+const luces=Array.from({length:N},()=>({x:0,y:0,vx:0,vy:0,tx:null,ty:0,f:Math.random()*7,h:290+Math.random()*90}));
+function formar(){
+ const d=escenas[paso][0];
+ if(!d){for(const p of luces)p.tx=null;return}
+ const o=document.createElement('canvas');o.width=o.height=400;const g=o.getContext('2d');g.fillStyle=g.strokeStyle='#fff';d(g);
+ const data=g.getImageData(0,0,400,400).data,pts=[];
+ for(let y=0;y<400;y+=3)for(let X=0;X<400;X+=3)if(data[(y*400+X)*4+3]>128)pts.push([X,y]);
+ pts.sort(()=>Math.random()-.5);
+ const e=Math.min(W*.94,H*.6)/400;
+ luces.forEach((p,i)=>{const q=pts[i%pts.length];p.tx=W/2+(q[0]-200)*e;p.ty=H*.38+(q[1]-200)*e});
+}
+function medir(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);formar()}
+medir();addEventListener('resize',medir);
+for(const p of luces){p.x=Math.random()*W;p.y=Math.random()*H}
+function estallar(px,py){const h=Math.random()*360;for(let i=0;i<70;i++){const a=Math.random()*7,v=Math.random()*5;chispas.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,a:1,h})}}
+b.onclick=()=>{paso=(paso+1)%escenas.length;
+ for(const p of luces){p.vx+=(Math.random()-.5)*22;p.vy+=(Math.random()-.5)*22}
+ formar();m.textContent=escenas[paso][1];b.textContent=escenas[paso][2];estallar(W/2,H*.38)};
+c.onpointerdown=e=>{dedo=[e.offsetX,e.offsetY];estallar(...dedo)};
+c.onpointermove=e=>{dedo=[e.offsetX,e.offsetY]};
+c.onpointerup=c.onpointerleave=c.onpointercancel=()=>dedo=null;
+let t=0;
+function dibujar(){t++;
+ x.globalCompositeOperation='source-over';x.fillStyle='rgba(7,5,22,.3)';x.fillRect(0,0,W,H);
+ x.globalCompositeOperation='lighter';
+ for(const p of luces){
+  if(p.tx===null){p.vx+=Math.sin(t/90+p.f)*.025;p.vy+=Math.cos(t/110+p.f*2)*.025;p.vx*=.97;p.vy*=.97}
+  else{p.vx+=(p.tx-p.x)*.012;p.vy+=(p.ty-p.y)*.012;p.vx*=.87;p.vy*=.87}
+  if(dedo){const dx=p.x-dedo[0],dy=p.y-dedo[1],q=dx*dx+dy*dy;if(q<4900&&q>1){const k=(4900-q)/4900*3/Math.sqrt(q);p.vx+=dx*k;p.vy+=dy*k}}
+  p.x+=p.vx;p.y+=p.vy;
+  if(p.tx===null){p.x=(p.x+W)%W;p.y=(p.y+H)%H}
+  x.fillStyle=`hsl(${p.h},100%,${62+Math.sin(t/15+p.f)*18}%)`;x.fillRect(p.x,p.y,2.2,2.2)}
+ if(paso===5&&t%35===0)estallar(Math.random()*W,Math.random()*H*.6);
+ chispas=chispas.filter(s=>s.a>0);
+ for(const s of chispas){s.x+=s.vx;s.y+=s.vy;s.vy+=.04;s.a-=.014;x.fillStyle=`hsla(${s.h},100%,70%,${s.a})`;x.fillRect(s.x,s.y,3,3)}
+ requestAnimationFrame(dibujar)
+}
+dibujar();
+</script>
+</body>
+</html>
