@@ -12,10 +12,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .abajo{position:absolute;left:16px;right:16px;bottom:6%;text-align:center;pointer-events:none}
 p{font-size:1.15rem;line-height:1.5;margin:0 auto 16px;max-width:400px;min-height:3.4em;text-shadow:0 0 12px #000}
 button{pointer-events:auto;font:inherit;border:1px solid #ffb6d5;border-radius:40px;padding:13px 32px;background:rgba(255,120,180,.18);color:#fff;cursor:pointer;box-shadow:0 0 22px rgba(255,110,180,.55)}
+#s{position:absolute;right:16px;bottom:calc(100% - 52px);padding:8px 12px;z-index:2;top:12px;bottom:auto}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<button id="s" aria-label="Activar o silenciar música">🔊</button>
 <div class="abajo">
   <p id="m" aria-live="polite">Hay unas luces que quieren decirte algo ✨</p>
   <button id="b">Tocar la magia</button>
@@ -25,15 +27,25 @@ const c=document.getElementById('c'),x=c.getContext('2d'),m=document.getElementB
 const N=1800;let W,H,paso=0,dedo=null,chispas=[];
 const escenas=[
  [null,'Hay unas luces que quieren decirte algo ✨','Tocar la magia'],
- [g=>texto(g,'Hola',130),'Pasa el dedo sobre las luces 👆','Seguir'],
+ [g=>texto(g,'Hola',130),'Pasa el dedo sobre las luces. Si ves una estrella fugaz, tócala 🌟','Seguir'],
  [g=>texto(g,'Lis',170),'Sí, esto lo hicieron solo para ti.','Seguir'],
  [paraguas,'Por si hoy también te agarra la lluvia.','Seguir'],
- [flor,'Una flor que no se marchita.','Falta una'],
+ [flor,'Una flor que no se marchita.','Seguir'],
+ [gato,'Mis gatitos también te mandan saludos 🐱','Seguir'],
+ [sopa,'Una sopita calientita queda pendiente 🍲','Seguir'],
+ [olas,'Y las clases de nado también 🌊','Seguir'],
+ [ruta,'De Lima a Cajamarca, las risas llegan igual.','Falta una'],
  [carita,'Ojalá te haya sacado una sonrisa 😊','Ver otra vez']
 ];
 function texto(g,t,s){g.font=`italic bold ${s}px Georgia`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,200,200,370)}
 function paraguas(g){g.beginPath();g.arc(200,200,150,Math.PI,0);for(let i=0;i<4;i++)g.arc(312.5-i*75,200,37.5,0,Math.PI,true);g.fill();g.lineWidth=14;g.beginPath();g.moveTo(200,180);g.lineTo(200,320);g.arc(175,320,25,0,Math.PI);g.stroke()}
 function flor(g){for(let i=0;i<6;i++){g.beginPath();g.ellipse(200+Math.cos(i*1.047)*68,145+Math.sin(i*1.047)*68,55,34,i*1.047,0,7);g.fill()}g.globalCompositeOperation='destination-out';g.beginPath();g.arc(200,145,42,0,7);g.fill();g.globalCompositeOperation='source-over';g.beginPath();g.arc(200,145,28,0,7);g.fill();g.fillRect(193,260,14,130);g.beginPath();g.ellipse(240,325,45,18,-.6,0,7);g.fill()}
+function elipse(g,a,b,r,s,rot=0){g.beginPath();g.ellipse(a,b,r,s,rot,0,7);g.fill()}
+function tri(g,p){g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[2],p[3]);g.lineTo(p[4],p[5]);g.fill()}
+function gato(g){elipse(g,200,220,125,105);tri(g,[85,185,95,55,180,125]);tri(g,[315,185,305,55,220,125]);g.globalCompositeOperation='destination-out';elipse(g,152,200,20,28);elipse(g,248,200,20,28);tri(g,[185,245,215,245,200,262]);g.lineWidth=6;for(const l of[-1,1])for(const d of[-18,8,34]){g.beginPath();g.moveTo(200+l*35,265);g.lineTo(200+l*120,260+d);g.stroke()}g.globalCompositeOperation='source-over'}
+function sopa(g){g.beginPath();g.arc(200,215,145,0,Math.PI);g.fill();g.fillRect(40,200,320,18);g.fillRect(145,355,110,20);g.lineWidth=16;g.lineCap='round';for(const a of[130,200,270]){g.beginPath();g.moveTo(a,175);g.bezierCurveTo(a-45,135,a+45,105,a,55);g.stroke()}}
+function olas(g){elipse(g,200,95,58,58);g.lineWidth=22;g.lineCap='round';for(const y of[215,275,335]){g.beginPath();g.moveTo(35,y);for(let a=35;a<360;a+=65){g.quadraticCurveTo(a+16,y-34,a+32,y);g.quadraticCurveTo(a+49,y+34,a+65,y)}g.stroke()}}
+function ruta(g){elipse(g,70,300,24,24);elipse(g,330,120,24,24);g.lineWidth=9;g.setLineDash([16,16]);g.beginPath();g.moveTo(70,300);g.quadraticCurveTo(120,70,330,120);g.stroke();g.setLineDash([]);g.font='italic bold 44px Georgia';g.textAlign='center';g.fillText('Lima',80,365);g.fillText('Cajamarca',270,185)}
 function carita(g){g.lineWidth=20;g.lineCap='round';g.beginPath();g.arc(200,200,150,0,7);g.stroke();for(const px of[145,255]){g.beginPath();g.arc(px,155,22,0,7);g.fill()}g.beginPath();g.arc(200,205,85,.35,2.8);g.stroke()}
 const luces=Array.from({length:N},()=>({x:0,y:0,vx:0,vy:0,tx:null,ty:0,f:Math.random()*7,h:290+Math.random()*90}));
 function formar(){
@@ -50,10 +62,21 @@ function medir(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.cli
 medir();addEventListener('resize',medir);
 for(const p of luces){p.x=Math.random()*W;p.y=Math.random()*H}
 function estallar(px,py){const h=Math.random()*360;for(let i=0;i<70;i++){const a=Math.random()*7,v=Math.random()*5;chispas.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,a:1,h})}}
-b.onclick=()=>{paso=(paso+1)%escenas.length;
+let audio,nota=0;
+function sonar(){if(audio){audio.resume();return}
+ try{audio=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+ const mel=[523,659,784,988,880,784,659,587,698,880,1047,880,784,659,587,659];
+ setInterval(()=>{if(!audio||mudo||document.hidden)return;tono(mel[nota%16],.05,1.6);if(nota%4===0)tono(mel[nota%16]/4,.04,2.4);nota++},480)}
+function tono(f,v,d){if(!audio||mudo)return;const o=audio.createOscillator(),g=audio.createGain(),n=audio.currentTime;o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.03);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(audio.destination);o.start(n);o.stop(n+d)}
+let mudo=false,fugaz=null,deseos=0;
+const s_=document.getElementById('s');
+s_.onclick=()=>{mudo=!mudo;s_.textContent=mudo?'🔇':'🔊';if(!mudo)sonar()};
+const frases=['Deseo concedido: que hoy te rías mucho ✨','Otro deseo: que no te agarre la lluvia ☔','Deseo extra: que sueñes bonito 🌙'];
+function atrapar(px,py){if(fugaz&&Math.hypot(px-fugaz.x,py-fugaz.y)<60){estallar(fugaz.x,fugaz.y);estallar(fugaz.x,fugaz.y);m.textContent=frases[deseos++%3];tono(1319,.12,1.2);tono(1568,.1,1.5);fugaz=null}}
+b.onclick=()=>{sonar();paso=(paso+1)%escenas.length;
  for(const p of luces){p.vx+=(Math.random()-.5)*22;p.vy+=(Math.random()-.5)*22}
  formar();m.textContent=escenas[paso][1];b.textContent=escenas[paso][2];estallar(W/2,H*.38)};
-c.onpointerdown=e=>{dedo=[e.offsetX,e.offsetY];estallar(...dedo)};
+c.onpointerdown=e=>{dedo=[e.offsetX,e.offsetY];estallar(...dedo);atrapar(...dedo)};
 c.onpointermove=e=>{dedo=[e.offsetX,e.offsetY]};
 c.onpointerup=c.onpointerleave=c.onpointercancel=()=>dedo=null;
 let t=0;
@@ -67,7 +90,9 @@ function dibujar(){t++;
   p.x+=p.vx;p.y+=p.vy;
   if(p.tx===null){p.x=(p.x+W)%W;p.y=(p.y+H)%H}
   x.fillStyle=`hsl(${p.h},100%,${62+Math.sin(t/15+p.f)*18}%)`;x.fillRect(p.x,p.y,2.2,2.2)}
- if(paso===5&&t%35===0)estallar(Math.random()*W,Math.random()*H*.6);
+ if(paso===escenas.length-1&&t%35===0)estallar(Math.random()*W,Math.random()*H*.6);
+ if(!fugaz&&paso>0&&t%420===200)fugaz={x:-20,y:H*(.04+Math.random()*.1)};
+ if(fugaz){fugaz.x+=W/230;fugaz.y+=.5;x.font='30px serif';x.fillStyle='#fff';x.fillText('🌟',fugaz.x-15,fugaz.y+10);chispas.push({x:fugaz.x-14,y:fugaz.y,vx:-1-Math.random(),vy:Math.random()-.6,a:.7,h:48});if(fugaz.x>W+30)fugaz=null}
  chispas=chispas.filter(s=>s.a>0);
  for(const s of chispas){s.x+=s.vx;s.y+=s.vy;s.vy+=.04;s.a-=.014;x.fillStyle=`hsla(${s.h},100%,70%,${s.a})`;x.fillRect(s.x,s.y,3,3)}
  requestAnimationFrame(dibujar)
