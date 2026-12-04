@@ -151,9 +151,9 @@ export default function Sidebar() {
           )}
         </div>
 
-        {/* Navigation Menu - Scrollable */}
-        <nav className="flex-1 px-4 md:px-6 py-3 md:py-4 overflow-y-auto">
-          <div className="flex flex-col gap-1 md:gap-1.5 pb-20 lg:pb-0">
+        {/* Navigation Menu - Scrollable con espacio para logout */}
+        <nav className="flex-1 px-4 md:px-6 py-3 md:py-4 overflow-y-auto min-h-0">
+          <div className="flex flex-col gap-1 md:gap-1.5">
             {menuItems.map((item) => {
               const isActive =
                 pathname === item.href ||
@@ -177,8 +177,8 @@ export default function Sidebar() {
           </div>
         </nav>
 
-        {/* Logout Button - Fixed at Bottom */}
-        <div className="p-4 md:p-6 pt-3 md:pt-4 flex-shrink-0 border-t border-[#D62839]/30">
+        {/* Logout Button - Siempre visible en la parte inferior */}
+        <div className="p-4 md:p-6 pt-3 md:pt-4 flex-shrink-0 border-t border-[#D62839]/30 bg-[#E63946]">
           <button
             onClick={() => signOut({ callbackUrl: '/login' })}
             className="w-full bg-white text-[#E63946] font-black py-3 md:py-4 px-3 md:px-4 rounded-xl md:rounded-2xl hover:bg-slate-50 active:scale-95 transition-all text-[10px] md:text-xs uppercase tracking-widest flex items-center justify-center gap-1.5 md:gap-2 shadow-lg"
