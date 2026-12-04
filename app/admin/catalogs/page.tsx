@@ -133,7 +133,10 @@ export default function CatalogsPage() {
       }
       
       setShowModal(false);
-      loadCatalogs();
+      // Esperar un momento antes de recargar para asegurar que el backend actualizó
+      setTimeout(() => {
+        loadCatalogs();
+      }, 100);
     } catch (error) {
       showToast('Error al guardar el catálogo', 'error');
     }

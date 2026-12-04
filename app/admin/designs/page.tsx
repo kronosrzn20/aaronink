@@ -139,7 +139,10 @@ export default function DesignsPage() {
       }
       
       setShowModal(false);
-      loadDesigns();
+      // Esperar un momento antes de recargar para asegurar que el backend actualizó
+      setTimeout(() => {
+        loadDesigns();
+      }, 100);
     } catch (error) {
       showToast('Error al guardar el diseño', 'error');
     }
