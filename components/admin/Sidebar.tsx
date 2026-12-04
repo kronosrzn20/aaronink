@@ -151,8 +151,8 @@ export default function Sidebar() {
           )}
         </div>
 
-        {/* Navigation Menu - Scrollable con espacio para logout */}
-        <nav className="flex-1 px-4 md:px-6 py-3 md:py-4 overflow-y-auto min-h-0">
+        {/* Navigation Menu - Con logout incluido */}
+        <nav className="flex-1 px-4 md:px-6 py-3 md:py-4 overflow-y-auto">
           <div className="flex flex-col gap-1 md:gap-1.5">
             {menuItems.map((item) => {
               const isActive =
@@ -174,26 +174,24 @@ export default function Sidebar() {
                 </Link>
               );
             })}
+            
+            {/* Botón Cerrar Sesión como item del menú */}
+            <button
+              onClick={() => signOut({ callbackUrl: '/login' })}
+              className="w-full flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2.5 md:py-3 rounded-xl md:rounded-2xl text-[10px] md:text-xs font-black uppercase tracking-wider transition-all duration-200 text-white/70 hover:bg-[#D62839]/30 hover:text-white mt-2"
+            >
+              <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                />
+              </svg>
+              <span className="truncate text-left">Cerrar Sesión</span>
+            </button>
           </div>
         </nav>
-
-        {/* Logout Button - Siempre visible en la parte inferior */}
-        <div className="p-4 md:p-6 pt-3 md:pt-4 flex-shrink-0 border-t border-[#D62839]/30 bg-[#E63946]">
-          <button
-            onClick={() => signOut({ callbackUrl: '/login' })}
-            className="w-full bg-white text-[#E63946] font-black py-3 md:py-4 px-3 md:px-4 rounded-xl md:rounded-2xl hover:bg-slate-50 active:scale-95 transition-all text-[10px] md:text-xs uppercase tracking-widest flex items-center justify-center gap-1.5 md:gap-2 shadow-lg"
-          >
-            <svg className="w-4 h-4 md:w-5 md:h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-              />
-            </svg>
-            <span>Cerrar Sesión</span>
-          </button>
-        </div>
       </aside>
     </>
   );
