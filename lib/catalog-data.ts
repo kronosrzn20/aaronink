@@ -55,13 +55,50 @@ function generateDesigns(
 }
 
 // Generate designs for each catalog
-const BRAZO_DESIGNS = generateDesigns('brazo', 16, 'brazo-completo', 'Brazo Completo', 'oriental');
+const BRAZO_DESIGNS = generateDesigns('brazo', 16, 'brazo-completo', 'Brazo Completo', 'oriental').filter(d => 
+  d.id !== 'brazo-05' && 
+  d.id !== 'brazo-06' && 
+  d.id !== 'brazo-11' && 
+  d.id !== 'brazo-13'
+); // Sin stock: 4 diseños ocultos
+
 const ESPALDA_DESIGNS = generateDesigns('espalda', 6, 'espalda-pecho', 'Espalda y Pecho', 'geometric');
-const CUELLO_DESIGNS = generateDesigns('cuello', 12, 'cuello', 'Cuello', 'chicano');
+
+const CUELLO_DESIGNS = generateDesigns('cuello', 12, 'cuello', 'Cuello', 'chicano').filter(d => 
+  d.id !== 'cuello-03' && 
+  d.id !== 'cuello-04' && 
+  d.id !== 'cuello-05' && 
+  d.id !== 'cuello-06' && 
+  d.id !== 'cuello-08' && 
+  d.id !== 'cuello-10' && 
+  d.id !== 'cuello-12'
+); // Sin stock: 7 diseños ocultos
+
 const MUJERES_DESIGNS = generateDesigns('mujeres', 35, 'mujeres', 'Para Mujeres', 'minimal');
-const ANTEBRAZO_DESIGNS = generateDesigns('antebrazo', 41, 'antebrazo', 'Antebrazo', 'geometric');
+
+const ANTEBRAZO_DESIGNS = generateDesigns('antebrazo', 41, 'antebrazo', 'Antebrazo', 'geometric').filter(d => 
+  d.id !== 'antebrazo-01' && 
+  d.id !== 'antebrazo-09' && 
+  d.id !== 'antebrazo-19' && 
+  d.id !== 'antebrazo-21' && 
+  d.id !== 'antebrazo-28' && 
+  d.id !== 'antebrazo-37'
+); // Sin stock: 6 diseños ocultos
+
 const ABDOMEN_DESIGNS = generateDesigns('abdomen', 17, 'abdomen', 'Abdomen', 'biomech');
-const MANO_DESIGNS = generateDesigns('mano', 15, 'mano', 'Mano y Dedos', 'minimal').filter(d => d.id !== 'mano-13'); // Ocultar mano-13 (sin stock)
+
+const MANO_DESIGNS = generateDesigns('mano', 15, 'mano', 'Mano y Dedos', 'minimal').filter(d => 
+  d.id !== 'mano-02' && 
+  d.id !== 'mano-03' && 
+  d.id !== 'mano-04' && 
+  d.id !== 'mano-05' && 
+  d.id !== 'mano-06' && 
+  d.id !== 'mano-07' && 
+  d.id !== 'mano-08' && 
+  d.id !== 'mano-09' && 
+  d.id !== 'mano-10' && 
+  d.id !== 'mano-13'
+); // Sin stock: 10 diseños ocultos
 
 export const ALL_CATALOGS: CatalogInfo[] = [
   {
@@ -83,13 +120,13 @@ export const ALL_CATALOGS: CatalogInfo[] = [
     code: '#CAT-02',
     title: 'Brazo Completo',
     subtitle: 'Sleeve Collection',
-    designsCount: 16,
+    designsCount: 12, // 16 - 4 sin stock
     coverImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgQRZajBA1mg22sYvPHsrS92PFMDhslKwQ2JuJPgFfnoAqH4fpvY-8Hcl0&s=10',
     alt: 'Full sleeve tattoo sheet preview',
     description: 'Mangas continuas ensamblables: estilo nórdico vikingo, maorí polinesio, relojes barrocos con rosas y armaduras samurái fluidas.',
     specimenId: 'ARK-SLV-08',
     pricePerSheet: 'S/ 45.00',
-    badgeLabel: '16 Diseños',
+    badgeLabel: '12 Diseños',
     designs: BRAZO_DESIGNS
   },
   {
@@ -97,13 +134,13 @@ export const ALL_CATALOGS: CatalogInfo[] = [
     code: '#CAT-03',
     title: 'Cuello',
     subtitle: 'Throat & Nape',
-    designsCount: 12,
+    designsCount: 5, // 12 - 7 sin stock
     coverImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG0p60T0J4lLG_YRHO9vkGYT_i1hgxXBxFccPG2SpiCg&s',
     alt: 'Chicano and dark lettering tattoo flash applied on neck',
     description: 'Piezas simétricas para garganta, nuca y laterales: mariposas dark, alas extendidas, espinas de alambre y lettering gótico.',
     specimenId: 'ARK-NCK-03',
     pricePerSheet: 'S/ 35.00',
-    badgeLabel: '12 Diseños',
+    badgeLabel: '5 Diseños',
     designs: CUELLO_DESIGNS
   },
   {
@@ -126,13 +163,13 @@ export const ALL_CATALOGS: CatalogInfo[] = [
     code: '#CAT-05',
     title: 'Antebrazo',
     subtitle: 'Forearm Specimen',
-    designsCount: 41,
+    designsCount: 35, // 41 - 6 sin stock
     coverImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPVxmHZcLQZ58SZGQQ2DM5mjgetueDTs_7wlQZ07aFncb0aqWexiZxTA1c&s=10',
     alt: 'Forearm semi permanent tattoo sheet displaying sacred geometry',
     description: 'La zona más versátil: mandalas envolventes, brújulas náuticas, ojos realistas, leones con coronas y flechas geométricas.',
     specimenId: 'ARK-FAR-05',
     pricePerSheet: 'S/ 35.00',
-    badgeLabel: '41 Diseños',
+    badgeLabel: '35 Diseños',
     designs: ANTEBRAZO_DESIGNS
   },
   {
@@ -154,13 +191,13 @@ export const ALL_CATALOGS: CatalogInfo[] = [
     code: '#CAT-07',
     title: 'Mano y Dedos',
     subtitle: 'Hand & Knuckles',
-    designsCount: 14, // Actualizado: 15 - 1 (mano-13 sin stock)
+    designsCount: 5, // 15 - 10 sin stock
     coverImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFr6fYYo7TAjgJ0ghKUWB2nwy0MPT2uEU5Wom60VW7TU9tBHi7q2HRiJWP&s=10',
     alt: 'Hand and fingers semi-permanent tattoo flash sheet',
     description: 'Simbolismo denso para nudillos y dorso: telarañas, runas nórdicas, espadas pequeñas en dedos y sellos esotéricos con durabilidad optimizada.',
     specimenId: 'ARK-HND-07',
     pricePerSheet: 'S/ 25.00',
-    badgeLabel: '14 Diseños', // Actualizado
+    badgeLabel: '5 Diseños',
     designs: MANO_DESIGNS
   }
 ];
