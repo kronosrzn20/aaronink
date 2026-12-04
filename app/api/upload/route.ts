@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { writeFile, mkdir } from 'fs/promises';
-import { join } from 'path';
-import { existsSync } from 'fs';
+import { put } from '@vercel/blob';
 
 export async function POST(request: NextRequest) {
   try {
@@ -22,34 +20,27 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'La imagen no debe superar 5MB' }, { status: 400 });
     }
 
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-
     // Crear nombre único para evitar colisiones
     const timestamp = Date.now();
     const originalName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
-    const filename = `${timestamp}-${originalName}`;
+    const filename = `designs/${timestamp}-${originalName}`;
     
-    // Crear directorio uploads si no existe
-    const uploadsDir = join(process.cwd(), 'public', 'uploads');
-    if (!existsSync(uploadsDir)) {
-      await mkdir(uploadsDir, { recursive: true });
-    }
-
-    // Guardar archivo
-    const filepath = join(uploadsDir, filename);
-    await writeFile(filepath, buffer);
+    // Subir a Vercel Blob
+    const blob = await put(filename, file, {
+      access: 'public',
+    });
 
     // Retornar la URL pública
-    const publicUrl = `/uploads/${filename}`;
-    
     return NextResponse.json({ 
       success: true, 
-      url: publicUrl,
-      filename 
+      url: blob.url,
+      filename: blob.pathname
     });
   } catch (error) {
     console.error('Error al subir imagen:', error);
-    return NextResponse.json({ error: 'Error al subir la imagen' }, { status: 500 });
+    return NextResponse.json({ 
+      error: 'Error al subir la imagen',
+      details: error instanceof Error ? error.message : 'Unknown error'
+    }, { status: 500 });
   }
 }
