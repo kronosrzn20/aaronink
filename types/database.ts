@@ -24,6 +24,8 @@ export interface Design {
   image_path: string;
   category_id: number;
   in_stock: boolean;
+  order_index?: number;
+  notes?: string | null;
   created_at: string;
   updated_at: string;
 }
