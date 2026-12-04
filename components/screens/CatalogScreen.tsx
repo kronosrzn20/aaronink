@@ -1,9 +1,22 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useCart } from '@/lib/cart-context';
-import { ALL_CATALOGS, STUDIO_DATA, FlashDesign } from '@/lib/catalog-data';
+import { STUDIO_DATA } from '@/lib/catalog-data';
 import LightboxModal from '@/components/LightboxModal';
+import { Category } from '@/types/database';
+
+interface Design {
+  id: number;
+  code: string;
+  title: string;
+  description: string | null;
+  category_id: number;
+  category_title: string;
+  category_slug: string;
+  image_path: string | null;
+  in_stock: boolean;
+}
 
 export default function CatalogScreen() {
   const {
@@ -14,20 +27,58 @@ export default function CatalogScreen() {
     cart,
   } = useCart();
 
-  const [activeFilter, setActiveFilter] = useState<'all' | 'oriental' | 'chicano' | 'geometric' | 'nordic' | 'biomech'>('all');
+  const [catalogs, setCatalogs] = useState<Category[]>([]);
+  const [currentCatalog, setCurrentCatalog] = useState<Category | null>(null);
+  const [designs, setDesigns] = useState<Design[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [activeFilter, setActiveFilter] = useState<'all'>('all');
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [addedAnimation, setAddedAnimation] = useState(false);
 
-  // Find active catalog or fallback to Brazo Completo
-  const currentCatalog =
-    ALL_CATALOGS.find((c) => c.id === selectedCatalogId) || ALL_CATALOGS[1];
+  useEffect(() => {
+    loadCatalogs();
+  }, []);
 
-  const designs = currentCatalog.designs;
-  const filteredDesigns =
-    activeFilter === 'all'
-      ? designs
-      : designs.filter((d) => d.category === activeFilter);
+  useEffect(() => {
+    if (selectedCatalogId && catalogs.length > 0) {
+      const catalog = catalogs.find((c) => c.id.toString() === selectedCatalogId);
+      if (catalog) {
+        setCurrentCatalog(catalog);
+        loadDesigns(catalog.id);
+      }
+    }
+  }, [selectedCatalogId, catalogs]);
+
+  const loadCatalogs = async () => {
+    try {
+      const res = await fetch('/api/catalogs');
+      const data = await res.json();
+      setCatalogs(data);
+      
+      // Si no hay catálogo seleccionado, seleccionar el primero
+      if (!selectedCatalogId && data.length > 0) {
+        setSelectedCatalogId(data[0].id.toString());
+      }
+    } catch (error) {
+      console.error('Error loading catalogs:', error);
+    }
+  };
+
+  const loadDesigns = async (categoryId: number) => {
+    setLoading(true);
+    try {
+      const res = await fetch(`/api/designs?category_id=${categoryId}`);
+      const data = await res.json();
+      setDesigns(data);
+    } catch (error) {
+      console.error('Error loading designs:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const filteredDesigns = designs; // Ya vienen filtrados por stock desde la API
 
   const handleOpenLightbox = (index: number) => {
     setLightboxIndex(index);
@@ -35,42 +86,51 @@ export default function CatalogScreen() {
   };
 
   const handleAddCatalog = () => {
+    if (!currentCatalog) return;
     addToCart({
-      id: currentCatalog.id,
+      id: currentCatalog.id.toString(),
       title: currentCatalog.title,
-      count: currentCatalog.designsCount,
-      subtitle: currentCatalog.subtitle,
-      image: currentCatalog.coverImage,
+      count: designs.length,
+      subtitle: currentCatalog.subtitle || '',
+      image: currentCatalog.cover_image_path || '',
     });
     setAddedAnimation(true);
     setTimeout(() => setAddedAnimation(false), 1800);
   };
 
-  const handleQuickWhatsAppSingle = (e: React.MouseEvent, design: FlashDesign) => {
+  const handleQuickWhatsAppSingle = (e: React.MouseEvent, design: Design) => {
     e.stopPropagation();
     const text = encodeURIComponent(
-      `Hola AaronInk, me interesa el diseño ${design.code} (${design.title}) del catálogo de ${currentCatalog.title}.`
+      `Hola AaronInk, me interesa el diseño ${design.code} (${design.title}) del catálogo de ${currentCatalog?.title}.`
     );
     window.open(`https://wa.me/${STUDIO_DATA.phone}?text=${text}`, '_blank');
   };
 
-  const handleAddDesignToCart = (e: React.MouseEvent, design: FlashDesign) => {
+  const handleAddDesignToCart = (e: React.MouseEvent, design: Design) => {
     e.stopPropagation();
     addToCart({
-      id: design.id,
+      id: design.id.toString(),
       title: design.title,
-      subtitle: design.categoryLabel,
-      image: design.image,
+      subtitle: currentCatalog?.title || '',
+      image: design.image_path || '',
     });
   };
+
+  if (!currentCatalog) {
+    return (
+      <div className="flex items-center justify-center min-h-screen text-[#F4F1EA]">
+        Cargando catálogo...
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col w-full text-[#F4F1EA]">
       {/* Hero Image Banner - Cover Image del Catálogo */}
       <section className="relative w-full h-64 sm:h-80 md:h-96 overflow-hidden">
         <img
-          src={currentCatalog.coverImage}
-          alt={currentCatalog.alt}
+          src={currentCatalog.cover_image_path || '/designs/placeholder.jpg'}
+          alt={currentCatalog.title}
           className="w-full h-full object-cover object-center"
         />
         {/* Overlay gradient para legibilidad */}
@@ -81,7 +141,7 @@ export default function CatalogScreen() {
           <div className="max-w-7xl mx-auto">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] bg-[#E63946] text-[#F4F1EA] text-xs font-bold uppercase tracking-wider mb-3">
               <span className="material-symbols-outlined text-[16px]">collections_bookmark</span>
-              <span>{currentCatalog.badgeLabel}</span>
+              <span>{currentCatalog.badge_label}</span>
             </div>
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-[#F4F1EA] leading-none">
               {currentCatalog.title}<span className="text-[#E63946]">.</span>
@@ -125,7 +185,7 @@ export default function CatalogScreen() {
                 onChange={(e) => setSelectedCatalogId(e.target.value)}
                 className="bg-transparent text-xs uppercase tracking-wider text-[#F4F1EA] font-bold focus:outline-none cursor-pointer pr-4 w-full sm:w-auto"
               >
-                {ALL_CATALOGS.map((cat, idx) => (
+                {catalogs.map((cat, idx) => (
                   <option key={cat.id} value={cat.id} className="bg-[#0C0C0E] text-[#F4F1EA]">
                     0{idx + 1}. {cat.title}
                   </option>
@@ -136,7 +196,7 @@ export default function CatalogScreen() {
 
           {/* Description */}
           <p className="font-body text-sm sm:text-base text-[#A6A29A] max-w-3xl leading-relaxed">
-            {currentCatalog.description}
+            {currentCatalog.description || currentCatalog.subtitle}
           </p>
 
           {/* Spec Tags Row */}
@@ -147,7 +207,7 @@ export default function CatalogScreen() {
             </div>
             <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] bg-[#0C0C0E] text-[#F4F1EA] text-xs uppercase tracking-wider font-semibold border border-white/10 min-h-[44px]">
               <span className="material-symbols-outlined text-[16px] text-[#E63946]">view_quilt</span>
-              <span>{currentCatalog.designsCount} Diseños</span>
+              <span>{designs.length} Diseños</span>
             </div>
             <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] bg-[#0C0C0E] text-[#F4F1EA] text-xs uppercase tracking-wider font-semibold border border-white/10 min-h-[44px]">
               <span className="material-symbols-outlined text-[16px] text-[#E63946]">water_drop</span>
@@ -207,8 +267,8 @@ export default function CatalogScreen() {
                   >
                     <img
                       className="w-full min-h-[260px] h-auto object-cover group-hover:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                      alt={design.alt}
-                      src={design.image}
+                      alt={design.title}
+                      src={design.image_path || '/designs/placeholder.jpg'}
                       referrerPolicy="no-referrer"
                     />
 
@@ -255,7 +315,7 @@ export default function CatalogScreen() {
                       {design.title}
                     </span>
                     <div className="flex items-center justify-between text-xs text-[#A6A29A] uppercase tracking-wider pt-0.5">
-                      <span>{design.categoryLabel}</span>
+                      <span>{currentCatalog.title}</span>
                     </div>
                   </div>
                 </div>
@@ -337,7 +397,18 @@ export default function CatalogScreen() {
       <LightboxModal
         isOpen={lightboxOpen}
         onClose={() => setLightboxOpen(false)}
-        designs={designs}
+        designs={designs.map(d => ({
+          id: d.id.toString(),
+          code: d.code,
+          title: d.title,
+          category: 'minimal' as const,
+          categoryLabel: currentCatalog.title,
+          dims: 'Tamaño Real',
+          style: 'Semipermanente',
+          image: d.image_path || '/designs/placeholder.jpg',
+          alt: d.title,
+          duration: '12-14 Días'
+        }))}
         currentIndex={lightboxIndex}
         onNavigate={(newIdx) => setLightboxIndex(newIdx)}
       />

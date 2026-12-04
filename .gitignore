@@ -5,3 +5,7 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Uploads (imágenes subidas por usuarios)
+public/uploads/*
+!public/uploads/.gitkeep

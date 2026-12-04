@@ -1,15 +1,33 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useCart } from '@/lib/cart-context';
-import { ALL_CATALOGS, STUDIO_DATA } from '@/lib/catalog-data';
-
+import { STUDIO_DATA } from '@/lib/catalog-data';
+import { Category } from '@/types/database';
 
 export default function HomeScreen() {
   const { setActiveScreen, setSelectedCatalogId } = useCart();
+  const [catalogs, setCatalogs] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const handleOpenCatalog = (catalogId: string) => {
-    setSelectedCatalogId(catalogId);
+  useEffect(() => {
+    loadCatalogs();
+  }, []);
+
+  const loadCatalogs = async () => {
+    try {
+      const res = await fetch('/api/catalogs');
+      const data = await res.json();
+      setCatalogs(data);
+    } catch (error) {
+      console.error('Error loading catalogs:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleOpenCatalog = (catalogId: number) => {
+    setSelectedCatalogId(catalogId.toString());
     setActiveScreen('catalog');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -117,58 +135,68 @@ export default function HomeScreen() {
 
           {/* Matrix of 7 Large-Photo Straight Editorial Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {ALL_CATALOGS.map((catalog) => {
-              return (
-                <article
-                  key={catalog.id}
-                  id={catalog.id}
-                  onClick={() => handleOpenCatalog(catalog.id)}
-                  className="group relative bg-[#0C0C0E] flex flex-col transition-all duration-300 border border-white/10 hover:border-[#E63946] cursor-pointer overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.6),0_4px_15px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_50px_rgba(0,0,0,0.8),0_8px_25px_rgba(230,57,70,0.4)]"
-                  style={{ borderRadius: '3%' }}
-                >
-                  {/* Image Container - Fixed aspect ratio 4:5 */}
-                  <div className="relative w-full pb-[125%] overflow-hidden bg-[#050505]" style={{ borderRadius: '3% 3% 0 0' }}>
-                    <img
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                      alt={catalog.alt}
-                      src={catalog.coverImage}
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none" />
-                    <div className="absolute bottom-3 right-3 px-3 py-1 text-xs uppercase font-bold bg-[#E63946] text-[#F4F1EA]" style={{ borderRadius: '8px' }}>
-                      {catalog.badgeLabel}
+            {loading ? (
+              <div className="col-span-full text-center py-12 text-[#A6A29A]">
+                Cargando catálogos...
+              </div>
+            ) : catalogs.length === 0 ? (
+              <div className="col-span-full text-center py-12 text-[#A6A29A]">
+                No hay catálogos disponibles
+              </div>
+            ) : (
+              catalogs.map((catalog) => {
+                return (
+                  <article
+                    key={catalog.id}
+                    id={catalog.slug}
+                    onClick={() => handleOpenCatalog(catalog.id)}
+                    className="group relative bg-[#0C0C0E] flex flex-col transition-all duration-300 border border-white/10 hover:border-[#E63946] cursor-pointer overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.6),0_4px_15px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_50px_rgba(0,0,0,0.8),0_8px_25px_rgba(230,57,70,0.4)]"
+                    style={{ borderRadius: '3%' }}
+                  >
+                    {/* Image Container - Fixed aspect ratio 4:5 */}
+                    <div className="relative w-full pb-[125%] overflow-hidden bg-[#050505]" style={{ borderRadius: '3% 3% 0 0' }}>
+                      <img
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                        alt={catalog.title}
+                        src={catalog.cover_image_path || '/designs/placeholder.jpg'}
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25 pointer-events-none" />
+                      <div className="absolute bottom-3 right-3 px-3 py-1 text-xs uppercase font-bold bg-[#E63946] text-[#F4F1EA]" style={{ borderRadius: '8px' }}>
+                        {catalog.badge_label}
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Content Container - Fixed height for consistency */}
-                  <div className="flex flex-col p-6 flex-grow">
-                    {/* Title - max 2 lines */}
-                    <h3 className="font-display text-2xl font-bold uppercase text-[#F4F1EA] group-hover:text-[#E63946] transition-colors tracking-tight leading-tight line-clamp-2 mb-3">
-                      {catalog.title}
-                    </h3>
-                    
-                    {/* Description - max 2 lines */}
-                    <p className="font-body text-[#A6A29A] text-sm leading-relaxed line-clamp-2 mb-6 flex-grow">
-                      {catalog.description}
-                    </p>
+                    {/* Content Container - Fixed height for consistency */}
+                    <div className="flex flex-col p-6 flex-grow">
+                      {/* Title - max 2 lines */}
+                      <h3 className="font-display text-2xl font-bold uppercase text-[#F4F1EA] group-hover:text-[#E63946] transition-colors tracking-tight leading-tight line-clamp-2 mb-3">
+                        {catalog.title}
+                      </h3>
+                      
+                      {/* Description - max 2 lines */}
+                      <p className="font-body text-[#A6A29A] text-sm leading-relaxed line-clamp-2 mb-6 flex-grow">
+                        {catalog.description || catalog.subtitle}
+                      </p>
 
-                    {/* Button - Always at bottom */}
-                    <button
-                      className="w-full px-5 py-3 bg-[#E63946] group-hover:bg-[#D62839] text-[#F4F1EA] font-bold text-xs uppercase tracking-wider transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleOpenCatalog(catalog.id);
-                      }}
-                      type="button"
-                      style={{ borderRadius: '8px' }}
-                    >
-                      <span className="material-symbols-outlined text-[18px]">photo_library</span>
-                      <span>Ver catálogo</span>
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
+                      {/* Button - Always at bottom */}
+                      <button
+                        className="w-full px-5 py-3 bg-[#E63946] group-hover:bg-[#D62839] text-[#F4F1EA] font-bold text-xs uppercase tracking-wider transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleOpenCatalog(catalog.id);
+                        }}
+                        type="button"
+                        style={{ borderRadius: '8px' }}
+                      >
+                        <span className="material-symbols-outlined text-[18px]">photo_library</span>
+                        <span>Ver catálogo</span>
+                      </button>
+                    </div>
+                  </article>
+                );
+              })
+            )}
           </div>
         </div>
       </section>
