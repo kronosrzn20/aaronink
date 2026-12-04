@@ -93,11 +93,21 @@ export default function Sidebar() {
         border-r border-[#D62839]/50 shadow-xl
         transition-transform duration-300 ease-in-out
         ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
-        h-screen flex flex-col
+        h-screen flex flex-col overflow-hidden
       `}
       >
         {/* Logo Header */}
         <div className="p-4 md:p-6 pb-3 md:pb-4 flex-shrink-0 border-b border-[#D62839]/30">
+          {/* Botón cerrar SOLO en móvil - Arriba a la derecha */}
+          <button
+            onClick={() => setIsOpen(false)}
+            className="lg:hidden absolute top-4 right-4 p-2 bg-[#D62839]/50 rounded-lg text-white hover:bg-[#D62839] transition-colors z-50"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
           <div className="flex items-center gap-2 md:gap-3">
             {/* Logo con escorpión */}
             <div className="w-14 h-14 md:w-16 md:h-16 flex-shrink-0">
@@ -146,8 +156,8 @@ export default function Sidebar() {
         </div>
 
         {/* Navigation Menu - Scrollable */}
-        <nav className="flex-1 px-4 md:px-6 py-3 md:py-4 overflow-y-auto custom-scrollbar">
-          <div className="flex flex-col gap-1 md:gap-1.5">
+        <nav className="flex-1 px-4 md:px-6 py-3 md:py-4 overflow-y-auto">
+          <div className="flex flex-col gap-1 md:gap-1.5 pb-20 lg:pb-0">
             {menuItems.map((item) => {
               const isActive =
                 pathname === item.href ||
