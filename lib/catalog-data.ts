@@ -61,7 +61,7 @@ const CUELLO_DESIGNS = generateDesigns('cuello', 12, 'cuello', 'Cuello', 'chican
 const MUJERES_DESIGNS = generateDesigns('mujeres', 35, 'mujeres', 'Para Mujeres', 'minimal');
 const ANTEBRAZO_DESIGNS = generateDesigns('antebrazo', 41, 'antebrazo', 'Antebrazo', 'geometric');
 const ABDOMEN_DESIGNS = generateDesigns('abdomen', 17, 'abdomen', 'Abdomen', 'biomech');
-const MANO_DESIGNS = generateDesigns('mano', 15, 'mano', 'Mano y Dedos', 'minimal');
+const MANO_DESIGNS = generateDesigns('mano', 15, 'mano', 'Mano y Dedos', 'minimal').filter(d => d.id !== 'mano-13'); // Ocultar mano-13 (sin stock)
 
 export const ALL_CATALOGS: CatalogInfo[] = [
   {
@@ -154,13 +154,13 @@ export const ALL_CATALOGS: CatalogInfo[] = [
     code: '#CAT-07',
     title: 'Mano y Dedos',
     subtitle: 'Hand & Knuckles',
-    designsCount: 15,
+    designsCount: 14, // Actualizado: 15 - 1 (mano-13 sin stock)
     coverImage: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFr6fYYo7TAjgJ0ghKUWB2nwy0MPT2uEU5Wom60VW7TU9tBHi7q2HRiJWP&s=10',
     alt: 'Hand and fingers semi-permanent tattoo flash sheet',
     description: 'Simbolismo denso para nudillos y dorso: telarañas, runas nórdicas, espadas pequeñas en dedos y sellos esotéricos con durabilidad optimizada.',
     specimenId: 'ARK-HND-07',
     pricePerSheet: 'S/ 25.00',
-    badgeLabel: '15 Diseños',
+    badgeLabel: '14 Diseños', // Actualizado
     designs: MANO_DESIGNS
   }
 ];
