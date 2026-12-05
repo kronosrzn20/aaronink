@@ -198,7 +198,7 @@ export default function DesignsPage() {
   return (
     <div className="space-y-6 md:space-y-8">
       {/* Header Stats */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
         <div className="bg-white p-5 md:p-6 rounded-2xl custom-shadow border border-[#c5c6cd]/20">
           <div className="flex items-center justify-between mb-4">
             <div className="p-3 bg-red-100 rounded-xl">
