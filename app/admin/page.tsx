@@ -153,51 +153,51 @@ export default async function AdminDashboard() {
       </div>
 
       {/* Secondary Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white border border-[#c5c6cd]/20 rounded-2xl custom-shadow p-6 hover:shadow-lg transition-all duration-300">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-xl flex items-center justify-center shadow-lg">
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+        <div className="bg-white border border-[#c5c6cd]/20 rounded-2xl custom-shadow p-4 md:p-6 hover:shadow-lg transition-all duration-300">
+          <div className="flex flex-col md:flex-row items-center gap-3 md:gap-4">
+            <div className="w-12 h-12 bg-gradient-to-br from-cyan-100 to-cyan-200 rounded-xl flex items-center justify-center">
+              <svg className="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
               </svg>
             </div>
-            <div>
-              <h4 className="text-3xl font-bold text-[#091426]">
+            <div className="text-center md:text-left">
+              <h4 className="text-2xl md:text-3xl font-bold text-[#091426]">
                 {stats.total_categories}
               </h4>
-              <p className="text-[#45474c]">Catálogos Activos</p>
+              <p className="text-xs md:text-sm text-[#45474c] font-medium">Total Catálogos</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white border border-[#c5c6cd]/20 rounded-2xl custom-shadow p-6 hover:shadow-lg transition-all duration-300">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center shadow-lg">
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="bg-white border border-[#c5c6cd]/20 rounded-2xl custom-shadow p-4 md:p-6 hover:shadow-lg transition-all duration-300">
+          <div className="flex flex-col md:flex-row items-center gap-3 md:gap-4">
+            <div className="w-12 h-12 bg-gradient-to-br from-green-100 to-green-200 rounded-xl flex items-center justify-center">
+              <svg className="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
               </svg>
             </div>
-            <div>
-              <h4 className="text-3xl font-bold text-[#091426]">
+            <div className="text-center md:text-left">
+              <h4 className="text-2xl md:text-3xl font-bold text-[#091426]">
                 {stats.orders_this_week}
               </h4>
-              <p className="text-[#45474c]">Esta Semana</p>
+              <p className="text-xs md:text-sm text-[#45474c] font-medium">Esta Semana</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white border border-[#c5c6cd]/20 rounded-2xl custom-shadow p-6 hover:shadow-lg transition-all duration-300">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-gradient-to-br from-pink-400 to-pink-600 rounded-xl flex items-center justify-center shadow-lg">
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="bg-white border border-[#c5c6cd]/20 rounded-2xl custom-shadow p-4 md:p-6 hover:shadow-lg transition-all duration-300">
+          <div className="flex flex-col md:flex-row items-center gap-3 md:gap-4">
+            <div className="w-12 h-12 bg-gradient-to-br from-pink-100 to-pink-200 rounded-xl flex items-center justify-center">
+              <svg className="w-6 h-6 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
               </svg>
             </div>
-            <div>
-              <h4 className="text-3xl font-bold text-[#091426]">
+            <div className="text-center md:text-left">
+              <h4 className="text-2xl md:text-3xl font-bold text-[#091426]">
                 {stats.orders_this_month}
               </h4>
-              <p className="text-[#45474c]">Este Mes</p>
+              <p className="text-xs md:text-sm text-[#45474c] font-medium">Este Mes</p>
             </div>
           </div>
         </div>
