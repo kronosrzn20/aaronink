@@ -32,80 +32,167 @@ export default function HomeScreen() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const [currentSlide, setCurrentSlide] = useState(0);
+  
+  const slides = [
+    {
+      title: "TATUAJES SEMIPERMANENTES",
+      subtitle: "DURAN 12-14 DÍAS · 100% INDOLORO",
+      image: "/assets/aistudio/slider_h6_1_133626f3.jpg",
+      cta: "Ver Catálogos (+450 Diseños)",
+      ctaIcon: "photo_library"
+    },
+    {
+      title: "TINTA NATURAL AMAZÓNICA",
+      subtitle: "GENIPA AMERICANA · 100% ORGÁNICO",
+      image: "/assets/aistudio/slider_h6_1_133626f3.jpg",
+      cta: "Conoce más",
+      ctaIcon: "eco"
+    },
+    {
+      title: "ENTREGA EN 24-48 HORAS",
+      subtitle: "ENVÍOS A TODO EL PERÚ",
+      image: "/assets/aistudio/slider_h6_1_133626f3.jpg",
+      cta: "Consultar por WhatsApp",
+      ctaIcon: "local_shipping"
+    }
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 5000); // Cambia cada 5 segundos
+
+    return () => clearInterval(interval);
+  }, [slides.length]);
+
+  const goToSlide = (index: number) => {
+    setCurrentSlide(index);
+  };
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
   return (
     <div className="flex flex-col w-full text-[#F4F1EA]">
       {/* ==========================================
-          HERO SECTION: INK FLASH STUDIO
+          HERO CAROUSEL SECTION - OVLEM STYLE
       =========================================== */}
-      <section className="relative w-full overflow-hidden bg-[#050505] py-8 sm:py-10 lg:py-12 px-4 sm:px-6 lg:px-8 border-b border-[#E63946]/35 max-h-[600px] sm:max-h-[550px] lg:max-h-[600px]">
-        {/* Decorative Coral Red Diagonal Brand Shape on Right Edge */}
-        <div className="hidden lg:block absolute top-0 right-0 w-[260px] h-full bg-[#E63946]/15 coral-slash pointer-events-none" />
+      <section className="relative w-full overflow-hidden bg-[#050505] h-[500px] sm:h-[600px] lg:h-[700px] border-b border-[#E63946]/35">
+        {/* Slides Container */}
+        <div className="relative w-full h-full">
+          {slides.map((slide, index) => (
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-1000 ${
+                index === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'
+              }`}
+            >
+              {/* Background Image */}
+              <div className="absolute inset-0">
+                <img
+                  src={slide.image}
+                  alt={slide.title}
+                  className="w-full h-full object-cover object-center"
+                  referrerPolicy="no-referrer"
+                />
+                {/* Overlay gradients */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-transparent to-[#050505]/40" />
+              </div>
 
-        {/* Hero Background Tattoo Photography */}
-        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
-          <img
-            src="/assets/aistudio/slider_h6_1_133626f3.jpg"
-            alt="Tattooed artist portrait background"
-            className="w-full h-full object-cover object-[60%_center] sm:object-[65%_center] opacity-90"
-            referrerPolicy="no-referrer"
-          />
-          {/* Gradientes optimizados para móvil - más oscuros para mejor legibilidad */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/60 sm:via-[#050505]/40 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-[#050505]/50 to-[#050505]/60" />
+              {/* Content */}
+              <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-start">
+                {/* Label */}
+                <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-[2px] bg-[#0C0C0E]/80 backdrop-blur-sm border border-[#E63946]/45 text-[#F4F1EA] text-xs font-bold uppercase tracking-wider mb-6">
+                  <span className="w-2 h-2 bg-[#E63946]" />
+                  <span>Atelier Semipermanente Clínico · Lima, Perú</span>
+                </div>
+
+                {/* Title */}
+                <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-[#F4F1EA] leading-[0.94] font-bold mb-4 max-w-4xl animate-fade-in-up">
+                  {slide.title}
+                  <span className="text-[#E63946]">.</span>
+                </h1>
+
+                {/* Subtitle */}
+                <p className="font-headline text-sm sm:text-lg lg:text-xl uppercase tracking-wide text-[#F4F1EA] flex items-center gap-2 font-bold pb-3 border-b border-[#E63946] w-fit mb-8 animate-fade-in-up animation-delay-200">
+                  <span className="material-symbols-outlined text-[20px] sm:text-[24px] text-[#E63946]">verified_user</span>
+                  <span>{slide.subtitle}</span>
+                </p>
+
+                {/* CTA Button */}
+                <a
+                  className="px-8 py-4 rounded-[2px] bg-[#E63946] hover:bg-[#D62839] text-[#F4F1EA] font-bold text-sm sm:text-base uppercase tracking-wider text-center transition-all duration-200 flex items-center justify-center gap-2 animate-fade-in-up animation-delay-400"
+                  href="#catalogos-grid"
+                >
+                  <span className="material-symbols-outlined text-[20px]">{slide.ctaIcon}</span>
+                  <span>{slide.cta}</span>
+                </a>
+              </div>
+            </div>
+          ))}
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto flex flex-col items-start gap-4 sm:gap-5">
-          {/* Studio Specimen Label (Sharp editorial tag, no pill) */}
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-[2px] bg-[#0C0C0E]/80 backdrop-blur-sm border border-[#E63946]/45 text-[#F4F1EA] text-xs font-bold uppercase tracking-wider">
-            <span className="w-2 h-2 bg-[#E63946]" />
-            <span>Atelier Semipermanente Clínico · Lima, Perú</span>
-          </div>
+        {/* Navigation Arrows */}
+        <button
+          onClick={prevSlide}
+          className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 items-center justify-center bg-[#0C0C0E]/80 hover:bg-[#E63946] border border-white/20 hover:border-[#E63946] rounded-[2px] text-[#F4F1EA] transition-all duration-200 backdrop-blur-sm"
+          aria-label="Slide anterior"
+        >
+          <span className="material-symbols-outlined text-[28px]">chevron_left</span>
+        </button>
+        <button
+          onClick={nextSlide}
+          className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 items-center justify-center bg-[#0C0C0E]/80 hover:bg-[#E63946] border border-white/20 hover:border-[#E63946] rounded-[2px] text-[#F4F1EA] transition-all duration-200 backdrop-blur-sm"
+          aria-label="Siguiente slide"
+        >
+          <span className="material-symbols-outlined text-[28px]">chevron_right</span>
+        </button>
 
-          {/* Heavy Condensed Headline with Coral Red Final Dot + Animation */}
-          <div className="flex flex-col gap-4 max-w-5xl">
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight text-[#F4F1EA] leading-[0.94] font-bold animate-fade-in-up text-shadow-strong">
-              TATUAJES{' '}
-              <span className="text-[#F4F1EA]">
-                SEMIPERMANENTES<span className="text-[#E63946] animate-pulse">.</span>
-              </span>
-            </h1>
-            <p className="font-headline text-xs sm:text-base lg:text-lg uppercase tracking-wide text-[#F4F1EA] flex items-center gap-2 font-bold pb-2 border-b border-[#E63946] w-fit animate-fade-in-up animation-delay-200 text-shadow-soft">
-              <span className="material-symbols-outlined text-[16px] sm:text-[20px] text-[#E63946]">verified_user</span>
-              <span className="text-[10px] sm:text-base leading-tight">DURAN 12-14 DÍAS · 100% INDOLORO</span>
-            </p>
-          </div>
+        {/* Dots Indicators */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3">
+          {slides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => goToSlide(index)}
+              className={`transition-all duration-300 rounded-full ${
+                index === currentSlide
+                  ? 'w-10 h-2 bg-[#E63946]'
+                  : 'w-2 h-2 bg-white/40 hover:bg-white/60'
+              }`}
+              aria-label={`Ir al slide ${index + 1}`}
+            />
+          ))}
+        </div>
+      </section>
 
-          {/* Hero Sharp Actions (Solid Coral Red Primary) */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-16 sm:pt-20 lg:pt-8 w-full sm:w-auto">
-            <a
-              className="w-full sm:w-auto px-8 py-4 rounded-[2px] bg-[#E63946] hover:bg-[#D62839] text-[#F4F1EA] font-bold text-sm sm:text-base uppercase tracking-wider text-center transition-colors duration-200 flex items-center justify-center gap-2"
-              href="#catalogos-grid"
-            >
-              <span className="material-symbols-outlined text-[20px]">photo_library</span>
-              <span>Ver Catálogos (+450 Diseños)</span>
-            </a>
+      {/* ==========================================
+          FEATURES CARDS (Lo que antes estaba en hero)
+      =========================================== */}
+      <section className="w-full bg-[#050505] py-8 px-4 sm:px-6 lg:px-8 border-b border-[#E63946]/35">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="p-4 sm:p-5 rounded-[2px] bg-[#0C0C0E] border border-white/20 hover:border-[#E63946]/60 flex flex-col transition-colors duration-200 justify-center">
+            <span className="text-[9px] sm:text-[11px] uppercase font-semibold text-[#A6A29A] tracking-wider leading-tight mb-1">Fórmula Activa</span>
+            <span className="font-display text-sm sm:text-xl lg:text-2xl uppercase text-[#F4F1EA] font-bold leading-tight">Genipa Americana</span>
           </div>
-
-          {/* Micro Specs Straight Cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 w-full pt-3">
-            <div className="p-2 sm:p-4 rounded-[2px] bg-[#0C0C0E]/90 backdrop-blur-sm border border-white/20 hover:border-[#E63946]/60 flex flex-col transition-colors duration-200 min-h-[60px] sm:min-h-[65px] justify-center">
-              <span className="text-[8px] sm:text-[11px] uppercase font-semibold text-[#A6A29A] tracking-wider leading-tight mb-0.5">Fórmula Activa</span>
-              <span className="font-display text-[10px] sm:text-lg lg:text-xl uppercase text-[#F4F1EA] font-bold leading-[1.1]">Genipa Americana</span>
-            </div>
-            <div className="p-2 sm:p-4 rounded-[2px] bg-[#0C0C0E]/90 backdrop-blur-sm border border-white/20 hover:border-[#E63946]/60 flex flex-col transition-colors duration-200 min-h-[60px] sm:min-h-[65px] justify-center">
-              <span className="text-[8px] sm:text-[11px] uppercase font-semibold text-[#A6A29A] tracking-wider leading-tight mb-0.5">Desarrollo</span>
-              <span className="font-display text-[10px] sm:text-lg lg:text-xl uppercase text-[#E63946] font-bold leading-[1.1]">24-36 Horas</span>
-            </div>
-            <div className="p-2 sm:p-4 rounded-[2px] bg-[#0C0C0E]/90 backdrop-blur-sm border border-white/20 hover:border-[#E63946]/60 flex flex-col transition-colors duration-200 min-h-[60px] sm:min-h-[65px] justify-center">
-              <span className="text-[8px] sm:text-[11px] uppercase font-semibold text-[#A6A29A] tracking-wider leading-tight mb-0.5">Resistencia</span>
-              <span className="font-display text-[10px] sm:text-lg lg:text-xl uppercase text-[#F4F1EA] font-bold leading-[1.1]">Agua y Sudor</span>
-            </div>
-            <div className="p-2 sm:p-4 rounded-[2px] bg-[#0C0C0E]/90 backdrop-blur-sm border border-white/20 hover:border-[#E63946]/60 flex flex-col transition-colors duration-200 min-h-[60px] sm:min-h-[65px] justify-center">
-              <span className="text-[8px] sm:text-[11px] uppercase font-semibold text-[#A6A29A] tracking-wider leading-tight mb-0.5">Sensación</span>
-              <span className="font-display text-[10px] sm:text-lg lg:text-xl uppercase text-[#E63946] font-bold leading-[1.1]">Cero Dolor</span>
-            </div>
+          <div className="p-4 sm:p-5 rounded-[2px] bg-[#0C0C0E] border border-white/20 hover:border-[#E63946]/60 flex flex-col transition-colors duration-200 justify-center">
+            <span className="text-[9px] sm:text-[11px] uppercase font-semibold text-[#A6A29A] tracking-wider leading-tight mb-1">Desarrollo</span>
+            <span className="font-display text-sm sm:text-xl lg:text-2xl uppercase text-[#E63946] font-bold leading-tight">24-36 Horas</span>
           </div>
-          
+          <div className="p-4 sm:p-5 rounded-[2px] bg-[#0C0C0E] border border-white/20 hover:border-[#E63946]/60 flex flex-col transition-colors duration-200 justify-center">
+            <span className="text-[9px] sm:text-[11px] uppercase font-semibold text-[#A6A29A] tracking-wider leading-tight mb-1">Resistencia</span>
+            <span className="font-display text-sm sm:text-xl lg:text-2xl uppercase text-[#F4F1EA] font-bold leading-tight">Agua y Sudor</span>
+          </div>
+          <div className="p-4 sm:p-5 rounded-[2px] bg-[#0C0C0E] border border-white/20 hover:border-[#E63946]/60 flex flex-col transition-colors duration-200 justify-center">
+            <span className="text-[9px] sm:text-[11px] uppercase font-semibold text-[#A6A29A] tracking-wider leading-tight mb-1">Sensación</span>
+            <span className="font-display text-sm sm:text-xl lg:text-2xl uppercase text-[#E63946] font-bold leading-tight">Cero Dolor</span>
+          </div>
         </div>
       </section>
 
