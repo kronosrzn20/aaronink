@@ -283,7 +283,7 @@ export default function CheckoutScreen() {
                           </div>
                           <div className="flex items-center justify-between">
                             <span className="text-sm text-[#666]">Precio:</span>
-                            <span className="font-semibold text-sm">S/. {(item.price || 0).toFixed(2)}</span>
+                            <span className="font-semibold text-sm text-[#000]">S/. {(item.price || 0).toFixed(2)}</span>
                           </div>
                           <div className="flex items-center justify-between">
                             <span className="text-sm text-[#666]">Cantidad:</span>
@@ -307,7 +307,7 @@ export default function CheckoutScreen() {
                           </div>
                           <div className="flex items-center justify-between pt-2 border-t border-[#E0E0E0]">
                             <span className="text-sm text-[#666]">Total:</span>
-                            <span className="font-bold text-base">S/. {itemTotal.toFixed(2)}</span>
+                            <span className="font-bold text-base text-[#000]">S/. {itemTotal.toFixed(2)}</span>
                           </div>
                         </div>
 
