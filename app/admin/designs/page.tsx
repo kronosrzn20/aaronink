@@ -615,13 +615,13 @@ export default function DesignsPage() {
                   </label>
                   <select
                     required
-                    value={formData.category_id}
+                    value={formData.category_id || 0}
                     onChange={async (e) => {
                       const categoryId = parseInt(e.target.value);
                       setFormData({ ...formData, category_id: categoryId });
                       
                       // Auto-generar código basado en el catálogo
-                      if (categoryId && !editingDesign) {
+                      if (categoryId && categoryId > 0 && !editingDesign) {
                         try {
                           const res = await fetch(`/api/designs?category_id=${categoryId}`);
                           const existingDesigns = await res.json();
@@ -651,7 +651,7 @@ export default function DesignsPage() {
                     }}
                     className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#E63946]"
                   >
-                    <option value="0" disabled>-- Seleccione un catálogo --</option>
+                    <option value="0">-- Seleccione un catálogo --</option>
                     {categories.map((cat) => (
                       <option key={cat.id} value={cat.id}>
                         {cat.title}

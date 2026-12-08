@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     const data = await request.json();
     
     // Validación básica
-    if (!data.title || !data.category_id) {
+    if (!data.title || !data.category_id || data.category_id === 0) {
       return NextResponse.json(
         { error: 'Título y catálogo son requeridos' }, 
         { status: 400 }
