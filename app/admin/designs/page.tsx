@@ -99,7 +99,7 @@ export default function DesignsPage() {
       code: '',
       title: '',
       description: '',
-      category_id: categories[0]?.id || 0,
+      category_id: 0, // Forzar a que el usuario seleccione un catálogo
       image_path: '',
       in_stock: true,
       price: 0,
@@ -651,7 +651,7 @@ export default function DesignsPage() {
                     }}
                     className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#E63946]"
                   >
-                    <option value="">Selecciona catálogo</option>
+                    <option value="0" disabled>-- Seleccione un catálogo --</option>
                     {categories.map((cat) => (
                       <option key={cat.id} value={cat.id}>
                         {cat.title}
