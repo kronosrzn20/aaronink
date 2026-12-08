@@ -276,7 +276,7 @@ export default function DesignsPage() {
                   placeholder="Buscar diseño..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-white pl-9 pr-4 py-2 border border-[#c5c6cd] rounded-xl text-xs font-medium outline-none focus:ring-2 focus:ring-[#E63946]"
+                  className="w-full bg-white pl-9 pr-4 py-2 border border-[#c5c6cd] rounded-xl text-xs font-medium text-[#091426] placeholder:text-[#45474c] outline-none focus:ring-2 focus:ring-[#E63946]"
                 />
               </div>
               
