@@ -182,6 +182,8 @@ export async function updateDesign(id: number, data: Partial<Design>): Promise<v
 }
 
 export async function deleteDesign(id: number): Promise<void> {
+  // Eliminar el diseño de la base de datos
+  // La eliminación de la imagen de Vercel Blob se maneja en el endpoint API
   await execute('DELETE FROM designs WHERE id = ?', [id]);
 }
 
