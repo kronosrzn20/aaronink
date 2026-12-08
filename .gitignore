@@ -9,3 +9,6 @@ coverage/
 # Uploads (imágenes subidas por usuarios)
 public/uploads/*
 !public/uploads/.gitkeep
+
+# Carpeta de descargas temporal (no subir a git)
+descargas/

@@ -208,6 +208,8 @@ export interface CartItem {
   count?: number;
   image?: string;
   subtitle?: string;
+  price?: number;
+  quantity?: number;
 }
 
 export const INITIAL_CART_ITEMS: CartItem[] = [];

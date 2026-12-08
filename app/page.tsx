@@ -10,6 +10,8 @@ import HomeScreen from '@/components/screens/HomeScreen';
 import CatalogScreen from '@/components/screens/CatalogScreen';
 import CheckoutScreen from '@/components/screens/CheckoutScreen';
 import OrderViewScreen from '@/components/screens/OrderViewScreen';
+import FAQScreen from '@/components/screens/FAQScreen';
+import CorrectaAplicacionScreen from '@/components/screens/CorrectaAplicacionScreen';
 import Toast from '@/components/Toast';
 
 function MainApp() {
@@ -75,7 +77,7 @@ function MainApp() {
     return (
       <div className="min-h-screen bg-[#050505] text-[#F4F1EA] flex flex-col justify-between selection:bg-[#E63946] selection:text-[#F4F1EA]">
         <Header />
-        <main className="w-full flex-1 pt-28">
+        <main className="w-full flex-1 pt-24">
           <OrderViewScreen orderData={orderViewData} />
         </main>
         <Footer />
@@ -88,10 +90,12 @@ function MainApp() {
       <Header />
 
       {/* Dynamic Screen Content */}
-      <main className="w-full flex-1 pt-28">
+      <main className="w-full flex-1 pt-24">
         {activeScreen === 'home' && <HomeScreen />}
         {activeScreen === 'catalog' && <CatalogScreen />}
         {activeScreen === 'checkout' && <CheckoutScreen />}
+        {activeScreen === 'faq' && <FAQScreen />}
+        {activeScreen === 'correcta-aplicacion' && <CorrectaAplicacionScreen />}
       </main>
 
       <Footer />

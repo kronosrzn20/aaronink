@@ -23,6 +23,7 @@ export interface Design {
   description: string | null;
   image_path: string;
   category_id: number;
+  price: number;
   in_stock: boolean;
   order_index?: number;
   notes?: string | null;
@@ -35,9 +36,13 @@ export interface Order {
   order_number: string;
   client_name: string;
   client_phone: string;
+  client_email?: string;
   delivery_mode: 'tren' | 'shalom';
   delivery_agency: string | null;
   client_notes: string | null;
+  receipt_image_path: string | null;
+  total_amount: number;
+  paid_in_advance: boolean; // Nuevo campo
   status: 'pending' | 'processing' | 'completed' | 'cancelled';
   created_at: string;
   updated_at: string;
@@ -47,6 +52,8 @@ export interface OrderDesign {
   id: number;
   order_id: number;
   design_id: number;
+  quantity: number;
+  price_at_purchase: number;
 }
 
 export interface Setting {

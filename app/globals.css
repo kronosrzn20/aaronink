@@ -43,6 +43,28 @@
 }
 
 @layer base {
+  html {
+    font-size: 12px; /* Mucho más pequeño */
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 13px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 14px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    html {
+      font-size: 15px;
+    }
+  }
+
   html, body {
     margin: 0;
     padding: 0;
@@ -278,4 +300,32 @@
 /* Custom shadow from LendClear - Professional subtle shadow */
 .custom-shadow {
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Marquee animation - infinite scroll */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbar but keep functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }

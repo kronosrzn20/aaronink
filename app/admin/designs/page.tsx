@@ -20,6 +20,7 @@ export default function DesignsPage() {
     category_id: 0,
     image_path: '',
     in_stock: true,
+    price: 0,
   });
   const [uploading, setUploading] = useState(false);
 
@@ -101,6 +102,7 @@ export default function DesignsPage() {
       category_id: categories[0]?.id || 0,
       image_path: '',
       in_stock: true,
+      price: 0,
     });
     setShowModal(true);
   };
@@ -114,6 +116,7 @@ export default function DesignsPage() {
       category_id: design.category_id,
       image_path: design.image_path || '',
       in_stock: design.in_stock,
+      price: design.price || 0,
     });
     setShowModal(true);
   };
@@ -382,6 +385,9 @@ export default function DesignsPage() {
                   Información
                 </th>
                 <th className="px-6 py-4 text-xs text-[#45474c] font-bold uppercase tracking-wide">
+                  Precio
+                </th>
+                <th className="px-6 py-4 text-xs text-[#45474c] font-bold uppercase tracking-wide">
                   Catálogo
                 </th>
                 <th className="px-6 py-4 text-xs text-[#45474c] font-bold uppercase tracking-wide">
@@ -395,7 +401,7 @@ export default function DesignsPage() {
             <tbody className="divide-y divide-[#c5c6cd]/20">
               {filteredDesigns.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center">
+                  <td colSpan={7} className="px-6 py-12 text-center">
                     <div className="flex flex-col items-center gap-3">
                       <div className="w-12 h-12 bg-[#E63946]/10 rounded-xl flex items-center justify-center">
                         <svg className="w-6 h-6 text-[#E63946]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -451,6 +457,11 @@ export default function DesignsPage() {
                           </div>
                         )}
                       </div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className="text-[#091426] font-bold text-base">
+                        S/. {design.price?.toFixed(2) || '0.00'}
+                      </span>
                     </td>
                     <td className="px-6 py-4">
                       <span className="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-full uppercase">
@@ -538,6 +549,9 @@ export default function DesignsPage() {
                       #{design.code.toUpperCase()}
                     </div>
                     <div className="font-semibold text-[#091426] text-sm">{design.title}</div>
+                    <div className="text-[#E63946] font-bold text-base mt-1">
+                      S/. {design.price?.toFixed(2) || '0.00'}
+                    </div>
                     <div className="flex gap-2 mt-2">
                       <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs font-bold rounded-full uppercase">
                         {design.category_title}
@@ -594,21 +608,7 @@ export default function DesignsPage() {
             </div>
 
             <form onSubmit={handleSubmit} className="p-6 space-y-5">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-[#091426] text-sm font-bold mb-2">
-                    Código *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.code}
-                    onChange={(e) => setFormData({ ...formData, code: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium font-mono outline-none focus:ring-2 focus:ring-[#E63946]"
-                    placeholder="BRAZO-01"
-                  />
-                </div>
-
+              <div>
                 <div>
                   <label className="block text-[#091426] text-sm font-bold mb-2">
                     Catálogo *
@@ -616,7 +616,39 @@ export default function DesignsPage() {
                   <select
                     required
                     value={formData.category_id}
-                    onChange={(e) => setFormData({ ...formData, category_id: parseInt(e.target.value) })}
+                    onChange={async (e) => {
+                      const categoryId = parseInt(e.target.value);
+                      setFormData({ ...formData, category_id: categoryId });
+                      
+                      // Auto-generar código basado en el catálogo
+                      if (categoryId && !editingDesign) {
+                        try {
+                          const res = await fetch(`/api/designs?category_id=${categoryId}`);
+                          const existingDesigns = await res.json();
+                          
+                          // Obtener el nombre del catálogo
+                          const selectedCategory = categories.find(cat => cat.id === categoryId);
+                          if (selectedCategory) {
+                            // Crear prefijo del código (primeras letras del catálogo)
+                            const prefix = selectedCategory.title
+                              .toUpperCase()
+                              .replace(/[^A-Z0-9\s]/g, '')
+                              .split(' ')
+                              .slice(0, 2)
+                              .map(word => word.slice(0, 3))
+                              .join('');
+                            
+                            // Contar diseños existentes para este catálogo
+                            const count = existingDesigns.length + 1;
+                            const code = `${prefix}-${count.toString().padStart(3, '0')}`;
+                            
+                            setFormData(prev => ({ ...prev, code, category_id: categoryId }));
+                          }
+                        } catch (error) {
+                          console.error('Error generando código:', error);
+                        }
+                      }
+                    }}
                     className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#E63946]"
                   >
                     <option value="">Selecciona catálogo</option>
@@ -626,6 +658,11 @@ export default function DesignsPage() {
                       </option>
                     ))}
                   </select>
+                  {formData.code && (
+                    <p className="text-xs text-[#45474c] mt-2 font-mono">
+                      Código generado: <span className="font-bold text-[#E63946]">{formData.code}</span>
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -641,6 +678,25 @@ export default function DesignsPage() {
                   className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#E63946]"
                   placeholder="Nombre del diseño"
                 />
+              </div>
+
+              <div>
+                <label className="block text-[#091426] text-sm font-bold mb-2">
+                  Precio (S/.) *
+                </label>
+                <input
+                  type="number"
+                  required
+                  min="0"
+                  step="0.01"
+                  value={formData.price}
+                  onChange={(e) => setFormData({ ...formData, price: parseFloat(e.target.value) || 0 })}
+                  className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#E63946]"
+                  placeholder="17.00"
+                />
+                <p className="text-xs text-[#45474c] mt-2">
+                  Precio en soles (S/.)
+                </p>
               </div>
 
               <div>

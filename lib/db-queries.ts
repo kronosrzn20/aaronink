@@ -119,13 +119,15 @@ export async function getDesignByCode(code: string): Promise<Design | null> {
 
 export async function createDesign(data: Partial<Design>): Promise<number | undefined> {
   return await execute(
-    `INSERT INTO designs (code, title, image_path, category_id, in_stock, order_index, notes)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO designs (code, title, description, image_path, category_id, price, in_stock, order_index, notes)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       data.code,
       data.title,
+      data.description || null,
       data.image_path,
       data.category_id,
+      data.price || 0,
       data.in_stock !== undefined ? (data.in_stock ? 1 : 0) : 1,
       data.order_index || 0,
       data.notes || null,
@@ -141,6 +143,10 @@ export async function updateDesign(id: number, data: Partial<Design>): Promise<v
     fields.push('title = ?');
     values.push(data.title);
   }
+  if (data.description !== undefined) {
+    fields.push('description = ?');
+    values.push(data.description);
+  }
   if (data.image_path !== undefined) {
     fields.push('image_path = ?');
     values.push(data.image_path);
@@ -148,6 +154,10 @@ export async function updateDesign(id: number, data: Partial<Design>): Promise<v
   if (data.category_id !== undefined) {
     fields.push('category_id = ?');
     values.push(data.category_id);
+  }
+  if (data.price !== undefined) {
+    fields.push('price = ?');
+    values.push(data.price);
   }
   if (data.in_stock !== undefined) {
     fields.push('in_stock = ?');

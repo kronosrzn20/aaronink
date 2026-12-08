@@ -5,593 +5,738 @@ import { useCart } from '@/lib/cart-context';
 import { STUDIO_DATA } from '@/lib/catalog-data';
 
 export default function CheckoutScreen() {
-  const { cart, removeFromCart, setActiveScreen } = useCart();
+  const { cart, removeFromCart, updateQuantity, setActiveScreen, clearCart } = useCart();
   const [clientName, setClientName] = useState('');
+  const [clientPhone, setClientPhone] = useState('');
+  const [clientEmail, setClientEmail] = useState('');
   const [deliveryMode, setDeliveryMode] = useState<'tren' | 'shalom'>('tren');
   const [shalomAgency, setShalomAgency] = useState('');
   const [orderNotes, setOrderNotes] = useState('');
-  const [nameError, setNameError] = useState(false);
-  const [agencyError, setAgencyError] = useState(false);
-  const [generalError, setGeneralError] = useState(false);
+  const [receiptImage, setReceiptImage] = useState<File | null>(null);
+  const [receiptPreview, setReceiptPreview] = useState<string>('');
+  const [uploading, setUploading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [checkoutStep, setCheckoutStep] = useState<'cart' | 'payment'>('cart');
 
-  const isNameValid = clientName.trim().length >= 3;
-  const isAgencyValid = deliveryMode === 'tren' || shalomAgency.trim().length >= 3;
-
-  const handleOrderSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    let valid = true;
-    if (!isNameValid) {
-      setNameError(true);
-      valid = false;
+  const totalPrice = cart.reduce((sum, item) => sum + ((item.price || 0) * (item.quantity || 1)), 0);
+  const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+  
+  // Calcular costo de envío según las reglas
+  const getShippingCost = () => {
+    if (deliveryMode === 'tren') {
+      return 0; // Siempre gratis
     } else {
-      setNameError(false);
+      // Shalom
+      if (totalItems >= 2) {
+        return 0; // Gratis desde 2 tatuajes
+      } else {
+        return 1.50; // S/. 1.50 por 1 solo tatuaje
+      }
     }
+  };
 
-    if (deliveryMode === 'shalom' && !isAgencyValid) {
-      setAgencyError(true);
-      valid = false;
-    } else {
-      setAgencyError(false);
-    }
+  const shippingCost = getShippingCost();
+  const finalTotal = totalPrice + shippingCost;
 
-    if (!valid) {
-      setGeneralError(true);
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validar tipo de archivo
+    if (!file.type.startsWith('image/')) {
+      alert('Por favor selecciona una imagen válida');
       return;
     }
 
-    setGeneralError(false);
+    // Validar tamaño (max 5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      alert('La imagen no debe superar 5MB');
+      return;
+    }
 
-    const deliveryText =
-      deliveryMode === 'tren'
-        ? `Estacion del Tren (Lima) - Reserva ${STUDIO_DATA.trenDeposit}`
-        : `Envio por Shalom (todo el Peru) - Reserva ${STUDIO_DATA.shalomDeposit}`;
-
-    // Crear objeto con datos de la orden
-    const orderData = {
-      items: cart.map((item) => item.id),
-      clientName: clientName.trim(),
-      deliveryMode: deliveryMode,
-      agency: deliveryMode === 'shalom' ? shalomAgency.trim() : undefined,
-      notes: orderNotes.trim() || undefined,
+    setReceiptImage(file);
+    
+    // Crear preview
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setReceiptPreview(reader.result as string);
     };
+    reader.readAsDataURL(file);
+  };
 
-    // Codificar en base64
-    const orderJson = JSON.stringify(orderData);
-    const orderBase64 = btoa(orderJson);
-
-    // Generar URL de la orden (funciona tanto en local como en Vercel)
-    const baseUrl = typeof window !== 'undefined' ? window.location.origin : '';
-    const orderUrl = `${baseUrl}?order=${orderBase64}`;
-
-    // Crear lista simple de diseños
-    const catalogListString =
-      cart.length > 0
-        ? cart.map((c, idx) => `${idx + 1}. ${c.title}`).join('\n')
-        : '(Consulta general de catalogo)';
-
-    let message = `Hola! Me gustaron estos diseños de la web 👋\n\n`;
-    message += `*Nombre:* ${clientName.trim()}\n`;
-    message += `*Entrega:* ${deliveryText}\n`;
-
-    if (deliveryMode === 'shalom' && shalomAgency.trim()) {
-      message += `*Ciudad/Agencia:* ${shalomAgency.trim()}\n`;
+  const handleCheckout = async () => {
+    // Validaciones
+    if (!clientName.trim()) {
+      alert('Por favor ingresa tu nombre completo');
+      return;
     }
 
-    message += `\n*Los diseños que me gustan:*\n${catalogListString}\n`;
-
-    if (orderNotes.trim()) {
-      message += `\n*Consulta adicional:*\n${orderNotes.trim()}\n`;
+    if (!clientPhone.trim()) {
+      alert('Por favor ingresa tu teléfono');
+      return;
     }
 
-    message += `\n📸 *Fotos:* ${orderUrl}\n\n`;
-    message += `Cuando puedas me das mas info! Gracias 😊`;
+    if (deliveryMode === 'shalom' && !shalomAgency.trim()) {
+      alert('Por favor ingresa tu ciudad o agencia Shalom');
+      return;
+    }
 
-    const encoded = encodeURIComponent(message);
-    const waUrl = `https://wa.me/${STUDIO_DATA.phone}?text=${encoded}`;
-    window.open(waUrl, '_blank');
+    setSubmitting(true);
+
+    try {
+      let receiptImagePath = null;
+      
+      // 1. Subir imagen del comprobante (si existe)
+      if (receiptImage) {
+        const formData = new FormData();
+        formData.append('file', receiptImage);
+
+        const uploadRes = await fetch('/api/upload', {
+          method: 'POST',
+          body: formData,
+        });
+
+        const uploadData = await uploadRes.json();
+        
+        if (!uploadData.success) {
+          throw new Error('Error al subir el comprobante');
+        }
+        
+        receiptImagePath = uploadData.url;
+      }
+
+      // 2. Crear la orden
+      const orderData = {
+        client_name: clientName.trim(),
+        client_phone: clientPhone.trim(),
+        client_email: clientEmail.trim() || null,
+        delivery_mode: deliveryMode,
+        delivery_agency: deliveryMode === 'shalom' ? shalomAgency.trim() : null,
+        client_notes: orderNotes.trim() || null,
+        receipt_image_path: receiptImagePath,
+        total_amount: finalTotal,
+        paid_in_advance: receiptImagePath ? true : false, // Nuevo campo
+        items: cart.map(item => ({
+          design_id: parseInt(item.id),
+          quantity: item.quantity || 1,
+          price_at_purchase: item.price || 0,
+        })),
+      };
+
+      const orderRes = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderData),
+      });
+
+      const orderResult = await orderRes.json();
+
+      if (!orderResult.success) {
+        throw new Error('Error al crear la orden');
+      }
+
+      // 3. Abrir WhatsApp
+      const orderNumber = orderResult.order_number;
+      const adminOrderUrl = `${window.location.origin}/admin/orders?order=${orderNumber}`;
+      
+      let message = `Hola! Acabo de realizar mi pedido 🛒\n\n`;
+      message += `📋 *Orden:* ${orderNumber}\n`;
+      message += `🎨 *Tatuajes:* ${totalItems} unidad${totalItems > 1 ? 'es' : ''}\n`;
+      message += `💰 *Subtotal:* S/. ${totalPrice.toFixed(2)}\n`;
+      if (shippingCost > 0) {
+        message += `🚚 *Envío:* S/. ${shippingCost.toFixed(2)}\n`;
+      } else {
+        message += `🚚 *Envío:* GRATIS ✅\n`;
+      }
+      message += `💳 *Total:* S/. ${finalTotal.toFixed(2)}\n\n`;
+      
+      if (receiptImagePath) {
+        message += `✅ Ya realicé el pago por adelantado (ver comprobante)\n\n`;
+      } else {
+        message += `📌 Pago pendiente (pagaré en la entrega)\n\n`;
+      }
+      
+      message += `🔗 Ver orden completa:\n${adminOrderUrl}\n\n`;
+      message += `Por favor gestiona mi pedido.\n`;
+      message += `Gracias! 😊`;
+
+      const encoded = encodeURIComponent(message);
+      const waUrl = `https://wa.me/${STUDIO_DATA.phone}?text=${encoded}`;
+      
+      // 4. Limpiar carrito
+      clearCart();
+      
+      // 5. Abrir WhatsApp
+      window.open(waUrl, '_blank');
+      
+      // 6. Redirigir a home
+      alert(`¡Orden ${orderNumber} creada exitosamente! Se abrirá WhatsApp para confirmar.`);
+      setActiveScreen('home');
+
+    } catch (error) {
+      console.error('Error:', error);
+      alert('Hubo un error al procesar tu orden. Por favor intenta de nuevo.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div className="flex flex-col w-full text-[#F4F1EA]">
-      {/* Top Archival Status Banner */}
-      <section className="w-full bg-[#050505] px-4 sm:px-6 lg:px-8 py-3.5 border-b border-[#E63946]/35">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs uppercase tracking-widest text-[#A6A29A]">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-[#E63946]" />
-            <span className="text-[#F4F1EA] font-bold">Mesa de Reservas Directa</span>
-            <span className="text-[#7C7870]">/</span>
-            <span className="text-[#E63946] font-bold">Sin formularios bancarios complejos</span>
-          </div>
-          <div className="flex items-center gap-2 text-[#A6A29A]">
-            <span>Fórmula Orgánica 12-14 Días</span>
-            <span>•</span>
-            <span>Lima &amp; Provincias</span>
-          </div>
+    <div className="min-h-screen bg-[#F5F5F5]">
+      {/* Breadcrumb */}
+      <div className="bg-white border-b border-[#E0E0E0]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <nav className="text-sm text-[#666]">
+            <button
+              onClick={() => setActiveScreen('home')}
+              className="hover:text-[#000] transition-colors"
+            >
+              Inicio
+            </button>
+            <span className="mx-2">›</span>
+            {checkoutStep === 'cart' ? (
+              <span className="text-[#000] font-medium">Tu carrito</span>
+            ) : (
+              <>
+                <button
+                  onClick={() => setCheckoutStep('cart')}
+                  className="hover:text-[#000] transition-colors"
+                >
+                  Tu carrito
+                </button>
+                <span className="mx-2">›</span>
+                <span className="text-[#000] font-medium">Pago y envío</span>
+              </>
+            )}
+          </nav>
         </div>
-      </section>
+      </div>
 
-      {/* Main Atelier Checkout Workspace */}
-      <section className="w-full bg-[#050505] px-4 sm:px-6 lg:px-8 py-10 md:py-16">
-        <div className="max-w-7xl mx-auto flex flex-col gap-8">
-          {/* Headline Block */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 rounded-[2px] bg-[#0C0C0E] p-6 sm:p-9 border border-white/10 border-b border-b-[#E63946]/45">
-            <div className="flex flex-col gap-3 max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#050505] border-b border-[#E63946] w-fit text-[#E63946] text-xs uppercase tracking-wider font-bold">
-                <span className="material-symbols-outlined text-[18px]">ink_pen</span>
-                <span>AaronInk Flash Session</span>
-                <span className="text-[#A6A29A]">#CONFIRM-ORDER</span>
-              </div>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl uppercase text-[#F4F1EA] tracking-tight leading-[0.96] font-bold">
-                Tu Pedido de Tatuajes Semipermanentes<span className="text-[#E63946]">.</span>
-              </h1>
-              <p className="text-sm sm:text-base text-[#A6A29A] leading-relaxed">
-                Fórmula botánica con fidelidad de 12 a 14 días en piel. Cero agujas, máxima definición.{' '}
-                <span className="text-[#F4F1EA] font-semibold">
-                  Sin pagos automáticos con tarjeta ni registros extensos.
-                </span>{' '}
-                Coordinamos los detalles y modelos exactos directamente a tu WhatsApp personal.
-              </p>
-            </div>
-            <div className="rounded-[2px] bg-[#050505] p-5 flex flex-col gap-1.5 min-w-[240px] border border-[#E63946]/45">
-              <span className="text-xs text-[#E63946] uppercase tracking-widest font-bold">
-                Garantía de Atención
-              </span>
-              <div className="flex items-center gap-2 text-[#E63946]">
-                <span className="material-symbols-outlined text-[20px]">check_circle</span>
-                <span className="font-display text-xl font-bold uppercase text-[#F4F1EA] tracking-wide">
-                  Reserva Asistida
-                </span>
-              </div>
-              <span className="text-xs text-[#A6A29A]">
-                {STUDIO_DATA.yapeOwner} te responderá en menos de 10 min.
-              </span>
-            </div>
+      {/* Title */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h1 className="text-3xl font-bold text-[#000] text-center">
+          {checkoutStep === 'cart' ? 'Carrito de compra' : 'Información de pago y envío'}
+        </h1>
+      </div>
+
+      {/* Main content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        {cart.length === 0 ? (
+          <div className="bg-white rounded-lg p-12 text-center">
+            <span className="material-symbols-outlined text-[64px] text-[#DDD] mb-4">shopping_cart</span>
+            <p className="text-lg text-[#666] mb-6">Tu carrito está vacío</p>
+            <button
+              onClick={() => setActiveScreen('home')}
+              className="bg-[#000] hover:bg-[#1a1a1a] text-white font-semibold px-8 py-3 rounded transition-colors"
+            >
+              Ir a comprar
+            </button>
           </div>
-
-          {/* Main Layout Columns: Flash Sheets List + WhatsApp Booking Panel */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left: Selected Flash Catalogs (7 Cols) */}
-            <div className="lg:col-span-7 flex flex-col gap-6">
-              <div className="flex items-center justify-between rounded-[2px] bg-[#0C0C0E] px-6 py-4 border border-white/10 border-b border-b-[#E63946]/45 shadow-[0_6px_25px_rgba(0,0,0,0.5),0_3px_12px_rgba(0,0,0,0.3)]">
-                <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[#E63946] text-[20px]">layers</span>
-                  <h2 className="font-display text-xl font-bold uppercase text-[#F4F1EA] tracking-wide">
-                    Catálogos Seleccionados
-                  </h2>
+        ) : checkoutStep === 'cart' ? (
+          // STEP 1: CART VIEW
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Left: Cart items table */}
+            <div className="lg:col-span-2">
+              <div className="bg-white rounded-lg overflow-hidden">
+                {/* Table header */}
+                <div className="hidden md:grid md:grid-cols-12 gap-4 px-6 py-4 border-b border-[#E0E0E0] bg-[#FAFAFA]">
+                  <div className="col-span-5 text-xs font-semibold text-[#666] uppercase">Producto</div>
+                  <div className="col-span-2 text-xs font-semibold text-[#666] uppercase text-center">Precio</div>
+                  <div className="col-span-3 text-xs font-semibold text-[#666] uppercase text-center">Cantidad</div>
+                  <div className="col-span-2 text-xs font-semibold text-[#666] uppercase text-right">Total</div>
                 </div>
-                <span className="text-xs bg-[#E63946] text-[#F4F1EA] px-3.5 py-1 rounded-[2px] uppercase tracking-wider font-bold tabular-nums">
-                  {cart.length} {cart.length === 1 ? 'Colección' : 'Colecciones'}
-                </span>
-              </div>
 
-              {/* Empty State */}
-              {cart.length === 0 ? (
-                <div className="rounded-[2px] bg-[#0C0C0E] p-10 text-center flex flex-col items-center gap-4 border border-white/10">
-                  <div className="w-16 h-16 rounded-[2px] bg-[#141417] flex items-center justify-center text-[#A6A29A] border border-white/15">
-                    <span className="material-symbols-outlined text-[32px]">remove_shopping_cart</span>
-                  </div>
-                  <div className="flex flex-col gap-1.5 max-w-md">
-                    <h3 className="font-display text-3xl uppercase text-[#F4F1EA] font-bold">
-                      Tu pedido está vacío
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#A6A29A] leading-relaxed">
-                      Selecciona catálogos desde la galería para coordinar tu envío o entrega por WhatsApp.
-                    </p>
-                  </div>
-                  <button
-                    onClick={() => setActiveScreen('home')}
-                    className="bg-[#E63946] hover:bg-[#D62839] text-[#F4F1EA] text-xs uppercase tracking-wider px-7 py-3.5 rounded-[2px] font-bold transition-colors duration-200 cursor-pointer mt-1"
-                    type="button"
-                  >
-                    Volver al Catálogo General
-                  </button>
-                </div>
-              ) : (
-                /* Catalog List Container */
-                <div className="flex flex-col gap-4">
-                  {cart.map((item) => (
-                    <article
-                      key={item.id}
-                      className="group rounded-[2px] bg-[#0C0C0E] hover:bg-[#121215] transition-all duration-200 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative overflow-hidden border border-white/10 hover:border-[#E63946] shadow-[0_8px_30px_rgba(0,0,0,0.6),0_4px_15px_rgba(0,0,0,0.4)] hover:shadow-[0_15px_50px_rgba(0,0,0,0.8),0_8px_25px_rgba(230,57,70,0.3)]"
-                    >
-                      <div className="flex items-center gap-4">
-                        <div className="w-24 h-28 sm:w-28 sm:h-28 rounded-[2px] bg-[#050505] overflow-hidden flex-shrink-0 relative border border-white/15">
-                          {item.image ? (
-                            <img
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                              alt={item.title}
-                              src={item.image}
-                              referrerPolicy="no-referrer"
-                            />
-                          ) : (
-                            <div className="w-full h-full bg-[#121215] flex items-center justify-center">
-                              <span className="material-symbols-outlined text-[#E63946] text-[28px]">bookmark</span>
+                {/* Cart items */}
+                <div className="divide-y divide-[#E0E0E0]">
+                  {cart.map((item) => {
+                    const itemTotal = (item.price || 0) * (item.quantity || 1);
+                    return (
+                      <div key={item.id} className="p-6">
+                        {/* Mobile layout */}
+                        <div className="md:hidden space-y-4">
+                          <div className="flex gap-4">
+                            <button
+                              onClick={() => removeFromCart(item.id)}
+                              className="text-[#999] hover:text-[#E63946] transition-colors"
+                              aria-label="Eliminar"
+                              type="button"
+                            >
+                              <span className="material-symbols-outlined text-[18px]">delete</span>
+                            </button>
+                            <div className="w-20 h-20 flex-shrink-0 bg-[#F5F5F5] rounded overflow-hidden">
+                              {item.image ? (
+                                <img 
+                                  src={item.image} 
+                                  alt={item.title}
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center text-[#CCC]">
+                                  <span className="material-symbols-outlined text-[24px]">image</span>
+                                </div>
+                              )}
                             </div>
-                          )}
-                          <span className="absolute bottom-1.5 left-1.5 bg-[#050505]/95 text-[#E63946] text-[10px] font-bold px-2 py-0.5 rounded-[2px] border-l-2 border-[#E63946]">
-                            FLASH
-                          </span>
+                            <div className="flex-1">
+                              <h3 className="font-semibold text-[#000] text-sm mb-1">{item.title}</h3>
+                              <p className="text-xs text-[#666]">{item.subtitle}</p>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-[#666]">Precio:</span>
+                            <span className="font-semibold text-sm">S/. {(item.price || 0).toFixed(2)}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-[#666]">Cantidad:</span>
+                            <div className="flex items-center gap-3">
+                              <button
+                                onClick={() => updateQuantity(item.id, (item.quantity || 1) - 1)}
+                                className="w-9 h-9 flex items-center justify-center bg-white border-2 border-[#000] text-[#000] hover:bg-[#000] hover:text-white transition-colors rounded font-bold text-lg shadow-sm"
+                                type="button"
+                              >
+                                −
+                              </button>
+                              <span className="text-lg font-bold min-w-[35px] text-center text-[#000]">{item.quantity || 1}</span>
+                              <button
+                                onClick={() => updateQuantity(item.id, (item.quantity || 1) + 1)}
+                                className="w-9 h-9 flex items-center justify-center bg-white border-2 border-[#000] text-[#000] hover:bg-[#000] hover:text-white transition-colors rounded font-bold text-lg shadow-sm"
+                                type="button"
+                              >
+                                +
+                              </button>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between pt-2 border-t border-[#E0E0E0]">
+                            <span className="text-sm text-[#666]">Total:</span>
+                            <span className="font-bold text-base">S/. {itemTotal.toFixed(2)}</span>
+                          </div>
                         </div>
-                        <div className="flex flex-col gap-1.5">
-                          <span className="text-[11px] text-[#E63946] uppercase tracking-widest font-bold">
-                            Láminas Calibradas
-                          </span>
-                          <h3 className="font-display text-2xl font-bold uppercase text-[#F4F1EA] group-hover:text-[#E63946] transition-colors leading-none">
-                            {item.title}
-                          </h3>
-                          <div className="flex flex-wrap items-center gap-2 text-xs text-[#A6A29A] mt-1">
-                            <span className="bg-[#141417] px-2.5 py-0.5 rounded-[2px] text-[#F4F1EA] font-semibold text-[11px] border border-white/10">
-                              {item.subtitle || `${item.count || 30}+ Diseños`}
-                            </span>
-                            <span>•</span>
-                            <span>Escala Real</span>
-                            <span>•</span>
-                            <span className="text-[#E63946] font-bold">12-14 Días</span>
+
+                        {/* Desktop layout */}
+                        <div className="hidden md:grid md:grid-cols-12 gap-4 items-center">
+                          {/* Producto */}
+                          <div className="col-span-5 flex items-center gap-3">
+                            <button
+                              onClick={() => removeFromCart(item.id)}
+                              className="text-[#999] hover:text-[#E63946] transition-colors flex-shrink-0"
+                              aria-label="Eliminar"
+                              type="button"
+                            >
+                              <span className="material-symbols-outlined text-[18px]">delete</span>
+                            </button>
+                            <div className="w-16 h-16 flex-shrink-0 bg-[#F5F5F5] rounded overflow-hidden">
+                              {item.image ? (
+                                <img 
+                                  src={item.image} 
+                                  alt={item.title}
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <div className="w-full h-full flex items-center justify-center text-[#CCC]">
+                                  <span className="material-symbols-outlined text-[24px]">image</span>
+                                </div>
+                              )}
+                            </div>
+                            <div>
+                              <h3 className="font-semibold text-sm text-[#000]">{item.title}</h3>
+                              <p className="text-xs text-[#666] mt-1">{item.subtitle}</p>
+                            </div>
+                          </div>
+
+                          {/* Precio */}
+                          <div className="col-span-2 text-center">
+                            <span className="text-sm font-semibold text-[#000]">S/. {(item.price || 0).toFixed(2)}</span>
+                          </div>
+
+                          {/* Cantidad */}
+                          <div className="col-span-3 flex items-center justify-center gap-3">
+                            <button
+                              onClick={() => updateQuantity(item.id, (item.quantity || 1) - 1)}
+                              className="w-9 h-9 flex items-center justify-center bg-white border-2 border-[#000] text-[#000] hover:bg-[#000] hover:text-white transition-colors rounded font-bold text-lg shadow-sm"
+                              type="button"
+                            >
+                              −
+                            </button>
+                            <span className="text-lg font-bold min-w-[35px] text-center text-[#000]">{item.quantity || 1}</span>
+                            <button
+                              onClick={() => updateQuantity(item.id, (item.quantity || 1) + 1)}
+                              className="w-9 h-9 flex items-center justify-center bg-white border-2 border-[#000] text-[#000] hover:bg-[#000] hover:text-white transition-colors rounded font-bold text-lg shadow-sm"
+                              type="button"
+                            >
+                              +
+                            </button>
+                          </div>
+
+                          {/* Total */}
+                          <div className="col-span-2 text-right">
+                            <span className="text-sm font-bold text-[#000]">S/. {itemTotal.toFixed(2)}</span>
                           </div>
                         </div>
                       </div>
+                    );
+                  })}
+                </div>
+              </div>
 
-                      <div className="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-2.5">
-                        <span className="text-xs text-[#A6A29A] uppercase tracking-wider font-medium">
-                          Catálogo Activo
-                        </span>
-                        <button
-                          aria-label={`Quitar ${item.title}`}
-                          className="text-[#F4F1EA] hover:bg-[#E63946] px-4 py-2 rounded-[2px] text-xs uppercase tracking-wider flex items-center gap-1.5 transition-colors duration-200 cursor-pointer border border-white/15 hover:border-[#E63946] font-bold"
-                          onClick={() => removeFromCart(item.id)}
-                          type="button"
-                        >
-                          <span className="material-symbols-outlined text-[16px]">close</span>
-                          <span>Quitar</span>
-                        </button>
+              {/* Info sections - Desktop only */}
+              <div className="hidden md:grid md:grid-cols-3 gap-6 mt-6">
+                <div className="text-center p-6 bg-white rounded-lg">
+                  <div className="w-12 h-12 mx-auto mb-3 flex items-center justify-center">
+                    <svg className="w-8 h-8 text-[#666]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <h3 className="font-semibold text-sm text-[#000] mb-2">¿Tienes preguntas?</h3>
+                  <p className="text-xs text-[#666] mb-3">WhatsApp: +51 917 513 150</p>
+                </div>
+                <div className="text-center p-6 bg-white rounded-lg">
+                  <div className="w-12 h-12 mx-auto mb-3 flex items-center justify-center">
+                    <svg className="w-8 h-8 text-[#666]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                  </div>
+                  <h3 className="font-semibold text-sm text-[#000] mb-2">Compras seguras</h3>
+                  <p className="text-xs text-[#666]">Todas las transacciones están protegidas por tecnología SSL.</p>
+                </div>
+                <div className="text-center p-6 bg-white rounded-lg">
+                  <div className="w-12 h-12 mx-auto mb-3 flex items-center justify-center">
+                    <svg className="w-8 h-8 text-[#666]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                  </div>
+                  <h3 className="font-semibold text-sm text-[#000] mb-2">Protección de la privacidad</h3>
+                  <p className="text-xs text-[#666]">Su privacidad es siempre nuestra máxima prioridad.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Sidebar */}
+            <div className="lg:col-span-1">
+              <div className="bg-white rounded-lg p-6 sticky top-4">
+                {/* Progress bar */}
+                <div className="mb-4">
+                  <div className="relative">
+                    <div className="h-1 bg-[#E0E0E0] rounded-full overflow-hidden">
+                      <div className="h-full bg-green-600 rounded-full" style={{width: '50%'}} />
+                    </div>
+                    <div className="absolute left-0 -top-2 w-6 h-6 bg-green-600 rounded-full flex items-center justify-center">
+                      <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div className="flex justify-between mt-2">
+                    <span className="text-xs text-green-600 font-semibold">1. Carrito</span>
+                    <span className="text-xs text-[#999]">2. Pago</span>
+                  </div>
+                </div>
+
+                {/* Order summary */}
+                <div className="mb-6 pb-6 border-b border-[#E0E0E0]">
+                  <h3 className="font-semibold text-sm text-[#000] mb-3">Resumen del pedido</h3>
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-[#666]">Subtotal ({totalItems} {totalItems === 1 ? 'tatuaje' : 'tatuajes'}):</span>
+                      <span className="font-semibold text-[#000]">S/. {totalPrice.toFixed(2)}</span>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-[#666]">Envío:</span>
+                      <span className="text-xs text-[#999]">Se calcula en el siguiente paso</span>
+                    </div>
+                    <div className="pt-3 mt-3 border-t border-[#E0E0E0]">
+                      <div className="flex items-baseline justify-between">
+                        <span className="text-base font-bold text-[#000]">Subtotal:</span>
+                        <span className="text-2xl font-bold text-[#000]">S/. {totalPrice.toFixed(2)}</span>
                       </div>
-                    </article>
-                  ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Order notes */}
+                <div className="mb-6">
+                  <label className="block text-sm font-medium text-[#000] mb-2">
+                    Agregar nota de pedido
+                  </label>
+                  <textarea
+                    value={orderNotes}
+                    onChange={(e) => setOrderNotes(e.target.value)}
+                    placeholder="¿Alguna indicación especial?"
+                    rows={3}
+                    className="w-full px-3 py-2 border border-[#DDD] rounded text-sm text-[#000] placeholder:text-[#999] focus:outline-none focus:border-[#000] resize-none"
+                  />
+                </div>
+
+                {/* Checkout button */}
+                <button
+                  onClick={() => setCheckoutStep('payment')}
+                  className="w-full py-3 px-4 bg-[#000] hover:bg-[#1a1a1a] text-white font-semibold text-sm transition-colors rounded"
+                  type="button"
+                >
+                  Proceder al pago
+                </button>
+
+                {/* Info text */}
+                <p className="text-xs text-[#999] text-center mt-3">
+                  Envío gratis disponible según modalidad
+                </p>
+              </div>
+            </div>
+          </div>
+        ) : (
+          // STEP 2: PAYMENT VIEW
+          <div className="max-w-3xl mx-auto">
+            {/* Back button */}
+            <button
+              onClick={() => setCheckoutStep('cart')}
+              className="flex items-center gap-2 text-[#666] hover:text-[#000] transition-colors mb-6"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+              Volver al carrito
+            </button>
+
+            {/* Progress indicator */}
+            <div className="bg-white rounded-lg p-6 mb-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-sm">
+                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <span className="text-sm text-green-600 font-semibold">1. Carrito</span>
+                </div>
+                <div className="flex-1 h-1 bg-green-600 mx-4"></div>
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold text-sm">2</div>
+                  <span className="text-sm text-green-600 font-semibold">2. Pago y Envío</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-lg p-8 shadow-sm border border-[#E0E0E0]">
+              <div className="space-y-6">
+              {/* Personal info */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-[#000] mb-2">
+                    Nombre Completo *
+                  </label>
+                  <input
+                    type="text"
+                    value={clientName}
+                    onChange={(e) => setClientName(e.target.value)}
+                    placeholder="Ej. Samir Coronado Vargas"
+                    className="w-full px-4 py-3 border border-[#DDD] rounded text-sm text-[#000] placeholder:text-[#999] focus:outline-none focus:border-[#000] focus:ring-2 focus:ring-[#000] focus:ring-opacity-10"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-[#000] mb-2">
+                    Teléfono / WhatsApp *
+                  </label>
+                  <input
+                    type="tel"
+                    value={clientPhone}
+                    onChange={(e) => setClientPhone(e.target.value)}
+                    placeholder="Ej. 983753468"
+                    className="w-full px-4 py-3 border border-[#DDD] rounded text-sm text-[#000] placeholder:text-[#999] focus:outline-none focus:border-[#000] focus:ring-2 focus:ring-[#000] focus:ring-opacity-10"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-[#000] mb-2">
+                  Email <span className="text-xs text-[#666] font-normal">(Opcional)</span>
+                </label>
+                <input
+                  type="email"
+                  value={clientEmail}
+                  onChange={(e) => setClientEmail(e.target.value)}
+                  placeholder="correo@ejemplo.com"
+                  className="w-full px-4 py-3 border border-[#DDD] rounded text-sm text-[#000] placeholder:text-[#999] focus:outline-none focus:border-[#000] focus:ring-2 focus:ring-[#000] focus:ring-opacity-10"
+                />
+              </div>
+
+              {/* Delivery mode */}
+              <div>
+                <label className="block text-sm font-medium text-[#000] mb-3">
+                  Modalidad de Entrega *
+                </label>
+                <div className="space-y-3">
+                  <label className="flex items-start gap-3 p-4 border-2 border-[#DDD] rounded-lg cursor-pointer hover:border-[#000] transition-colors has-[:checked]:border-[#000] has-[:checked]:bg-[#F9F9F9]">
+                    <input
+                      type="radio"
+                      value="tren"
+                      checked={deliveryMode === 'tren'}
+                      onChange={(e) => setDeliveryMode(e.target.value as 'tren')}
+                      className="mt-1"
+                    />
+                    <div className="flex-1">
+                      <div className="font-semibold text-sm text-[#000]">🚉 Estación del Tren (Lima)</div>
+                      <div className="text-xs text-green-600 font-semibold mt-1">✓ Envío GRATIS (desde 1 tatuaje)</div>
+                      <div className="text-xs text-[#666] mt-1">Lunes a Sábado · 4:00 PM - 7:00 PM</div>
+                    </div>
+                  </label>
+                  
+                  <label className="flex items-start gap-3 p-4 border-2 border-[#DDD] rounded-lg cursor-pointer hover:border-[#000] transition-colors has-[:checked]:border-[#000] has-[:checked]:bg-[#F9F9F9]">
+                    <input
+                      type="radio"
+                      value="shalom"
+                      checked={deliveryMode === 'shalom'}
+                      onChange={(e) => setDeliveryMode(e.target.value as 'shalom')}
+                      className="mt-1"
+                    />
+                    <div className="flex-1">
+                      <div className="font-semibold text-sm text-[#000]">📦 Envío por Shalom (Todo el Perú)</div>
+                      <div className="text-xs text-[#666] mt-1">
+                        S/. 1.50 (1 tatuaje) · <span className="text-green-600 font-semibold">GRATIS desde 2 tatuajes</span>
+                      </div>
+                      <div className="text-xs text-[#666] mt-1">Despacho: 3:00 PM mismo día</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              {/* Shalom agency - conditional */}
+              {deliveryMode === 'shalom' && (
+                <div>
+                  <label className="block text-sm font-medium text-[#000] mb-2">
+                    Ciudad o Agencia Shalom *
+                  </label>
+                  <input
+                    type="text"
+                    value={shalomAgency}
+                    onChange={(e) => setShalomAgency(e.target.value)}
+                    placeholder="Ej. Chiclayo - Agencia Central"
+                    className="w-full px-4 py-3 border border-[#DDD] rounded text-sm text-[#000] placeholder:text-[#999] focus:outline-none focus:border-[#000] focus:ring-2 focus:ring-[#000] focus:ring-opacity-10"
+                    required
+                  />
                 </div>
               )}
 
-              {/* Catalog Navigation / Add More */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-[2px] bg-[#0C0C0E] p-5 border border-white/10">
-                <button
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#161619] hover:bg-[#222227] text-[#F4F1EA] text-xs uppercase tracking-wider px-6 py-3.5 rounded-[2px] font-bold transition-colors duration-200 cursor-pointer border border-white/15 hover:border-[#E63946]"
-                  onClick={() => setActiveScreen('home')}
-                  type="button"
-                >
-                  <span className="material-symbols-outlined text-[20px] text-[#E63946]">add_circle</span>
-                  <span>Explorar Más Catálogos (+)</span>
-                </button>
-                <div className="flex items-center gap-2 text-[#A6A29A] text-xs uppercase tracking-wider">
-                  <span className="material-symbols-outlined text-[#E63946] text-[18px]">verified_user</span>
-                  <span>Plantillas hipoalergénicas testeadas</span>
-                </div>
-              </div>
-
-              {/* Visual Process Micro Infographic */}
-              <div className="rounded-[2px] bg-[#0C0C0E] p-6 sm:p-7 flex flex-col gap-4 border border-[#E63946]/60">
-                <div className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-[#E63946] text-[24px]">info</span>
-                  <span className="text-sm text-[#E63946] uppercase tracking-widest font-bold">
-                    Como funciona el proceso
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="rounded-[2px] bg-[#050505] p-5 flex flex-col gap-2 border border-white/10">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="w-6 h-6 rounded-full bg-[#E63946] text-[#F4F1EA] text-xs font-bold flex items-center justify-center">1</span>
-                      <span className="text-[#E63946] font-bold text-xs uppercase tracking-wider">Envias mensaje</span>
-                    </div>
-                    <span className="font-display text-base text-[#F4F1EA] font-bold uppercase">Con tus datos</span>
-                    <span className="text-xs text-[#A6A29A] leading-relaxed">
-                      Se abre WhatsApp con mensaje pre-cargado incluyendo un enlace. Solo presiona enviar.
-                    </span>
+              {/* Final total */}
+              <div className="p-6 bg-[#F9F9F9] rounded-lg border border-[#E0E0E0]">
+                <h3 className="font-semibold text-sm text-[#000] mb-3">Resumen final</h3>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-[#666]">Subtotal ({totalItems} {totalItems === 1 ? 'tatuaje' : 'tatuajes'}):</span>
+                    <span className="font-semibold text-[#000]">S/. {totalPrice.toFixed(2)}</span>
                   </div>
-                  <div className="rounded-[2px] bg-[#050505] p-5 flex flex-col gap-2 border border-[#E63946]/60">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="w-6 h-6 rounded-full bg-[#E63946] text-[#F4F1EA] text-xs font-bold flex items-center justify-center">2</span>
-                      <span className="text-[#E63946] font-bold text-xs uppercase tracking-wider">Revisamos enlace</span>
-                    </div>
-                    <span className="font-display text-base text-[#F4F1EA] font-bold uppercase">Vemos tus diseños</span>
-                    <span className="text-xs text-[#A6A29A] leading-relaxed">
-                      Hacemos clic en el enlace y vemos EXACTAMENTE los diseños que seleccionaste con fotos.
-                    </span>
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-[#666]">Envío ({deliveryMode === 'tren' ? 'Tren' : 'Shalom'}):</span>
+                    {shippingCost === 0 ? (
+                      <span className="font-semibold text-green-600">GRATIS ✓</span>
+                    ) : (
+                      <span className="font-semibold text-[#000]">S/. {shippingCost.toFixed(2)}</span>
+                    )}
                   </div>
-                  <div className="rounded-[2px] bg-[#050505] p-5 flex flex-col gap-2 border border-white/10">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="w-6 h-6 rounded-full bg-[#E63946] text-[#F4F1EA] text-xs font-bold flex items-center justify-center">3</span>
-                      <span className="text-[#E63946] font-bold text-xs uppercase tracking-wider">Coordinamos</span>
+                  <div className="pt-3 mt-3 border-t border-[#DDD]">
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-lg font-bold text-[#000]">Total a pagar:</span>
+                      <span className="text-3xl font-bold text-[#000]">S/. {finalTotal.toFixed(2)}</span>
                     </div>
-                    <span className="font-display text-base text-[#F4F1EA] font-bold uppercase">Medidas y reserva</span>
-                    <span className="text-xs text-[#A6A29A] leading-relaxed">
-                      Confirmamos medidas, agendamos entrega y envias seña por Yape.
-                    </span>
                   </div>
                 </div>
                 
-                {/* Nota importante */}
-                <div className="rounded-[2px] bg-[#E63946]/10 border-l-4 border-[#E63946] p-4 flex items-start gap-3">
-                  <span className="material-symbols-outlined text-[#E63946] text-[20px] shrink-0 mt-0.5">link</span>
-                  <div className="flex flex-col gap-1">
-                    <span className="text-xs font-bold uppercase text-[#E63946] tracking-wider">NUEVO: MAS FACIL!</span>
-                    <span className="text-xs text-[#F4F1EA] leading-relaxed">
-                      El mensaje de WhatsApp incluye un <strong>enlace clickeable</strong> donde el vendedor puede ver TODAS las fotos de los diseños que seleccionaste. Ya no necesitas enviar capturas de pantalla manualmente!
-                    </span>
+                {/* Shipping info message */}
+                {deliveryMode === 'shalom' && totalItems < 2 && (
+                  <div className="text-xs text-[#666] bg-yellow-50 border border-yellow-200 rounded p-3 mt-4">
+                    🎨 <strong>¡Agrega 1 tatuaje más y el envío es gratis!</strong> · Despacho: 3:00 PM
                   </div>
-                </div>
+                )}
+                {deliveryMode === 'shalom' && totalItems >= 2 && (
+                  <div className="text-xs text-green-600 bg-green-50 border border-green-200 rounded p-3 mt-4">
+                    ✓ <strong>Envío gratis</strong> · Despacho: 3:00 PM mismo día
+                  </div>
+                )}
+                {deliveryMode === 'tren' && (
+                  <div className="text-xs text-green-600 bg-green-50 border border-green-200 rounded p-3 mt-4">
+                    ✓ <strong>Envío gratis</strong> · Horario: 4:00 PM - 7:00 PM
+                  </div>
+                )}
               </div>
-            </div>
 
-            {/* Right: Reservation Form & WhatsApp Trigger (5 Cols) */}
-            <div className="lg:col-span-5 flex flex-col gap-6">
-              <div className="rounded-[2px] bg-[#0C0C0E] p-6 sm:p-8 flex flex-col gap-6 border border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.6),0_5px_20px_rgba(0,0,0,0.4)]">
-                <div className="flex items-center justify-between pb-4 border-b border-[#E63946]/40">
-                  <div className="flex items-center gap-2.5">
-                    <span className="material-symbols-outlined text-[#E63946] text-[24px]">assignment_turned_in</span>
-                    <h2 className="font-display text-2xl font-bold uppercase text-[#F4F1EA] tracking-wide">
-                      Datos de Reserva
-                    </h2>
-                  </div>
-                  <span className="text-xs text-[#F4F1EA] uppercase tracking-widest font-bold px-3 py-1 rounded-[2px] bg-[#161619] border border-white/10">
-                    Paso Final
-                  </span>
-                </div>
+              {/* Datos de Yape */}
+              <div className="p-4 bg-blue-50 border border-blue-200 rounded">
+                <h3 className="font-semibold text-sm text-[#000] mb-2">💳 ¿Deseas asegurar tu pedido?</h3>
+                <p className="text-sm text-[#666] mb-2">
+                  Puedes realizar el pago ahora por Yape/Plin y tu pedido estará confirmado:
+                </p>
+                <p className="text-sm text-[#666]">
+                  <strong>Número:</strong> {STUDIO_DATA.yapeNumber}<br />
+                  <strong>Titular:</strong> {STUDIO_DATA.yapeOwner}
+                </p>
+                <p className="text-xs text-[#999] mt-2">
+                  También puedes pagar en la entrega si lo prefieres 😊
+                </p>
+              </div>
 
-                {/* Form Body */}
-                <form className="flex flex-col gap-5" onSubmit={handleOrderSubmit}>
-                  {/* Input: Full Name */}
-                  <div className="flex flex-col gap-2">
-                    <label className="text-xs uppercase tracking-wider text-[#F4F1EA] font-semibold flex items-center justify-between" htmlFor="client-name">
-                      <span>Tu Nombre Completo <span className="text-[#E63946] font-bold">*</span></span>
-                      <span className="text-[#7C7870] text-[11px] font-normal lowercase">
-                        {isNameValid ? 'Correcto' : 'Requerido'}
-                      </span>
-                    </label>
-                    <div className="relative">
-                      <input
-                        id="client-name"
-                        type="text"
-                        value={clientName}
-                        onChange={(e) => {
-                          setClientName(e.target.value);
-                          if (e.target.value.trim().length >= 3) setNameError(false);
-                        }}
-                        placeholder="Ej. Samir Coronado Vargas"
-                        className={`w-full rounded-[2px] bg-[#050505] text-[#F4F1EA] text-sm px-4 py-3.5 outline-none placeholder:text-[#7C7870] transition-all border shadow-[inset_0_2px_6px_rgba(0,0,0,0.3)] ${
-                          nameError ? 'border-[#E63946] bg-[#E63946]/10' : 'border-white/15 focus:border-[#E63946] focus:shadow-[inset_0_2px_6px_rgba(0,0,0,0.2),0_0_0_3px_rgba(230,57,70,0.1)]'
-                        }`}
-                        required
-                      />
-                      {isNameValid && (
-                        <span className="absolute right-4 top-3.5 material-symbols-outlined text-[#E63946] text-[20px]">
-                          check
-                        </span>
-                      )}
+              {/* Upload comprobante */}
+              <div>
+                <label className="block text-sm font-medium text-[#000] mb-2">
+                  Comprobante de Pago
+                  <span className="text-xs text-[#666] font-normal ml-2">(Opcional - Solo si pagaste ahora)</span>
+                </label>
+                {!receiptPreview ? (
+                  <label className="block cursor-pointer">
+                    <div className="border-2 border-dashed border-[#DDD] rounded p-8 text-center hover:border-[#000] transition-colors">
+                      <svg className="w-16 h-16 mx-auto mb-3 text-[#999]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                      </svg>
+                      <p className="text-sm text-[#000] font-medium mb-1">Click para subir tu comprobante</p>
+                      <p className="text-xs text-[#999]">PNG, JPG (máx. 5MB)</p>
                     </div>
-                    {nameError && (
-                      <p className="text-xs text-[#E63946] flex items-center gap-1 pt-0.5 font-semibold">
-                        <span className="material-symbols-outlined text-[14px]">error</span>
-                        <span>Por favor ingresa tu nombre y apellido para el registro de tu pedido.</span>
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Selector: Delivery Mode */}
-                  <div className="flex flex-col gap-2.5">
-                    <label className="text-xs uppercase tracking-wider text-[#F4F1EA] font-semibold">
-                      Modalidad de Entrega / Envío <span className="text-[#E63946] font-bold">*</span>
-                    </label>
-                    <div className="flex flex-col gap-3">
-                      {/* Option 1: Tren Eléctrico */}
-                      <label
-                        onClick={() => setDeliveryMode('tren')}
-                        className={`cursor-pointer p-4 rounded-[2px] transition-colors duration-200 flex items-start gap-3 border ${
-                          deliveryMode === 'tren'
-                            ? 'border-[#E63946] bg-[#E63946]/10'
-                            : 'border-white/10 bg-[#050505] hover:bg-[#121215]'
-                        }`}
-                      >
-                        <div className="w-5 h-5 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <span className={`material-symbols-outlined text-[20px] ${deliveryMode === 'tren' ? 'text-[#E63946]' : 'text-[#7C7870]'}`}>
-                            {deliveryMode === 'tren' ? 'check_circle' : 'radio_button_unchecked'}
-                          </span>
-                        </div>
-                        <div className="flex flex-col gap-1.5 w-full">
-                          <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <span className="font-display text-lg font-bold uppercase text-[#F4F1EA]">
-                              Estación del Tren (Lima)
-                            </span>
-                            <span className="bg-[#E63946] text-[#F4F1EA] text-xs px-3 py-0.5 rounded-[2px] uppercase tracking-wider font-bold">
-                              Reserva S/ 5
-                            </span>
-                          </div>
-                          <p className="text-xs text-[#A6A29A] leading-relaxed">
-                            Entregas presenciales de Lunes a Sábado de{' '}
-                            <span className="text-[#F4F1EA] font-semibold">4:00 p.m. a 7:00 p.m.</span> en cualquier estación de la Línea 1.
-                          </p>
-                        </div>
-                      </label>
-
-                      {/* Option 2: Shalom Nacional */}
-                      <label
-                        onClick={() => setDeliveryMode('shalom')}
-                        className={`cursor-pointer p-4 rounded-[2px] transition-colors duration-200 flex items-start gap-3 border ${
-                          deliveryMode === 'shalom'
-                            ? 'border-[#E63946] bg-[#E63946]/10'
-                            : 'border-white/10 bg-[#050505] hover:bg-[#121215]'
-                        }`}
-                      >
-                        <div className="w-5 h-5 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <span className={`material-symbols-outlined text-[20px] ${deliveryMode === 'shalom' ? 'text-[#E63946]' : 'text-[#7C7870]'}`}>
-                            {deliveryMode === 'shalom' ? 'check_circle' : 'radio_button_unchecked'}
-                          </span>
-                        </div>
-                        <div className="flex flex-col gap-1.5 w-full">
-                          <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <span className="font-display text-lg font-bold uppercase text-[#F4F1EA]">
-                              Envío por Shalom (Todo el Perú)
-                            </span>
-                            <span className="bg-[#E63946] text-[#F4F1EA] text-xs px-3 py-0.5 rounded-[2px] uppercase tracking-wider font-bold">
-                              50% Adelanto
-                            </span>
-                          </div>
-                          <p className="text-xs text-[#A6A29A] leading-relaxed">
-                            Despacho express a agencias Shalom en todo el territorio nacional con código de rastreo.
-                          </p>
-                        </div>
-                      </label>
-                    </div>
-                  </div>
-
-                  {/* Conditional Field: Shalom Agency / City */}
-                  {deliveryMode === 'shalom' && (
-                    <div className="flex flex-col gap-2 rounded-[2px] bg-[#050505] p-4 border border-[#E63946]">
-                      <label className="text-xs uppercase tracking-wider text-[#F4F1EA] font-semibold flex items-center justify-between" htmlFor="shalom-agency">
-                        <span>Ciudad o Agencia Shalom de Destino <span className="text-[#E63946] font-bold">*</span></span>
-                        <span className="text-xs text-[#E63946] uppercase font-bold">Obligatorio</span>
-                      </label>
-                      <input
-                        id="shalom-agency"
-                        type="text"
-                        value={shalomAgency}
-                        onChange={(e) => {
-                          setShalomAgency(e.target.value);
-                          if (e.target.value.trim().length >= 3) setAgencyError(false);
-                        }}
-                        placeholder="Ej. Chiclayo - Agencia Central Av. Bolognesi"
-                        className={`w-full rounded-[2px] bg-[#0C0C0E] text-[#F4F1EA] text-sm px-4 py-3 outline-none placeholder:text-[#7C7870] transition-all border shadow-[inset_0_2px_6px_rgba(0,0,0,0.3)] ${
-                          agencyError ? 'border-[#E63946] bg-[#E63946]/10' : 'border-white/15 focus:border-[#E63946] focus:shadow-[inset_0_2px_6px_rgba(0,0,0,0.2),0_0_0_3px_rgba(230,57,70,0.1)]'
-                        }`}
-                      />
-                      {agencyError && (
-                        <p className="text-xs text-[#E63946] flex items-center gap-1 font-semibold">
-                          <span className="material-symbols-outlined text-[14px]">error</span>
-                          <span>Escribe tu ciudad o agencia Shalom para preparar la guía de despacho.</span>
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Input: Optional Comments */}
-                  <div className="flex flex-col gap-2">
-                    <label className="text-xs uppercase tracking-wider text-[#F4F1EA] font-semibold flex items-center justify-between" htmlFor="order-notes">
-                      <span>Comentarios o Consultas sobre tus Diseños</span>
-                      <span className="text-[#7C7870] text-xs uppercase font-normal">Opcional</span>
-                    </label>
-                    <textarea
-                      id="order-notes"
-                      value={orderNotes}
-                      onChange={(e) => setOrderNotes(e.target.value)}
-                      placeholder="Ej. Quiero saber las medidas exactas del dragón del catálogo de brazo o pedir un tamaño específico..."
-                      rows={2}
-                      className="w-full rounded-[2px] bg-[#050505] text-[#F4F1EA] text-sm px-4 py-3.5 outline-none placeholder:text-[#7C7870] transition-all resize-none border border-white/15 focus:border-[#E63946] shadow-[inset_0_2px_6px_rgba(0,0,0,0.3)] focus:shadow-[inset_0_2px_6px_rgba(0,0,0,0.2),0_0_0_3px_rgba(230,57,70,0.1)]"
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="hidden"
                     />
+                  </label>
+                ) : (
+                  <div className="relative">
+                    <img 
+                      src={receiptPreview} 
+                      alt="Comprobante" 
+                      className="w-full max-h-64 object-contain border border-[#DDD] rounded bg-[#F5F5F5] p-4"
+                    />
+                    <button
+                      onClick={() => {
+                        setReceiptImage(null);
+                        setReceiptPreview('');
+                      }}
+                      className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition-colors shadow-lg"
+                      type="button"
+                    >
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
                   </div>
-
-                  {/* Global Form Validation Alert Box */}
-                  {generalError && (
-                    <div className="rounded-[2px] bg-[#E63946]/15 text-[#F4F1EA] p-4 flex items-start gap-2.5 border border-[#E63946]">
-                      <span className="material-symbols-outlined text-[20px] flex-shrink-0 text-[#E63946]">warning</span>
-                      <span className="text-xs uppercase tracking-wide font-bold">
-                        Completa los campos obligatorios antes de enviar tu WhatsApp.
-                      </span>
-                    </div>
-                  )}
-
-                  {/* GIANT PRIMARY WHATSAPP ACTION BUTTON (Green strictly for WhatsApp) */}
-                  <button
-                    className="w-full min-h-[58px] rounded-[2px] bg-[#16A34A] hover:bg-[#15803D] text-white font-display text-xl sm:text-2xl uppercase tracking-wider px-6 py-4 flex items-center justify-center gap-3 transition-all duration-200 cursor-pointer text-center shadow-[0_10px_40px_rgba(22,163,74,0.6),0_5px_20px_rgba(0,0,0,0.5)] hover:shadow-[0_15px_60px_rgba(22,163,74,0.8),0_8px_30px_rgba(22,163,74,0.4)]"
-                    type="submit"
-                  >
-                    <span className="material-symbols-outlined text-[28px]">send</span>
-                    <span className="font-bold">ENVIAR SOLICITUD</span>
-                  </button>
-
-                  <div className="flex flex-col items-center gap-2 text-center">
-                    <div className="flex items-center justify-center gap-1.5 text-[#A6A29A] text-xs">
-                      <span className="material-symbols-outlined text-[#16A34A] text-[16px]">check_circle</span>
-                      <span>Se abrirá WhatsApp con tu mensaje y enlace a tus diseños</span>
-                    </div>
-                    <div className="rounded-[2px] bg-[#16A34A]/10 border border-[#16A34A]/30 px-4 py-2.5">
-                      <span className="text-xs text-[#F4F1EA] font-semibold">
-                        💡 El vendedor hará clic en el enlace y verá todas las fotos de tus diseños automáticamente
-                      </span>
-                    </div>
-                  </div>
-                </form>
+                )}
               </div>
 
-              {/* YAPE PAYMENT DETAILS & CONFIRMATION CARD */}
-              <div className="rounded-[2px] bg-[#0C0C0E] p-6 sm:p-8 flex flex-col gap-6 border border-[#E63946]/50 relative overflow-hidden">
-                <div className="hidden sm:block absolute -top-4 -right-12 w-32 h-20 bg-[#E63946]/20 coral-slash pointer-events-none" />
-                <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#E63946]/35 relative z-10">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-10 h-10 rounded-[2px] bg-[#E63946] flex items-center justify-center text-[#F4F1EA]">
-                      <span className="material-symbols-outlined text-[22px]">qr_code_2</span>
-                    </div>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold uppercase text-[#F4F1EA] tracking-wide">
-                      Datos de Yape para tu Reserva
-                    </h3>
-                  </div>
-                  <span className="bg-[#E63946] text-[#F4F1EA] text-xs px-3 py-1 rounded-[2px] uppercase font-bold tracking-wider shrink-0">
-                    Titular Verificado
-                  </span>
-                </div>
+              {/* Submit button */}
+              <button
+                onClick={handleCheckout}
+                disabled={submitting}
+                className="w-full py-4 px-6 bg-[#000] hover:bg-[#1a1a1a] disabled:bg-[#999] disabled:cursor-not-allowed text-white font-bold text-base transition-colors rounded-lg shadow-sm"
+                type="button"
+              >
+                {submitting ? 'Procesando pedido...' : 'Finalizar Compra'}
+              </button>
 
-                {/* Numbers Card */}
-                <div className="rounded-[2px] bg-[#050505] p-6 flex flex-col gap-4 border border-white/10 relative z-10">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex flex-col">
-                      <span className="text-xs text-[#A6A29A] uppercase tracking-wider font-medium">
-                        Número Oficial Yape / Plin
-                      </span>
-                      <span className="font-display text-4xl sm:text-5xl text-[#E63946] tracking-wider font-bold mt-1 tabular-nums">
-                        {STUDIO_DATA.yapeNumber}
-                      </span>
-                    </div>
-                    <div className="flex flex-col sm:text-right">
-                      <span className="text-xs text-[#A6A29A] uppercase tracking-wider font-medium">
-                        Titular de la Cuenta
-                      </span>
-                      <span className="font-display text-xl text-[#F4F1EA] uppercase font-bold mt-1">
-                        {STUDIO_DATA.yapeOwner}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="rounded-[2px] bg-[#121215] p-4 flex items-center gap-2.5 border-l-2 border-[#E63946]">
-                    <span className="material-symbols-outlined text-[#E63946] text-[18px] flex-shrink-0">check</span>
-                    <p className="text-xs text-[#F4F1EA] font-semibold uppercase tracking-wide">
-                      NO es necesario copiar nada engorroso, solo transfiere desde tu app Yape o Plin al número indicado.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Secondary WhatsApp Voucher Button (Green strictly for WhatsApp) */}
-                <div className="flex flex-col gap-2.5 relative z-10">
-                  <p className="text-xs text-[#A6A29A]">
-                    ¿Ya realizaste tu transferencia o adelanto? Envía tu comprobante para confirmar tu reserva al instante:
-                  </p>
-                  <a
-                    className="w-full min-h-[50px] rounded-[2px] bg-[#16A34A] hover:bg-[#15803D] text-white text-xs uppercase tracking-wider px-5 py-3.5 flex items-center justify-center gap-2 transition-colors duration-200 font-bold"
-                    href={`https://wa.me/${STUDIO_DATA.phone}?text=Hola%20AaronInk,%20te%20env%C3%ADo%20mi%20comprobante%20de%20reserva.`}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <span className="material-symbols-outlined text-[20px]">receipt_long</span>
-                    <span>Enviar Comprobante por WhatsApp</span>
-                  </a>
-                </div>
-
-                {/* Security Footnote */}
-                <div className="flex items-center gap-1.5 text-[#7C7870] text-xs relative z-10">
-                  <span className="material-symbols-outlined text-[16px]">info</span>
-                  <span>Comprobantes procesados y validados manualmente para tu total tranquilidad.</span>
-                </div>
-              </div>
+              <p className="text-xs text-center text-[#999]">
+                Al hacer clic en "Finalizar Compra", serás redirigido a WhatsApp para confirmar tu pedido
+              </p>
             </div>
           </div>
-        </div>
-      </section>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

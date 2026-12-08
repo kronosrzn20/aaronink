@@ -7,6 +7,7 @@ interface CartContextType {
   cart: CartItem[];
   addToCart: (item: CartItem) => void;
   removeFromCart: (id: string) => void;
+  updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
   isDrawerOpen: boolean;
   openDrawer: () => void;
@@ -77,15 +78,26 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setCart((prev) => {
       const exists = prev.find((c) => c.id === item.id);
       if (exists) {
-        setToastMessage('Este diseño ya está en tu carrito');
+        const newQuantity = (exists.quantity || 1) + (item.quantity || 1);
+        setToastMessage(`✓ Agregado al carrito (Total: ${newQuantity} unidades)`);
         setToastVisible(true);
-        return prev;
+        return prev.map((c) => 
+          c.id === item.id 
+            ? { ...c, quantity: newQuantity }
+            : c
+        );
       }
       setToastMessage('✓ Agregado al carrito');
       setToastVisible(true);
-      return [...prev, item];
+      return [...prev, { ...item, quantity: item.quantity || 1 }];
     });
-    // Ya no abrimos el drawer, el usuario debe ir al checkout manualmente
+    // Abrir el drawer automáticamente como en OVLEM
+    setIsDrawerOpen(true);
+  };
+
+  const updateQuantity = (id: string, quantity: number) => {
+    if (quantity < 1) return;
+    setCart((prev) => prev.map((item) => item.id === id ? { ...item, quantity } : item));
   };
 
   const removeFromCart = (id: string) => {
@@ -114,6 +126,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         cart,
         addToCart,
         removeFromCart,
+        updateQuantity,
         clearCart,
         isDrawerOpen,
         openDrawer,

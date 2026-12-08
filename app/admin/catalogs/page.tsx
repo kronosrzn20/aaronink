@@ -478,7 +478,7 @@ export default function CatalogsPage() {
             </div>
 
             <form onSubmit={handleSubmit} className="p-6 space-y-5">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
                 <div>
                   <label className="block text-[#091426] text-sm font-bold mb-2">
                     Título *
@@ -487,23 +487,17 @@ export default function CatalogsPage() {
                     type="text"
                     required
                     value={formData.title}
-                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                    onChange={(e) => {
+                      const title = e.target.value;
+                      const slug = title.toLowerCase()
+                        .replace(/[^a-z0-9\s-]/g, '')
+                        .replace(/\s+/g, '-')
+                        .replace(/-+/g, '-')
+                        .trim();
+                      setFormData({ ...formData, title, slug });
+                    }}
                     className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#E63946]"
                     placeholder="Ej: Brazo Completo"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[#091426] text-sm font-bold mb-2">
-                    Slug *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.slug}
-                    onChange={(e) => setFormData({ ...formData, slug: e.target.value.toLowerCase().replace(/\s+/g, '-') })}
-                    className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#E63946] font-mono"
-                    placeholder="ej: brazo-completo"
                   />
                 </div>
               </div>

@@ -19,6 +19,11 @@ const hanken = Hanken_Grotesk({
 export const metadata: Metadata = {
   title: 'AaronInk - Tatuajes Semipermanentes (12-14 Días)',
   description: 'Atelier semipermanente clínico en Lima, Perú. Tatuajes botánicos que duran de 12 a 14 días. 100% indoloro, realista y resistente al agua.',
+  viewport: {
+    width: 'device-width',
+    initialScale: 1,
+    maximumScale: 5,
+  },
   openGraph: {
     title: 'AaronInk - Tatuajes Semipermanentes (12-14 Días)',
     description: 'Atelier semipermanente clínico en Lima, Perú. Tatuajes botánicos que duran de 12 a 14 días. 100% indoloro y resistente al agua.',
