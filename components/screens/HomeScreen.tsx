@@ -785,7 +785,7 @@ export default function HomeScreen() {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-[20px] text-white">person</span>
-                    <span className="text-white text-sm">{STUDIO_DATA.yapeName}</span>
+                    <span className="text-white text-sm">{STUDIO_DATA.yapeOwner}</span>
                   </div>
                 </div>
 
