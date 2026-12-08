@@ -400,7 +400,7 @@ export default function HomeScreen() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
             {loading ? (
               <div className="col-span-full text-center py-12 text-[#A6A29A]">
                 Cargando catálogos...
@@ -416,41 +416,43 @@ export default function HomeScreen() {
                     key={catalog.id}
                     id={catalog.slug}
                     onClick={() => handleOpenCatalog(catalog.id)}
-                    className="group relative bg-white flex flex-col transition-all duration-300 border border-gray-200 hover:border-[#E63946] cursor-pointer overflow-hidden shadow-md hover:shadow-xl"
-                    style={{ borderRadius: '3%' }}
+                    className="group relative bg-white flex flex-col transition-all duration-300 cursor-pointer overflow-hidden hover:shadow-lg"
+                    style={{ borderRadius: '8px' }}
                   >
-                    <div className="relative w-full pb-[125%] overflow-hidden bg-gray-100" style={{ borderRadius: '3% 3% 0 0' }}>
+                    {/* Imagen más compacta */}
+                    <div className="relative w-full overflow-hidden bg-[#F5F5F5]" style={{ height: '280px' }}>
                       <img
-                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                         alt={catalog.title}
                         src={catalog.cover_image_path || '/designs/placeholder.jpg'}
                         referrerPolicy="no-referrer"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
-                      <div className="absolute bottom-3 right-3 px-3 py-1 text-xs uppercase font-bold bg-[#E63946] text-white" style={{ borderRadius: '8px' }}>
+                      {/* Badge más pequeño */}
+                      <div className="absolute top-3 right-3 px-2 py-1 text-[10px] uppercase font-bold bg-[#E63946] text-white rounded">
                         {catalog.badge_label}
                       </div>
                     </div>
 
-                    <div className="flex flex-col p-4 md:p-6 flex-grow">
-                      <h3 className="font-display text-xl md:text-2xl font-bold uppercase text-black group-hover:text-[#E63946] transition-colors tracking-tight leading-tight line-clamp-2 mb-2">
+                    {/* Contenido más compacto */}
+                    <div className="flex flex-col p-3 md:p-4 gap-2">
+                      <h3 className="font-display text-sm md:text-base font-bold uppercase text-black group-hover:text-[#E63946] transition-colors tracking-tight leading-tight line-clamp-2">
                         {catalog.title}
                       </h3>
                       
-                      <p className="font-body text-[#666] text-xs md:text-sm leading-relaxed line-clamp-2 mb-4 flex-grow">
+                      <p className="font-body text-[#666] text-[11px] md:text-xs leading-relaxed line-clamp-2">
                         {catalog.description || catalog.subtitle}
                       </p>
 
+                      {/* Botón más pequeño */}
                       <button
-                        className="w-full px-4 py-2.5 md:px-5 md:py-3 bg-black group-hover:bg-[#E63946] text-white font-bold text-xs uppercase tracking-wider transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                        className="w-full mt-2 px-3 py-2 md:py-2.5 bg-black group-hover:bg-[#E63946] text-white font-bold text-[10px] md:text-xs uppercase tracking-wider transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer rounded"
                         onClick={(e) => {
                           e.stopPropagation();
                           handleOpenCatalog(catalog.id);
                         }}
                         type="button"
-                        style={{ borderRadius: '8px' }}
                       >
-                        <span className="material-symbols-outlined text-[16px] md:text-[18px]">photo_library</span>
+                        <span className="material-symbols-outlined text-[14px] md:text-[16px]">photo_library</span>
                         <span>Ver catálogo</span>
                       </button>
                     </div>
