@@ -118,11 +118,20 @@ export async function getDesignByCode(code: string): Promise<Design | null> {
 }
 
 export async function createDesign(data: Partial<Design>): Promise<number | undefined> {
+  // Si no hay código, generar uno automáticamente
+  let code = data.code;
+  if (!code || code.trim() === '') {
+    // Generar código basado en category_id y timestamp
+    const timestamp = Date.now().toString().slice(-6);
+    const categoryPrefix = data.category_id ? `CAT${data.category_id}` : 'DESIGN';
+    code = `${categoryPrefix}-${timestamp}`;
+  }
+  
   return await execute(
     `INSERT INTO designs (code, title, description, image_path, category_id, price, in_stock, order_index, notes)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
-      data.code,
+      code,
       data.title,
       data.description || null,
       data.image_path,

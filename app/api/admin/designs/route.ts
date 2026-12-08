@@ -13,9 +13,22 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const data = await request.json();
+    
+    // Validación básica
+    if (!data.title || !data.category_id) {
+      return NextResponse.json(
+        { error: 'Título y catálogo son requeridos' }, 
+        { status: 400 }
+      );
+    }
+    
     const id = await createDesign(data);
     return NextResponse.json({ id, success: true });
   } catch (error) {
-    return NextResponse.json({ error: 'Error al crear diseño' }, { status: 500 });
+    console.error('Error al crear diseño:', error);
+    return NextResponse.json({ 
+      error: 'Error al crear diseño',
+      details: error instanceof Error ? error.message : 'Unknown error'
+    }, { status: 500 });
   }
 }
