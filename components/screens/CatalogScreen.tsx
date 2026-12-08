@@ -213,11 +213,11 @@ export default function CatalogScreen() {
               return (
                 <div
                   key={design.id}
-                  className="group cursor-pointer flex flex-col"
+                  className="group cursor-pointer flex flex-col h-full"
                   onClick={() => handleOpenQuickView(design)}
                 >
-                  {/* Imagen con padding blanco */}
-                  <div className="relative bg-[#F5F5F5] p-4 md:p-6 aspect-square flex items-center justify-center rounded-lg mb-3">
+                  {/* Imagen con altura fija */}
+                  <div className="relative bg-[#F5F5F5] p-3 md:p-4 rounded-lg mb-2 overflow-hidden" style={{ height: '220px' }}>
                     <img
                       className="w-full h-full object-contain"
                       alt={design.title}
@@ -226,31 +226,29 @@ export default function CatalogScreen() {
                     />
                   </div>
 
-                  {/* Info */}
-                  <div className="text-center space-y-1 flex-grow flex flex-col justify-between">
-                    <div>
-                      <h3 className="font-semibold text-xs md:text-sm text-[#000] leading-tight line-clamp-2 mb-1">
-                        {design.title}
-                      </h3>
-                      <p className="text-[10px] md:text-xs text-[#666]">
-                        {currentCatalog.title}
-                      </p>
-                    </div>
-                    <p className="text-base md:text-lg font-bold text-[#000] mt-2">
+                  {/* Info con altura fija */}
+                  <div className="text-center space-y-1 mb-2" style={{ minHeight: '60px' }}>
+                    <h3 className="font-semibold text-xs md:text-sm text-[#000] leading-tight line-clamp-1">
+                      {design.title}
+                    </h3>
+                    <p className="text-[10px] md:text-xs text-[#666] line-clamp-1">
+                      {currentCatalog.title}
+                    </p>
+                    <p className="text-sm md:text-base font-bold text-[#000] pt-1">
                       S/. {design.price?.toFixed(2) || '0.00'}
                     </p>
                   </div>
 
                   {/* Botón */}
                   <button
-                    className="w-full bg-[#000] hover:bg-[#E63946] text-white text-[10px] md:text-xs font-bold py-2.5 md:py-3 transition-colors uppercase tracking-wider mt-3 rounded"
+                    className="w-full bg-[#000] hover:bg-[#E63946] text-white text-[10px] md:text-xs font-bold py-2 md:py-2.5 transition-colors uppercase tracking-wider rounded mt-auto"
                     onClick={(e) => {
                       e.stopPropagation();
                       handleAddDesignToCart(e, design);
                     }}
                     type="button"
                   >
-                    Añadir al carrito
+                    Añadir
                   </button>
                 </div>
               );
