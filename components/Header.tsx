@@ -11,6 +11,7 @@ interface HeaderProps {
 export default function Header({ onNavigateSection }: HeaderProps) {
   const { cart, activeScreen, setActiveScreen, openDrawer } = useCart();
   const [hasActiveOrders, setHasActiveOrders] = useState(false);
+  const [orderCount, setOrderCount] = useState(0);
 
   useEffect(() => {
     checkActiveOrders();
@@ -41,12 +42,15 @@ export default function Header({ onNavigateSection }: HeaderProps) {
         const activeOrders = orders.filter((order: any) => order.timestamp > sevenDaysAgo);
         
         setHasActiveOrders(activeOrders.length > 0);
+        setOrderCount(activeOrders.length);
       } else {
         setHasActiveOrders(false);
+        setOrderCount(0);
       }
     } catch (error) {
       console.error('Error checking orders:', error);
       setHasActiveOrders(false);
+      setOrderCount(0);
     }
   };
 
@@ -152,6 +156,11 @@ export default function Header({ onNavigateSection }: HeaderProps) {
                 >
                   <div className="relative w-10 rounded bg-[#1a1a1a] hover:bg-[#2a2a2a] text-white flex items-center justify-center transition-colors duration-200" style={{ height: '28px' }}>
                     <span className="material-symbols-outlined text-[20px]">receipt_long</span>
+                    {orderCount > 0 && (
+                      <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-[#E63946] text-white text-[10px] font-bold flex items-center justify-center rounded-full">
+                        {orderCount}
+                      </span>
+                    )}
                   </div>
                   <span className="text-white text-[9px] font-medium leading-none">Pedidos</span>
                 </button>
@@ -278,6 +287,11 @@ export default function Header({ onNavigateSection }: HeaderProps) {
                 >
                   <div className="relative w-10 rounded bg-[#1a1a1a] hover:bg-[#2a2a2a] text-white flex items-center justify-center transition-colors duration-200" style={{ height: '28px' }}>
                     <span className="material-symbols-outlined text-[20px]">receipt_long</span>
+                    {orderCount > 0 && (
+                      <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-[#E63946] text-white text-[10px] font-bold flex items-center justify-center rounded-full">
+                        {orderCount}
+                      </span>
+                    )}
                   </div>
                   <span className="text-white text-[9px] font-medium leading-none">Pedidos</span>
                 </button>

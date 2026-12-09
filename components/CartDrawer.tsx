@@ -23,9 +23,9 @@ export default function CartDrawer() {
       <div className="absolute inset-0 bg-black/50" onClick={closeDrawer} />
 
       {/* Drawer panel */}
-      <div className="relative w-full max-w-md bg-white flex flex-col shadow-2xl" style={{height: '100vh'}}>
+      <div className="relative w-full max-w-md bg-white flex flex-col shadow-2xl h-full max-h-screen">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E0E0E0]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E0E0E0] flex-shrink-0">
           <h2 className="text-lg font-semibold text-[#000]">
             Carrito de compra ({totalItems})
           </h2>
@@ -42,7 +42,7 @@ export default function CartDrawer() {
         </div>
 
         {/* Progress bar */}
-        <div className="px-6 pt-4">
+        <div className="px-6 pt-4 flex-shrink-0">
           <div className="relative">
             <div className="h-1 bg-[#E0E0E0] rounded-full overflow-hidden">
               <div className="h-full bg-green-600 rounded-full" style={{width: '100%'}} />
@@ -56,12 +56,12 @@ export default function CartDrawer() {
         </div>
 
         {/* Felicidades message */}
-        <div className="px-6 pt-4 pb-2">
+        <div className="px-6 pt-4 pb-2 flex-shrink-0">
           <p className="text-sm text-[#000]">¡Felicidades!</p>
         </div>
 
         {/* Cart items */}
-        <div className="flex-1 overflow-y-auto px-6 py-4" style={{minHeight: 0}}>
+        <div className="flex-1 overflow-y-auto px-6 py-4 min-h-0">
           {cart.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-center">
               <p className="text-[#666]">Tu carrito está vacío</p>
@@ -128,7 +128,7 @@ export default function CartDrawer() {
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-6 border-t border-[#E0E0E0] space-y-4">
+        <div className="px-6 py-4 border-t border-[#E0E0E0] space-y-3 flex-shrink-0 bg-white">
           {/* Total */}
           <div className="flex items-center justify-between">
             <span className="text-base font-semibold text-[#000]">Total parcial</span>
