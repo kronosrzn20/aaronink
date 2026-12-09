@@ -547,19 +547,6 @@ export default function CheckoutScreen() {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-sm font-medium text-[#000] mb-2">
-                  Email <span className="text-xs text-[#666] font-normal">(Opcional)</span>
-                </label>
-                <input
-                  type="email"
-                  value={clientEmail}
-                  onChange={(e) => setClientEmail(e.target.value)}
-                  placeholder="correo@ejemplo.com"
-                  className="w-full px-4 py-3 border border-[#DDD] rounded text-sm text-[#000] placeholder:text-[#999] focus:outline-none focus:border-[#000] focus:ring-2 focus:ring-[#000] focus:ring-opacity-10"
-                />
-              </div>
-
               {/* Delivery mode */}
               <div>
                 <label className="block text-sm font-medium text-[#000] mb-3">
