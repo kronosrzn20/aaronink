@@ -5,7 +5,7 @@ import { useCart } from '@/lib/cart-context';
 import { STUDIO_DATA } from '@/lib/catalog-data';
 
 export default function CheckoutScreen() {
-  const { cart, removeFromCart, updateQuantity, setActiveScreen, clearCart } = useCart();
+  const { cart, removeFromCart, updateQuantity, setActiveScreen, clearCart, showToast } = useCart();
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
   const [clientEmail, setClientEmail] = useState('');
@@ -143,23 +143,10 @@ export default function CheckoutScreen() {
         throw new Error('Error al crear la orden');
       }
 
-      // 3. Guardar orden en localStorage para seguimiento (7 días)
+      // 3. Obtener número de orden
       const orderNumber = orderResult.order_number;
-      try {
-        const existingOrders = JSON.parse(localStorage.getItem('aaronink_my_orders') || '[]');
-        existingOrders.push({
-          id: orderNumber,
-          timestamp: Date.now()
-        });
-        localStorage.setItem('aaronink_my_orders', JSON.stringify(existingOrders));
-        
-        // Disparar evento para actualizar el banner
-        window.dispatchEvent(new Event('orderCreated'));
-      } catch (error) {
-        console.warn('Error saving order to localStorage:', error);
-      }
-
-      // 4. Abrir WhatsApp
+      
+      // 4. Crear mensaje de WhatsApp
       const adminOrderUrl = `${window.location.origin}/admin/orders?order=${orderNumber}`;
       
       let message = `Hola! Acabo de realizar mi pedido 🛒\n\n`;
@@ -186,15 +173,34 @@ export default function CheckoutScreen() {
       const encoded = encodeURIComponent(message);
       const waUrl = `https://wa.me/${STUDIO_DATA.phone}?text=${encoded}`;
       
-      // 5. Limpiar carrito
-      clearCart();
-      
-      // 6. Abrir WhatsApp
+      // 4. Abrir WhatsApp INMEDIATAMENTE (antes de cualquier cosa para iOS)
       window.open(waUrl, '_blank');
       
-      // 7. Redirigir a home
-      alert(`¡Orden ${orderNumber} creada exitosamente! Se abrirá WhatsApp para confirmar.`);
-      setActiveScreen('home');
+      // 5. Guardar orden en localStorage para seguimiento (7 días)
+      try {
+        const existingOrders = JSON.parse(localStorage.getItem('aaronink_my_orders') || '[]');
+        existingOrders.push({
+          id: orderNumber,
+          timestamp: Date.now()
+        });
+        localStorage.setItem('aaronink_my_orders', JSON.stringify(existingOrders));
+        
+        // Disparar evento para actualizar el header
+        window.dispatchEvent(new Event('orderCreated'));
+      } catch (error) {
+        console.warn('Error saving order to localStorage:', error);
+      }
+      
+      // 6. Limpiar carrito
+      clearCart();
+      
+      // 7. Mostrar mensaje de éxito (sin alert para no bloquear)
+      showToast(`✓ Orden ${orderNumber} creada exitosamente`);
+      
+      // 8. Redirigir a home
+      setTimeout(() => {
+        setActiveScreen('home');
+      }, 1500);
 
     } catch (error) {
       console.error('Error:', error);
