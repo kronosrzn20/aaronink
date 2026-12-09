@@ -173,8 +173,9 @@ export default function CheckoutScreen() {
       const encoded = encodeURIComponent(message);
       const waUrl = `https://wa.me/${STUDIO_DATA.phone}?text=${encoded}`;
       
-      // 4. Abrir WhatsApp INMEDIATAMENTE (antes de cualquier cosa para iOS)
-      window.open(waUrl, '_blank');
+      // 4. Abrir WhatsApp - Usar location.href para iOS (más confiable que window.open)
+      // Guardamos la URL antes de redirigir
+      const redirectUrl = waUrl;
       
       // 5. Guardar orden en localStorage para seguimiento (7 días)
       try {
@@ -194,13 +195,13 @@ export default function CheckoutScreen() {
       // 6. Limpiar carrito
       clearCart();
       
-      // 7. Mostrar mensaje de éxito (sin alert para no bloquear)
+      // 7. Mostrar mensaje de éxito
       showToast(`✓ Orden ${orderNumber} creada exitosamente`);
       
-      // 8. Redirigir a home
+      // 8. Redirigir a WhatsApp (location.href funciona mejor en iOS que window.open)
       setTimeout(() => {
-        setActiveScreen('home');
-      }, 1500);
+        window.location.href = redirectUrl;
+      }, 500);
 
     } catch (error) {
       console.error('Error:', error);
