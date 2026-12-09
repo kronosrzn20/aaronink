@@ -13,7 +13,6 @@ import OrderViewScreen from '@/components/screens/OrderViewScreen';
 import FAQScreen from '@/components/screens/FAQScreen';
 import CorrectaAplicacionScreen from '@/components/screens/CorrectaAplicacionScreen';
 import Toast from '@/components/Toast';
-import InAppBrowserBanner from '@/components/InAppBrowserBanner';
 
 function MainApp() {
   const { activeScreen, setActiveScreen, toastMessage, toastVisible, hideToast } = useCart();
@@ -77,7 +76,6 @@ function MainApp() {
   if (orderViewData) {
     return (
       <div className="min-h-screen bg-[#050505] text-[#F4F1EA] flex flex-col justify-between selection:bg-[#E63946] selection:text-[#F4F1EA]">
-        <InAppBrowserBanner />
         <Header />
         <main className="w-full flex-1 pt-24">
           <OrderViewScreen orderData={orderViewData} />
@@ -89,7 +87,6 @@ function MainApp() {
 
   return (
     <div className="min-h-screen bg-[#050505] text-[#F4F1EA] flex flex-col justify-between selection:bg-[#E63946] selection:text-[#F4F1EA]">
-      <InAppBrowserBanner />
       <Header />
 
       {/* Dynamic Screen Content */}
