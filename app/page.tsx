@@ -12,6 +12,8 @@ import CheckoutScreen from '@/components/screens/CheckoutScreen';
 import OrderViewScreen from '@/components/screens/OrderViewScreen';
 import FAQScreen from '@/components/screens/FAQScreen';
 import CorrectaAplicacionScreen from '@/components/screens/CorrectaAplicacionScreen';
+import MyOrdersScreen from '@/components/screens/MyOrdersScreen';
+import MyOrdersBanner from '@/components/MyOrdersBanner';
 import Toast from '@/components/Toast';
 
 function MainApp() {
@@ -96,6 +98,7 @@ function MainApp() {
         {activeScreen === 'checkout' && <CheckoutScreen />}
         {activeScreen === 'faq' && <FAQScreen />}
         {activeScreen === 'correcta-aplicacion' && <CorrectaAplicacionScreen />}
+        {activeScreen === 'my-orders' && <MyOrdersScreen />}
       </main>
 
       <Footer />

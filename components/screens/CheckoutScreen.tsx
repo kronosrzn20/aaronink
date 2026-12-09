@@ -24,14 +24,15 @@ export default function CheckoutScreen() {
   // Calcular costo de envío según las reglas
   const getShippingCost = () => {
     if (deliveryMode === 'tren') {
-      return 0; // Siempre gratis
-    } else {
-      // Shalom
+      // Tren: S/. 1.50 si es 1 tatuaje, GRATIS desde 2
       if (totalItems >= 2) {
         return 0; // Gratis desde 2 tatuajes
       } else {
-        return 1.50; // S/. 1.50 por 1 solo tatuaje
+        return 1.50; // S/. 1.50 por 1 tatuaje
       }
+    } else {
+      // Shalom: No se cobra envío (desde 2 tatuajes)
+      return 0;
     }
   };
 
@@ -76,9 +77,16 @@ export default function CheckoutScreen() {
       return;
     }
 
-    if (deliveryMode === 'shalom' && !shalomAgency.trim()) {
-      alert('Por favor ingresa tu ciudad o agencia Shalom');
-      return;
+    if (deliveryMode === 'shalom') {
+      if (totalItems < 2) {
+        alert('⚠️ El envío por Shalom requiere mínimo 2 tatuajes. Por favor agrega más productos o selecciona "Estación del Tren".');
+        return;
+      }
+      
+      if (!shalomAgency.trim()) {
+        alert('Por favor ingresa tu ciudad o agencia Shalom');
+        return;
+      }
     }
 
     setSubmitting(true);
@@ -135,8 +143,23 @@ export default function CheckoutScreen() {
         throw new Error('Error al crear la orden');
       }
 
-      // 3. Abrir WhatsApp
+      // 3. Guardar orden en localStorage para seguimiento (7 días)
       const orderNumber = orderResult.order_number;
+      try {
+        const existingOrders = JSON.parse(localStorage.getItem('aaronink_my_orders') || '[]');
+        existingOrders.push({
+          id: orderNumber,
+          timestamp: Date.now()
+        });
+        localStorage.setItem('aaronink_my_orders', JSON.stringify(existingOrders));
+        
+        // Disparar evento para actualizar el banner
+        window.dispatchEvent(new Event('orderCreated'));
+      } catch (error) {
+        console.warn('Error saving order to localStorage:', error);
+      }
+
+      // 4. Abrir WhatsApp
       const adminOrderUrl = `${window.location.origin}/admin/orders?order=${orderNumber}`;
       
       let message = `Hola! Acabo de realizar mi pedido 🛒\n\n`;
@@ -163,13 +186,13 @@ export default function CheckoutScreen() {
       const encoded = encodeURIComponent(message);
       const waUrl = `https://wa.me/${STUDIO_DATA.phone}?text=${encoded}`;
       
-      // 4. Limpiar carrito
+      // 5. Limpiar carrito
       clearCart();
       
-      // 5. Abrir WhatsApp
+      // 6. Abrir WhatsApp
       window.open(waUrl, '_blank');
       
-      // 6. Redirigir a home
+      // 7. Redirigir a home
       alert(`¡Orden ${orderNumber} creada exitosamente! Se abrirá WhatsApp para confirmar.`);
       setActiveScreen('home');
 
@@ -563,7 +586,9 @@ export default function CheckoutScreen() {
                     />
                     <div className="flex-1">
                       <div className="font-semibold text-sm text-[#000]">🚉 Estación del Tren (Lima)</div>
-                      <div className="text-xs text-green-600 font-semibold mt-1">✓ Envío GRATIS (desde 1 tatuaje)</div>
+                      <div className="text-xs text-[#666] mt-1">
+                        S/. 1.50 (1 tatuaje) · <span className="text-green-600 font-semibold">GRATIS desde 2 tatuajes</span>
+                      </div>
                       <div className="text-xs text-[#666] mt-1">Lunes a Sábado · 4:00 PM - 7:00 PM</div>
                     </div>
                   </label>
@@ -579,7 +604,7 @@ export default function CheckoutScreen() {
                     <div className="flex-1">
                       <div className="font-semibold text-sm text-[#000]">📦 Envío por Shalom (Todo el Perú)</div>
                       <div className="text-xs text-[#666] mt-1">
-                        S/. 1.50 (1 tatuaje) · <span className="text-green-600 font-semibold">GRATIS desde 2 tatuajes</span>
+                        A partir de 2 tatuajes · Mínimo 2 unidades
                       </div>
                       <div className="text-xs text-[#666] mt-1">Despacho: 3:00 PM mismo día</div>
                     </div>
@@ -630,16 +655,21 @@ export default function CheckoutScreen() {
                 
                 {/* Shipping info message */}
                 {deliveryMode === 'shalom' && totalItems < 2 && (
-                  <div className="text-xs text-[#666] bg-yellow-50 border border-yellow-200 rounded p-3 mt-4">
-                    🎨 <strong>¡Agrega 1 tatuaje más y el envío es gratis!</strong> · Despacho: 3:00 PM
+                  <div className="text-xs text-[#E63946] bg-red-50 border border-red-200 rounded p-3 mt-4">
+                    ⚠️ <strong>Envío por Shalom requiere mínimo 2 tatuajes.</strong> Por favor agrega más productos o elige "Estación del Tren".
                   </div>
                 )}
                 {deliveryMode === 'shalom' && totalItems >= 2 && (
-                  <div className="text-xs text-green-600 bg-green-50 border border-green-200 rounded p-3 mt-4">
-                    ✓ <strong>Envío gratis</strong> · Despacho: 3:00 PM mismo día
+                  <div className="text-xs text-[#666] bg-blue-50 border border-blue-200 rounded p-3 mt-4">
+                    📦 <strong>Envío disponible</strong> · Despacho: 3:00 PM mismo día
                   </div>
                 )}
-                {deliveryMode === 'tren' && (
+                {deliveryMode === 'tren' && totalItems === 1 && (
+                  <div className="text-xs text-[#666] bg-gray-50 border border-gray-200 rounded p-3 mt-4">
+                    📍 <strong>Costo de envío: S/. 1.50</strong> · Horario: 4:00 PM - 7:00 PM
+                  </div>
+                )}
+                {deliveryMode === 'tren' && totalItems >= 2 && (
                   <div className="text-xs text-green-600 bg-green-50 border border-green-200 rounded p-3 mt-4">
                     ✓ <strong>Envío gratis</strong> · Horario: 4:00 PM - 7:00 PM
                   </div>

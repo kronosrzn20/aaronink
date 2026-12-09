@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useCart } from '@/lib/cart-context';
 import { STUDIO_DATA } from '@/lib/catalog-data';
 
@@ -10,6 +10,45 @@ interface HeaderProps {
 
 export default function Header({ onNavigateSection }: HeaderProps) {
   const { cart, activeScreen, setActiveScreen, openDrawer } = useCart();
+  const [hasActiveOrders, setHasActiveOrders] = useState(false);
+
+  useEffect(() => {
+    checkActiveOrders();
+    
+    // Escuchar cuando se agregue una nueva orden
+    const handleOrderChange = () => {
+      checkActiveOrders();
+    };
+    
+    window.addEventListener('storage', handleOrderChange);
+    window.addEventListener('orderCreated', handleOrderChange);
+    
+    return () => {
+      window.removeEventListener('storage', handleOrderChange);
+      window.removeEventListener('orderCreated', handleOrderChange);
+    };
+  }, []);
+
+  const checkActiveOrders = () => {
+    try {
+      const stored = localStorage.getItem('aaronink_my_orders');
+      if (stored) {
+        const orders = JSON.parse(stored);
+        const now = Date.now();
+        const sevenDaysAgo = now - (7 * 24 * 60 * 60 * 1000);
+        
+        // Filtrar órdenes activas (menos de 7 días)
+        const activeOrders = orders.filter((order: any) => order.timestamp > sevenDaysAgo);
+        
+        setHasActiveOrders(activeOrders.length > 0);
+      } else {
+        setHasActiveOrders(false);
+      }
+    } catch (error) {
+      console.error('Error checking orders:', error);
+      setHasActiveOrders(false);
+    }
+  };
 
   const handleNavClick = (sectionId: string) => {
     if (activeScreen !== 'home') {
@@ -102,6 +141,21 @@ export default function Header({ onNavigateSection }: HeaderProps) {
                   </span>
                 )}
               </button>
+
+              {hasActiveOrders && (
+                <button
+                  aria-label="Mis Pedidos"
+                  className="flex flex-col items-center gap-0.5 cursor-pointer group"
+                  onClick={() => setActiveScreen('my-orders')}
+                  type="button"
+                  style={{ height: '40px' }}
+                >
+                  <div className="relative w-10 rounded bg-[#1a1a1a] hover:bg-[#2a2a2a] text-white flex items-center justify-center transition-colors duration-200" style={{ height: '28px' }}>
+                    <span className="material-symbols-outlined text-[20px]">receipt_long</span>
+                  </div>
+                  <span className="text-white text-[9px] font-medium leading-none">Pedidos</span>
+                </button>
+              )}
             </div>
           </div>
 
@@ -197,7 +251,7 @@ export default function Header({ onNavigateSection }: HeaderProps) {
                 aria-label="Consultar por WhatsApp"
               >
                 <img src="/whatsapp-icon.png" alt="WhatsApp" className="w-[16px] h-[16px]" />
-                <span>CONSULTA</span>
+                <span>Consulta</span>
               </a>
 
               <button
@@ -213,6 +267,21 @@ export default function Header({ onNavigateSection }: HeaderProps) {
                   </span>
                 )}
               </button>
+
+              {hasActiveOrders && (
+                <button
+                  aria-label="Mis Pedidos"
+                  className="flex flex-col items-center gap-0.5 cursor-pointer group"
+                  onClick={() => setActiveScreen('my-orders')}
+                  type="button"
+                  style={{ height: '40px' }}
+                >
+                  <div className="relative w-10 rounded bg-[#1a1a1a] hover:bg-[#2a2a2a] text-white flex items-center justify-center transition-colors duration-200" style={{ height: '28px' }}>
+                    <span className="material-symbols-outlined text-[20px]">receipt_long</span>
+                  </div>
+                  <span className="text-white text-[9px] font-medium leading-none">Pedidos</span>
+                </button>
+              )}
             </div>
           </div>
         </div>

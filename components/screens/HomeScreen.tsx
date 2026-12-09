@@ -281,13 +281,13 @@ export default function HomeScreen() {
 
               <div className="mb-4">
                 <h2 className="mt-0 mb-4 text-white font-display text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-tight leading-tight">
-                  En las primeras 48 horas
+                  En las primeras 24 horas
                 </h2>
               </div>
 
               <div className="mb-6">
                 <div className="text-sm text-gray-300 leading-relaxed">
-                  <p>Nuestros tatuajes evolucionan sobre tu piel. Comienzan como un trazo tenue y revelan su tono intenso entre las 48 y 72 horas, alcanzando un acabado hiperrealista que se siente como parte de ti.</p>
+                  <p>Nuestros tatuajes evolucionan sobre tu piel. Comienzan como un trazo tenue y revelan su tono intenso entre las 24 y 48 horas, alcanzando un acabado hiperrealista que se siente como parte de ti.</p>
                 </div>
               </div>
 
@@ -319,7 +319,7 @@ export default function HomeScreen() {
                     draggable={false}
                   />
                   <span className="absolute left-4 top-4 sm:left-6 sm:top-6 lg:left-7 lg:top-7 uppercase z-10 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-white text-black pointer-events-none shadow-lg text-[10px] sm:text-xs font-bold tracking-wide">
-                    En 48 horas
+                    En 24 horas
                   </span>
                 </div>
 
@@ -341,7 +341,7 @@ export default function HomeScreen() {
                       draggable={false}
                     />
                     <span className="absolute right-4 bottom-4 sm:right-6 sm:bottom-6 lg:right-7 lg:bottom-7 uppercase z-10 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-white text-black pointer-events-none shadow-lg text-[10px] sm:text-xs font-bold tracking-wide">
-                      En 72 horas
+                      En 48 horas
                     </span>
                   </div>
                 </div>

@@ -67,8 +67,49 @@ export async function POST(request: Request) {
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const { searchParams } = new URL(request.url);
+    const orderNumber = searchParams.get('order_number');
+    
+    if (orderNumber) {
+      // Obtener una orden específica con sus items
+      const orderResult = await client.execute({
+        sql: `SELECT * FROM orders WHERE order_number = ?`,
+        args: [orderNumber],
+      });
+      
+      if (orderResult.rows.length === 0) {
+        return NextResponse.json([]);
+      }
+      
+      const order = orderResult.rows[0];
+      
+      // Obtener los items de la orden con información del diseño
+      const itemsResult = await client.execute({
+        sql: `
+          SELECT 
+            od.quantity,
+            od.price_at_purchase,
+            d.title as design_title,
+            d.code as design_code,
+            d.image_path as design_image
+          FROM order_designs od
+          LEFT JOIN designs d ON od.design_id = d.id
+          WHERE od.order_id = ?
+        `,
+        args: [order.id],
+      });
+      
+      console.log('Order ID:', order.id, 'Items found:', itemsResult.rows.length); // Debug
+      
+      return NextResponse.json([{
+        ...order,
+        items: itemsResult.rows
+      }]);
+    }
+    
+    // Obtener todas las órdenes
     const result = await client.execute(`
       SELECT * FROM orders 
       ORDER BY created_at DESC

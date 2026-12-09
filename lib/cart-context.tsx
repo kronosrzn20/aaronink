@@ -12,8 +12,8 @@ interface CartContextType {
   isDrawerOpen: boolean;
   openDrawer: () => void;
   closeDrawer: () => void;
-  activeScreen: 'home' | 'catalog' | 'checkout' | 'faq' | 'correcta-aplicacion' | 'order-view';
-  setActiveScreen: (screen: 'home' | 'catalog' | 'checkout' | 'faq' | 'correcta-aplicacion' | 'order-view') => void;
+  activeScreen: 'home' | 'catalog' | 'checkout' | 'faq' | 'correcta-aplicacion' | 'order-view' | 'my-orders';
+  setActiveScreen: (screen: 'home' | 'catalog' | 'checkout' | 'faq' | 'correcta-aplicacion' | 'order-view' | 'my-orders') => void;
   selectedCatalogId: string;
   setSelectedCatalogId: (id: string) => void;
   toastMessage: string;
@@ -56,7 +56,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     return INITIAL_CART_ITEMS;
   });
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [activeScreen, setActiveScreen] = useState<'home' | 'catalog' | 'checkout' | 'faq' | 'correcta-aplicacion' | 'order-view'>('home');
+  const [activeScreen, setActiveScreen] = useState<'home' | 'catalog' | 'checkout' | 'faq' | 'correcta-aplicacion' | 'order-view' | 'my-orders'>('home');
   const [selectedCatalogId, setSelectedCatalogId] = useState('cat-brazo-completo');
   const [toastMessage, setToastMessage] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
