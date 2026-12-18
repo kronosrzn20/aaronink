@@ -536,7 +536,7 @@ export default function HomeScreen() {
                     <tr className="border-b border-gray-200">
                       <td className="p-4 text-black font-medium">Tatuajes personalizados</td>
                       <td className="p-4 text-center">
-                        <span className="text-green-600 text-xl">✓</span>
+                        <span className="text-red-500 text-xl">✗</span>
                       </td>
                       <td className="p-4 text-center">
                         <span className="text-red-500 text-xl">✗</span>
