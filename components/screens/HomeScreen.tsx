@@ -215,7 +215,7 @@ export default function HomeScreen() {
       {/* ==========================================
           MARQUEE SECTION - Infinite scroll
       =========================================== */}
-      <section className="w-full bg-black py-3 overflow-hidden border-b border-white/10">
+      <section className="w-full bg-black py-3 overflow-hidden border-b border-white/10 pointer-events-none">
         <div className="flex gap-8 animate-marquee">
           {[...Array(6)].map((_, index) => (
             <div key={index} className="flex gap-8 flex-shrink-0">
