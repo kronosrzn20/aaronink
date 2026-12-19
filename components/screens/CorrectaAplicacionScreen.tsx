@@ -99,7 +99,7 @@ export default function CorrectaAplicacionScreen() {
           <nav className="flex items-center justify-center gap-2 text-xs uppercase tracking-widest text-[#666] font-medium mb-4">
             <button
               onClick={() => setActiveScreen('home')}
-              className="hover:text-[#E63946] transition-colors cursor-pointer"
+              className="hover:text-[#5b4fb8] transition-colors cursor-pointer"
             >
               Inicio
             </button>

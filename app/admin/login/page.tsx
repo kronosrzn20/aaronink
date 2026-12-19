@@ -74,7 +74,7 @@ export default function LoginPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 bg-[#050505] border border-[#1F1F1F] rounded-lg text-[#F4F1EA] focus:outline-none focus:border-[#E63946] transition-colors"
+                className="w-full px-4 py-3 bg-[#050505] border border-[#1F1F1F] rounded-lg text-[#F4F1EA] focus:outline-none focus:border-[#5b4fb8] transition-colors"
                 placeholder="admin@aaronink.com"
                 required
               />
@@ -88,7 +88,7 @@ export default function LoginPage() {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 bg-[#050505] border border-[#1F1F1F] rounded-lg text-[#F4F1EA] focus:outline-none focus:border-[#E63946] transition-colors"
+                className="w-full px-4 py-3 bg-[#050505] border border-[#1F1F1F] rounded-lg text-[#F4F1EA] focus:outline-none focus:border-[#5b4fb8] transition-colors"
                 placeholder="••••••••"
                 required
               />
@@ -97,7 +97,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full px-4 py-3 bg-[#E63946] hover:bg-[#D62839] disabled:bg-[#E63946]/50 text-[#F4F1EA] font-bold rounded-lg transition-colors"
+              className="w-full px-4 py-3 bg-[#5b4fb8] hover:bg-[#4a3f9a] disabled:bg-[#5b4fb8]/50 text-[#F4F1EA] font-bold rounded-lg transition-colors"
             >
               {loading ? 'Iniciando sesión...' : 'Iniciar Sesión'}
             </button>

@@ -127,12 +127,12 @@ export default function CatalogScreen() {
         {/* Badge y título sobre la imagen */}
         <div className="absolute bottom-0 left-0 right-0 px-4 sm:px-6 lg:px-8 pb-8">
           <div className="max-w-7xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] bg-[#E63946] text-[#F4F1EA] text-xs font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[2px] bg-[#5b4fb8] text-[#F4F1EA] text-xs font-bold uppercase tracking-wider mb-3">
               <span className="material-symbols-outlined text-[16px]">collections_bookmark</span>
               <span>{currentCatalog.badge_label}</span>
             </div>
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-[#F4F1EA] leading-none">
-              {currentCatalog.title}<span className="text-[#E63946]">.</span>
+              {currentCatalog.title}<span className="text-[#5b4fb8]">.</span>
             </h1>
           </div>
         </div>
@@ -146,14 +146,14 @@ export default function CatalogScreen() {
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#666] font-medium">
               <button
                 onClick={() => setActiveScreen('home')}
-                className="hover:text-[#E63946] transition-colors cursor-pointer"
+                className="hover:text-[#5b4fb8] transition-colors cursor-pointer"
               >
                 Inicio
               </button>
               <span className="text-[#999]">/</span>
               <button
                 onClick={() => setActiveScreen('home')}
-                className="hover:text-[#E63946] transition-colors cursor-pointer"
+                className="hover:text-[#5b4fb8] transition-colors cursor-pointer"
               >
                 Catálogos
               </button>
@@ -163,7 +163,7 @@ export default function CatalogScreen() {
 
             {/* Rapid Switcher for All 7 Real Catalogs */}
             <div className="relative inline-flex items-center bg-white rounded-[2px] px-4 py-2.5 gap-2.5 border border-[#DDD] w-full sm:w-auto">
-              <span className="material-symbols-outlined text-[#E63946] text-[18px] shrink-0">folder_open</span>
+              <span className="material-symbols-outlined text-[#5b4fb8] text-[18px] shrink-0">folder_open</span>
               <label className="sr-only" htmlFor="catalogSwitcher">
                 Cambiar de catálogo
               </label>
@@ -190,22 +190,22 @@ export default function CatalogScreen() {
           {/* Spec Tags Row */}
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] bg-white text-[#000] text-xs uppercase tracking-wider font-semibold border border-[#DDD] min-h-[44px]">
-              <span className="material-symbols-outlined text-[16px] text-[#E63946]">timer</span>
+              <span className="material-symbols-outlined text-[16px] text-[#5b4fb8]">timer</span>
               <span>Duración: 12-14 Días</span>
             </div>
             <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] bg-white text-[#000] text-xs uppercase tracking-wider font-semibold border border-[#DDD] min-h-[44px]">
-              <span className="material-symbols-outlined text-[16px] text-[#E63946]">view_quilt</span>
+              <span className="material-symbols-outlined text-[16px] text-[#5b4fb8]">view_quilt</span>
               <span>{designs.length} Diseños</span>
             </div>
             <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] bg-white text-[#000] text-xs uppercase tracking-wider font-semibold border border-[#DDD] min-h-[44px]">
-              <span className="material-symbols-outlined text-[16px] text-[#E63946]">water_drop</span>
+              <span className="material-symbols-outlined text-[16px] text-[#5b4fb8]">water_drop</span>
               <span>Resistente al Agua</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* GRID GALLERY SECTION - OVLEM STYLE */}
+      {/* GRID GALLERY SECTION */}
       <section className="w-full bg-[#F2F2F2] px-4 sm:px-6 lg:px-8 py-8">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6">
@@ -241,7 +241,7 @@ export default function CatalogScreen() {
 
                   {/* Botón */}
                   <button
-                    className="w-full bg-[#000] hover:bg-[#E63946] text-white text-[10px] md:text-xs font-bold py-2 md:py-2.5 transition-colors uppercase tracking-wider rounded mt-auto"
+                    className="w-full bg-[#000] hover:bg-[#5b4fb8] text-white text-[10px] md:text-xs font-bold py-2 md:py-2.5 transition-colors uppercase tracking-wider rounded mt-auto"
                     onClick={(e) => {
                       e.stopPropagation();
                       handleAddDesignToCart(e, design);
@@ -261,28 +261,28 @@ export default function CatalogScreen() {
       <section className="w-full bg-[#F2F2F2] px-4 sm:px-6 lg:px-8 py-16 border-t border-[#DDD]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div className="p-7 rounded-[2px] bg-white flex flex-col gap-2.5 border border-[#DDD] hover:border-[#999] transition-colors">
-            <span className="font-display text-5xl text-[#E63946] font-bold pb-2 border-b border-[#E63946]/40 w-fit">01</span>
+            <span className="font-display text-5xl text-[#5b4fb8] font-bold pb-2 border-b border-[#5b4fb8]/40 w-fit">01</span>
             <span className="font-display text-xl font-bold uppercase text-[#000] tracking-wide mt-1">Colocación 90 Seg</span>
             <p className="text-xs sm:text-sm text-[#666] leading-relaxed">
               Limpia la zona con alcohol, posiciona la lámina transfer y presiona uniformemente con un paño húmedo durante 90 segundos.
             </p>
           </div>
           <div className="p-7 rounded-[2px] bg-white flex flex-col gap-2.5 border border-[#DDD] hover:border-[#999] transition-colors">
-            <span className="font-display text-5xl text-[#E63946] font-bold pb-2 border-b border-[#E63946]/40 w-fit">02</span>
+            <span className="font-display text-5xl text-[#5b4fb8] font-bold pb-2 border-b border-[#5b4fb8]/40 w-fit">02</span>
             <span className="font-display text-xl font-bold uppercase text-[#000] tracking-wide mt-1">Oxidación Jagua</span>
             <p className="text-xs sm:text-sm text-[#666] leading-relaxed">
               El color inicial es translúcido. Reacciona con la queratina de la piel y alcanza máxima oscuridad en 24 a 36 horas.
             </p>
           </div>
           <div className="p-7 rounded-[2px] bg-white flex flex-col gap-2.5 border border-[#DDD] hover:border-[#999] transition-colors">
-            <span className="font-display text-5xl text-[#E63946] font-bold pb-2 border-b border-[#E63946]/40 w-fit">03</span>
+            <span className="font-display text-5xl text-[#5b4fb8] font-bold pb-2 border-b border-[#5b4fb8]/40 w-fit">03</span>
             <span className="font-display text-xl font-bold uppercase text-[#000] tracking-wide mt-1">12 a 14 Días</span>
             <p className="text-xs sm:text-sm text-[#666] leading-relaxed">
               Sin brillo plástico. Luce como un tatuaje real con aguja bajo la dermis superficial, resistente a ducha y sudor.
             </p>
           </div>
           <div className="p-7 rounded-[2px] bg-white flex flex-col gap-2.5 border border-[#DDD] hover:border-[#999] transition-colors">
-            <span className="font-display text-5xl text-[#E63946] font-bold pb-2 border-b border-[#E63946]/40 w-fit">04</span>
+            <span className="font-display text-5xl text-[#5b4fb8] font-bold pb-2 border-b border-[#5b4fb8]/40 w-fit">04</span>
             <span className="font-display text-xl font-bold uppercase text-[#000] tracking-wide mt-1">Cero Dolor</span>
             <p className="text-xs sm:text-sm text-[#666] leading-relaxed">
               100% orgánico, hipoalergénico y con desvanecimiento progresivo natural sin dejar manchas ni marcas dérmicas.
@@ -296,13 +296,13 @@ export default function CatalogScreen() {
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6 p-7 sm:p-9 rounded-[2px] bg-white border border-[#DDD]">
           <div className="flex flex-col gap-2.5 max-w-xl">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-[#E63946]" />
-              <span className="text-xs uppercase tracking-widest text-[#E63946] font-bold">
+              <span className="w-2 h-2 bg-[#5b4fb8]" />
+              <span className="text-xs uppercase tracking-widest text-[#5b4fb8] font-bold">
                 Pago Seguro
               </span>
             </div>
             <h3 className="font-display text-3xl sm:text-4xl uppercase text-[#000] tracking-tight font-bold">
-              Paga vía Yape o Plin<span className="text-[#E63946]">.</span>
+              Paga vía Yape o Plin<span className="text-[#5b4fb8]">.</span>
             </h3>
             <p className="text-xs sm:text-sm text-[#666] leading-relaxed">
               Número oficial: <strong className="text-[#000] font-bold">{STUDIO_DATA.yapeNumber}</strong> a nombre de{' '}
@@ -318,7 +318,7 @@ export default function CatalogScreen() {
               }}
               type="button"
             >
-              <span className="material-symbols-outlined text-[20px] text-[#E63946]">shopping_bag</span>
+              <span className="material-symbols-outlined text-[20px] text-[#5b4fb8]">shopping_bag</span>
               <span>Ver Mi Carrito ({cart.length})</span>
             </button>
           </div>

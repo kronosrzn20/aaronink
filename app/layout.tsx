@@ -47,7 +47,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#050505] text-[#F4F1EA] antialiased min-h-screen selection:bg-[#E63946] selection:text-[#F4F1EA] relative overflow-x-hidden" suppressHydrationWarning>
+      <body className="bg-[#050505] text-[#F4F1EA] antialiased min-h-screen selection:bg-[#5b4fb8] selection:text-[#F4F1EA] relative overflow-x-hidden" suppressHydrationWarning>
         {children}
       </body>
     </html>

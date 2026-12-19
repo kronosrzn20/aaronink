@@ -46,8 +46,8 @@ export default function HomeScreen() {
       imagePosition: "object-top" // Niño completo desde arriba
     },
     {
-      label: "ESTILO EN TU PIEL",
-      title: "SIN COMPROMISO",
+      label: "TATUAJES TEMPORALES",
+      title: "12 A 14 DÍAS",
       image: "/assets/slider/slide-2.jpg",
       cta: "Descubre el tuyo",
       ctaIcon: "search",
@@ -136,9 +136,9 @@ export default function HomeScreen() {
   return (
     <div className="flex flex-col w-full text-[#F4F1EA]">
       {/* ==========================================
-          HERO CAROUSEL SECTION - OVLEM STYLE
+          HERO CAROUSEL SECTION
       =========================================== */}
-      <section className="relative w-full overflow-hidden bg-[#050505] h-[500px] sm:h-[450px] lg:h-[480px] border-b border-[#E63946]/35">
+      <section className="relative w-full overflow-hidden bg-[#050505] h-[500px] sm:h-[450px] lg:h-[480px] border-b border-[#5b4fb8]/35">
         {/* Slides Container */}
         <div className="relative w-full h-full">
           {slides.map((slide, index) => (
@@ -182,29 +182,29 @@ export default function HomeScreen() {
         {/* Navigation Arrows */}
         <button
           onClick={prevSlide}
-          className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 items-center justify-center bg-[#0C0C0E]/80 hover:bg-[#E63946] border border-white/20 hover:border-[#E63946] rounded-[2px] text-[#F4F1EA] transition-all duration-200 backdrop-blur-sm"
+          className="absolute left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 flex items-center justify-center bg-black/40 hover:bg-[#5b4fb8] backdrop-blur-sm rounded-full text-white transition-all duration-200"
           aria-label="Slide anterior"
         >
-          <span className="material-symbols-outlined text-[28px]">chevron_left</span>
+          <span className="material-symbols-outlined text-[24px]">chevron_left</span>
         </button>
         <button
           onClick={nextSlide}
-          className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 items-center justify-center bg-[#0C0C0E]/80 hover:bg-[#E63946] border border-white/20 hover:border-[#E63946] rounded-[2px] text-[#F4F1EA] transition-all duration-200 backdrop-blur-sm"
+          className="absolute right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 flex items-center justify-center bg-black/40 hover:bg-[#5b4fb8] backdrop-blur-sm rounded-full text-white transition-all duration-200"
           aria-label="Siguiente slide"
         >
-          <span className="material-symbols-outlined text-[28px]">chevron_right</span>
+          <span className="material-symbols-outlined text-[24px]">chevron_right</span>
         </button>
 
-        {/* Dots Indicators */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3">
+        {/* Dots Indicators - Minimal bars */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
           {slides.map((_, index) => (
             <button
               key={index}
               onClick={() => goToSlide(index)}
-              className={`transition-all duration-300 rounded-full ${
+              className={`transition-all duration-300 rounded-full cursor-pointer ${
                 index === currentSlide
-                  ? 'w-10 h-2 bg-[#E63946]'
-                  : 'w-2 h-2 bg-white/40 hover:bg-white/60'
+                  ? 'w-8 h-2 bg-[#5b4fb8]'
+                  : 'w-6 h-1.5 bg-white/40 hover:bg-white/60'
               }`}
               aria-label={`Ir al slide ${index + 1}`}
             />
@@ -221,7 +221,7 @@ export default function HomeScreen() {
             <div key={index} className="flex gap-8 flex-shrink-0">
               <div className="flex items-center gap-2.5 whitespace-nowrap">
                 <span className="text-white text-base sm:text-lg font-display tracking-tight pointer-events-none">
-                  Textura hiperrealista
+                  Duración 12-14 días
                 </span>
                 <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden flex-shrink-0 pointer-events-none">
                   <img
@@ -235,7 +235,7 @@ export default function HomeScreen() {
 
               <div className="flex items-center gap-2.5 whitespace-nowrap">
                 <span className="text-white text-base sm:text-lg font-display tracking-tight pointer-events-none">
-                  Variedad de diseños
+                  Pigmento natural de jagua
                 </span>
                 <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden flex-shrink-0 pointer-events-none">
                   <img
@@ -249,7 +249,7 @@ export default function HomeScreen() {
 
               <div className="flex items-center gap-2.5 whitespace-nowrap">
                 <span className="text-white text-base sm:text-lg font-display tracking-tight pointer-events-none">
-                  100% Natural
+                  Aplicación indolora
                 </span>
                 <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden flex-shrink-0 pointer-events-none">
                   <img
@@ -266,7 +266,7 @@ export default function HomeScreen() {
       </section>
 
       {/* ==========================================
-          TU TATUAJE COBRA VIDA - Interactive Comparison (OVLEM Style)
+          TU TATUAJE COBRA VIDA - Interactive Comparison
       =========================================== */}
       <section className="w-full bg-black" style={{ paddingTop: '30px', paddingBottom: '30px' }}>
         <div className="max-w-[1920px] mx-auto px-6 sm:px-8 lg:px-12">
@@ -275,19 +275,19 @@ export default function HomeScreen() {
             <div className="w-full lg:flex-1 self-center">
               <div className="mb-3">
                 <div className="text-white text-sm sm:text-base lg:text-lg uppercase tracking-tight mb-2 font-semibold">
-                  TU TATUAJE COBRA VIDA
+                  EVOLUCIÓN PROGRESIVA
                 </div>
               </div>
 
               <div className="mb-4">
                 <h2 className="mt-0 mb-4 text-white font-display text-2xl sm:text-3xl lg:text-[36px] font-bold tracking-tight leading-tight">
-                  En las primeras 24 horas
+                  0 a 24 horas
                 </h2>
               </div>
 
               <div className="mb-6">
                 <div className="text-sm text-gray-300 leading-relaxed">
-                  <p>Nuestros tatuajes evolucionan sobre tu piel. Comienzan como un trazo tenue y revelan su tono intenso entre las 24 y 48 horas, alcanzando un acabado hiperrealista que se siente como parte de ti.</p>
+                  <p>La tinta de jagua se activa gradualmente en tu piel. Inicia con un tono sutil que se intensifica progresivamente durante las primeras horas, revelando su pigmentación completa y textura profesional que parece tatuaje permanente.</p>
                 </div>
               </div>
 
@@ -319,7 +319,7 @@ export default function HomeScreen() {
                     draggable={false}
                   />
                   <span className="absolute left-4 top-4 sm:left-6 sm:top-6 lg:left-7 lg:top-7 uppercase z-10 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-white text-black pointer-events-none shadow-lg text-[10px] sm:text-xs font-bold tracking-wide">
-                    En 24 horas
+                    0 horas
                   </span>
                 </div>
 
@@ -341,7 +341,7 @@ export default function HomeScreen() {
                       draggable={false}
                     />
                     <span className="absolute right-4 bottom-4 sm:right-6 sm:bottom-6 lg:right-7 lg:bottom-7 uppercase z-10 px-2.5 py-1.5 sm:px-3 sm:py-2 bg-white text-black pointer-events-none shadow-lg text-[10px] sm:text-xs font-bold tracking-wide">
-                      En 48 horas
+                      24 horas
                     </span>
                   </div>
                 </div>
@@ -384,18 +384,18 @@ export default function HomeScreen() {
         <div className="max-w-7xl mx-auto flex flex-col gap-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#E63946] px-3 py-1 rounded-[2px] bg-white border-b border-[#E63946]">
+              <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#5b4fb8] px-3 py-1 rounded-[2px] bg-white border-b border-[#5b4fb8]">
                 Archivos Flash Oficiales
               </span>
               <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-black mt-2 leading-[0.96]">
-                LOS 7 CATÁLOGOS REALES<span className="text-[#E63946]">.</span>
+                NUESTROS CATÁLOGOS<span className="text-[#5b4fb8]">.</span>
               </h2>
               <p className="font-body text-[#666] text-sm sm:text-base max-w-xl mt-3 leading-relaxed">
                 Cada catálogo contiene láminas de alta resolución. Añádelos a tu orden o solicita de inmediato por WhatsApp enviando la captura del diseño que deseas.
               </p>
             </div>
             <div className="flex items-center gap-2 text-[#666] text-xs uppercase font-semibold px-4 py-2 rounded-[2px] bg-white border border-[#ddd] w-fit">
-              <span className="material-symbols-outlined text-[18px] text-[#E63946]">sync</span>
+              <span className="material-symbols-outlined text-[18px] text-[#5b4fb8]">sync</span>
               <span>Plantillas listas para estarcido dérmico</span>
             </div>
           </div>
@@ -428,14 +428,14 @@ export default function HomeScreen() {
                         referrerPolicy="no-referrer"
                       />
                       {/* Badge más pequeño */}
-                      <div className="absolute top-3 right-3 px-2 py-1 text-[10px] uppercase font-bold bg-[#E63946] text-white rounded">
+                      <div className="absolute top-3 right-3 px-2 py-1 text-[10px] uppercase font-bold bg-[#5b4fb8] text-white rounded">
                         {catalog.badge_label}
                       </div>
                     </div>
 
                     {/* Contenido más compacto */}
                     <div className="flex flex-col p-3 md:p-4 gap-2">
-                      <h3 className="font-display text-sm md:text-base font-bold uppercase text-black group-hover:text-[#E63946] transition-colors tracking-tight leading-tight line-clamp-2">
+                      <h3 className="font-display text-sm md:text-base font-bold uppercase text-black group-hover:text-[#5b4fb8] transition-colors tracking-tight leading-tight line-clamp-2">
                         {catalog.title}
                       </h3>
                       
@@ -445,7 +445,7 @@ export default function HomeScreen() {
 
                       {/* Botón más pequeño */}
                       <button
-                        className="w-full mt-2 px-3 py-2 md:py-2.5 bg-black group-hover:bg-[#E63946] text-white font-bold text-[10px] md:text-xs uppercase tracking-wider transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer rounded"
+                        className="w-full mt-2 px-3 py-2 md:py-2.5 bg-black group-hover:bg-[#5b4fb8] text-white font-bold text-[10px] md:text-xs uppercase tracking-wider transition-colors duration-200 flex items-center justify-center gap-1.5 cursor-pointer rounded"
                         onClick={(e) => {
                           e.stopPropagation();
                           handleOpenCatalog(catalog.id);
@@ -465,131 +465,337 @@ export default function HomeScreen() {
       </section>
 
       {/* ==========================================
-          AARONINK VS OTRAS MARCAS - Comparison Table
+          COMPARACIÓN AARONINK VS OTRAS MARCAS
       =========================================== */}
-      <section className="w-full bg-[#F2F2F2] py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left: Text Content */}
-            <div className="lg:col-span-5">
-              <div className="mb-3">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#666]">
-                  AARONINK VS OTRAS MARCAS
-                </span>
-              </div>
-              
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-black mb-6 leading-tight">
-                Tatuajes temporales de alta calidad
-              </h2>
-              
-              <div className="space-y-4 text-sm text-[#666] leading-relaxed mb-8">
-                <p>
-                  Creada con ingredientes 100% orgánicos y seguros, nuestra fórmula vegetal ofrece una experiencia indolora, duradera y completamente natural.
-                </p>
-                <p>
-                  AARONINK no busca imitar, sino reinventar la forma en que te expresas, combinando moda, arte y rebeldía en un solo gesto efímero.
-                </p>
+      <section className="w-full bg-gradient-to-b from-[#e8e9f0] to-[#f5f5f8] py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          {/* Header */}
+          <div className="text-left mb-12 max-w-2xl">
+            <p className="text-xs uppercase tracking-wider text-gray-500 mb-2 font-semibold">
+              AARONINK VS OTRAS MARCAS
+            </p>
+            <h2 className="text-4xl sm:text-5xl font-bold text-black mb-4 leading-tight">
+              Tatuajes temporales de alta calidad
+            </h2>
+            <p className="text-gray-600 text-base leading-relaxed mb-2">
+              Creada con ingredientes 100% orgánicos y seguros, nuestra fórmula vegetal ofrece una experiencia indolora, duradera y completamente natural.
+            </p>
+            <p className="text-gray-600 text-base leading-relaxed">
+              AARONINK no busca imitar, sino reinventar la forma en que te expresas, combinando moda, arte y rebeldía en un solo gesto efímero.
+            </p>
+          </div>
+
+          {/* Mobile: Scroll Horizontal */}
+          <div className="lg:hidden overflow-x-auto pb-4 -mx-4 px-4">
+            <div className="flex gap-4 min-w-max">
+              {/* Features Column - Mobile */}
+              <div className="w-[200px] flex-shrink-0">
+                <div className="bg-black rounded-3xl p-6 h-full flex flex-col shadow-xl">
+                  <div className="mb-6">
+                    <div className="flex items-center gap-2 mb-4">
+                      <div className="w-8 h-8 border-2 border-white rounded-full flex items-center justify-center">
+                        <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                        </svg>
+                      </div>
+                      <span className="text-white text-xs font-medium">Compara</span>
+                    </div>
+                    <h3 className="text-white font-bold text-lg">Características</h3>
+                  </div>
+                  
+                  <div className="space-y-5 flex-1">
+                    <div className="text-white text-sm py-3.5">
+                      Dura hasta 2 semanas
+                    </div>
+                    <div className="text-white text-sm py-3.5">
+                      Textura hiperrealista
+                    </div>
+                    <div className="text-white text-sm py-3.5">
+                      Tatuajes personalizados
+                    </div>
+                    <div className="text-white text-sm py-3.5">
+                      Fácil aplicación
+                    </div>
+                    <div className="text-white text-sm py-3.5">
+                      Resistente al agua
+                    </div>
+                    <div className="text-white text-sm py-3.5">
+                      Mangas completas
+                    </div>
+                    <div className="text-white text-sm py-3.5">
+                      Viral en redes
+                    </div>
+                    <div className="text-white text-sm py-3.5">
+                      Envío rápido
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              <a
-                href="#catalogos-grid"
-                className="inline-flex items-center justify-center px-8 py-3 bg-black text-white font-bold text-xs uppercase tracking-wide hover:bg-[#E63946] transition-colors"
-              >
-                Ver todos los tatuajes
-              </a>
+              {/* AaronInk Column - Mobile */}
+              <div className="w-[180px] flex-shrink-0">
+                <div className="bg-white rounded-3xl overflow-hidden h-full shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_30px_rgba(91,79,184,0.15)] transition-all duration-300">
+                  <div className="p-5 text-center border-b border-gray-100">
+                    <p className="text-[#5b4fb8] text-base font-bold mb-2">AaronInk</p>
+                    <p className="text-xs text-gray-500">Calidad superior</p>
+                  </div>
+                  
+                  <div className="p-5 space-y-5">
+                    {/* Dura hasta 2 semanas */}
+                    <div className="flex items-center justify-center py-3.5">
+                      <div className="w-5 h-5 bg-[#5b4fb8] rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                    </div>
+                    {/* Textura hiperrealista */}
+                    <div className="flex items-center justify-center py-3.5">
+                      <div className="w-5 h-5 bg-[#5b4fb8] rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                    </div>
+                    {/* Tatuajes personalizados - NO DISPONIBLE */}
+                    <div className="flex items-center justify-center py-3.5">
+                      <div className="w-5 h-5 bg-gray-300 rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                    </div>
+                    {/* Fácil aplicación */}
+                    <div className="flex items-center justify-center py-3.5">
+                      <div className="w-5 h-5 bg-[#5b4fb8] rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                    </div>
+                    {/* Resistente al agua */}
+                    <div className="flex items-center justify-center py-3.5">
+                      <div className="w-5 h-5 bg-[#5b4fb8] rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                    </div>
+                    {/* Mangas completas */}
+                    <div className="flex items-center justify-center py-3.5">
+                      <div className="w-5 h-5 bg-[#5b4fb8] rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                    </div>
+                    {/* Viral en redes */}
+                    <div className="flex items-center justify-center py-3.5">
+                      <div className="w-5 h-5 bg-[#5b4fb8] rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                    </div>
+                    {/* Envío rápido */}
+                    <div className="flex items-center justify-center py-3.5">
+                      <div className="w-5 h-5 bg-[#5b4fb8] rounded-full flex items-center justify-center">
+                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-5 pt-0">
+                    <a
+                      href="#catalogos-grid"
+                      className="block w-full text-center px-6 py-3 bg-[#5b4fb8] hover:bg-[#4a3f9a] text-white font-semibold text-sm rounded-full transition-colors"
+                    >
+                      Ver Catálogo
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Otras Marcas Column - Mobile */}
+              <div className="w-[180px] flex-shrink-0">
+                <div className="bg-white rounded-3xl overflow-hidden h-full shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_30px_rgba(91,79,184,0.15)] transition-all duration-300">
+                  <div className="p-5 text-center border-b border-gray-100">
+                    <p className="text-gray-700 text-base font-bold mb-2">Otras Marcas</p>
+                    <p className="text-xs text-gray-500">Estándar</p>
+                  </div>
+                  
+                  <div className="p-5 space-y-5">
+                    {[...Array(8)].map((_, i) => (
+                      <div key={i} className="flex items-center justify-center py-3.5">
+                        <div className="w-5 h-5 bg-gray-200 rounded-full flex items-center justify-center">
+                          <svg className="w-3 h-3 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                          </svg>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop: Scroll Horizontal con 3 columnas */}
+          <div className="hidden lg:block overflow-x-auto pb-4">
+            <div className="flex gap-5 min-w-max">
+              {/* Features Column */}
+              <div className="w-[280px] flex-shrink-0">
+              <div className="bg-black rounded-3xl p-8 h-full flex flex-col shadow-[0_4px_20px_rgba(0,0,0,0.12)]">
+                <div className="mb-8">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-10 h-10 border-2 border-white rounded-full flex items-center justify-center">
+                      <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                      </svg>
+                    </div>
+                    <span className="text-white text-sm font-medium">Compara</span>
+                  </div>
+                  <h3 className="text-white font-bold text-xl">Características</h3>
+                </div>
+                
+                <div className="space-y-6 flex-1">
+                  <div className="text-white text-[15px] leading-relaxed py-4">
+                    Dura hasta 2 semanas
+                  </div>
+                  <div className="text-white text-[15px] leading-relaxed py-4">
+                    Textura hiperrealista
+                  </div>
+                  <div className="text-white text-[15px] leading-relaxed py-4">
+                    Tatuajes personalizados
+                  </div>
+                  <div className="text-white text-[15px] leading-relaxed py-4">
+                    Fácil aplicación
+                  </div>
+                  <div className="text-white text-[15px] leading-relaxed py-4">
+                    Resistente al agua
+                  </div>
+                  <div className="text-white text-[15px] leading-relaxed py-4">
+                    Mangas completas
+                  </div>
+                  <div className="text-white text-[15px] leading-relaxed py-4">
+                    Viral en redes
+                  </div>
+                  <div className="text-white text-[15px] leading-relaxed py-4">
+                    Envío rápido
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* Right: Comparison Table */}
-            <div className="lg:col-span-7">
-              <div className="bg-white rounded-lg shadow-sm overflow-hidden">
-                <table className="w-full">
-                  <thead>
-                    <tr className="bg-white border-b border-gray-200">
-                      <th className="text-left p-4 font-bold text-sm uppercase tracking-wide text-black"></th>
-                      <th className="text-center p-4 font-bold text-sm uppercase tracking-wide bg-black text-white">
-                        AARONINK
-                      </th>
-                      <th className="text-center p-4 font-bold text-sm uppercase tracking-wide text-black">
-                        Otras marcas
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="text-sm">
-                    <tr className="border-b border-gray-200">
-                      <td className="p-4 text-black font-medium">Dura hasta 2 semanas</td>
-                      <td className="p-4 text-center">
-                        <span className="text-green-600 text-xl">✓</span>
-                      </td>
-                      <td className="p-4 text-center">
-                        <span className="text-red-500 text-xl">✗</span>
-                      </td>
-                    </tr>
-                    <tr className="bg-gray-50 border-b border-gray-200">
-                      <td className="p-4 text-black font-medium">Textura hiperrealista</td>
-                      <td className="p-4 text-center bg-gray-100">
-                        <span className="text-green-600 text-xl">✓</span>
-                      </td>
-                      <td className="p-4 text-center">
-                        <span className="text-red-500 text-xl">✗</span>
-                      </td>
-                    </tr>
-                    <tr className="border-b border-gray-200">
-                      <td className="p-4 text-black font-medium">Tatuajes personalizados</td>
-                      <td className="p-4 text-center">
-                        <span className="text-red-500 text-xl">✗</span>
-                      </td>
-                      <td className="p-4 text-center">
-                        <span className="text-red-500 text-xl">✗</span>
-                      </td>
-                    </tr>
-                    <tr className="bg-gray-50 border-b border-gray-200">
-                      <td className="p-4 text-black font-medium">Fácil aplicación</td>
-                      <td className="p-4 text-center bg-gray-100">
-                        <span className="text-green-600 text-xl">✓</span>
-                      </td>
-                      <td className="p-4 text-center">
-                        <span className="text-red-500 text-xl">✗</span>
-                      </td>
-                    </tr>
-                    <tr className="border-b border-gray-200">
-                      <td className="p-4 text-black font-medium">Resistente al agua</td>
-                      <td className="p-4 text-center">
-                        <span className="text-green-600 text-xl">✓</span>
-                      </td>
-                      <td className="p-4 text-center">
-                        <span className="text-red-500 text-xl">✗</span>
-                      </td>
-                    </tr>
-                    <tr className="bg-gray-50 border-b border-gray-200">
-                      <td className="p-4 text-black font-medium">Disponible en mangas completas</td>
-                      <td className="p-4 text-center bg-gray-100">
-                        <span className="text-green-600 text-xl">✓</span>
-                      </td>
-                      <td className="p-4 text-center">
-                        <span className="text-red-500 text-xl">✗</span>
-                      </td>
-                    </tr>
-                    <tr className="border-b border-gray-200">
-                      <td className="p-4 text-black font-medium">Viral en redes sociales</td>
-                      <td className="p-4 text-center">
-                        <span className="text-green-600 text-xl">✓</span>
-                      </td>
-                      <td className="p-4 text-center">
-                        <span className="text-red-500 text-xl">✗</span>
-                      </td>
-                    </tr>
-                    <tr className="bg-gray-50">
-                      <td className="p-4 text-black font-medium">Envío rápido</td>
-                      <td className="p-4 text-center bg-gray-100">
-                        <span className="text-green-600 text-xl">✓</span>
-                      </td>
-                      <td className="p-4 text-center">
-                        <span className="text-red-500 text-xl">✗</span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+              {/* AaronInk Column */}
+              <div className="w-[280px] flex-shrink-0">
+              <div className="bg-white rounded-3xl overflow-hidden h-full shadow-xl">
+                <div className="p-8 text-center border-b border-gray-100">
+                  <p className="text-[#5b4fb8] text-xl font-bold mb-2">AaronInk</p>
+                  <p className="text-sm text-gray-500">Calidad superior</p>
+                </div>
+                
+                <div className="p-8 space-y-6">
+                  {/* Dura hasta 2 semanas */}
+                  <div className="flex items-center justify-center py-4">
+                    <div className="w-6 h-6 bg-[#5b4fb8] rounded-full flex items-center justify-center">
+                      <svg className="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                  {/* Textura hiperrealista */}
+                  <div className="flex items-center justify-center py-4">
+                    <div className="w-6 h-6 bg-[#5b4fb8] rounded-full flex items-center justify-center">
+                      <svg className="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                  {/* Tatuajes personalizados - NO DISPONIBLE */}
+                  <div className="flex items-center justify-center py-4">
+                    <div className="w-6 h-6 bg-gray-300 rounded-full flex items-center justify-center">
+                      <svg className="w-3.5 h-3.5 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                  {/* Fácil aplicación */}
+                  <div className="flex items-center justify-center py-4">
+                    <div className="w-6 h-6 bg-[#5b4fb8] rounded-full flex items-center justify-center">
+                      <svg className="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                  {/* Resistente al agua */}
+                  <div className="flex items-center justify-center py-4">
+                    <div className="w-6 h-6 bg-[#5b4fb8] rounded-full flex items-center justify-center">
+                      <svg className="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                  {/* Mangas completas */}
+                  <div className="flex items-center justify-center py-4">
+                    <div className="w-6 h-6 bg-[#5b4fb8] rounded-full flex items-center justify-center">
+                      <svg className="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                  {/* Viral en redes */}
+                  <div className="flex items-center justify-center py-4">
+                    <div className="w-6 h-6 bg-[#5b4fb8] rounded-full flex items-center justify-center">
+                      <svg className="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                  {/* Envío rápido */}
+                  <div className="flex items-center justify-center py-4">
+                    <div className="w-6 h-6 bg-[#5b4fb8] rounded-full flex items-center justify-center">
+                      <svg className="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-8 pt-0">
+                  <a
+                    href="#catalogos-grid"
+                    className="block w-full text-center px-8 py-3.5 bg-[#5b4fb8] hover:bg-[#4a3f9a] text-white font-semibold text-[15px] rounded-full transition-colors"
+                  >
+                    Ver Catálogo
+                  </a>
+                </div>
               </div>
+            </div>
+
+              {/* Otras Marcas Column */}
+              <div className="w-[280px] flex-shrink-0">
+              <div className="bg-white rounded-3xl overflow-hidden h-full shadow-xl">
+                <div className="p-8 text-center border-b border-gray-100">
+                  <p className="text-gray-700 text-xl font-bold mb-2">Otras Marcas</p>
+                  <p className="text-sm text-gray-500">Estándar</p>
+                </div>
+                
+                <div className="p-8 space-y-6">
+                  {[...Array(8)].map((_, i) => (
+                    <div key={i} className="flex items-center justify-center py-4">
+                      <div className="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center">
+                        <svg className="w-3.5 h-3.5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
             </div>
           </div>
         </div>
@@ -601,11 +807,11 @@ export default function HomeScreen() {
       <section className="w-full bg-[#F2F2F2] py-16 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-20 relative overflow-hidden" id="como-funciona">
         <div className="max-w-7xl mx-auto flex flex-col gap-12 relative z-10">
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#E63946] px-3 py-1 rounded-[2px] bg-white border-b border-[#E63946] w-fit">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#5b4fb8] px-3 py-1 rounded-[2px] bg-white border-b border-[#5b4fb8] w-fit">
               Protocolo Simple y Directo
             </span>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-black mt-3 leading-[0.96]">
-              CÓMO FUNCIONA<span className="text-[#E63946]">.</span>
+              CÓMO FUNCIONA<span className="text-[#5b4fb8]">.</span>
             </h2>
             <p className="font-body text-[#666] text-sm sm:text-base max-w-xl mt-1 leading-relaxed">
               Sin intermediarios confusos. Gestionamos tu pedido directamente desde el estudio mediante atención personal por WhatsApp.
@@ -613,13 +819,13 @@ export default function HomeScreen() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            <div className="bg-white p-7 sm:p-8 rounded-[2px] flex flex-col justify-between relative group border border-[#DDD] hover:border-[#E63946] transition-colors duration-200 shadow-sm">
+            <div className="bg-white p-7 sm:p-8 rounded-3xl flex flex-col justify-between relative group shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_30px_rgba(91,79,184,0.15)] transition-all duration-300">
               <div className="flex flex-col gap-6">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E63946]/40">
-                  <span className="font-display text-6xl font-bold leading-none text-[#E63946]">
+                <div className="flex items-center justify-between pb-3 border-b border-[#5b4fb8]/40">
+                  <span className="font-display text-6xl font-bold leading-none text-[#5b4fb8]">
                     01
                   </span>
-                  <div className="w-11 h-11 rounded-[2px] bg-[#F8F8F8] border border-[#DDD] flex items-center justify-center text-[#E63946]">
+                  <div className="w-11 h-11 rounded-xl bg-[#F8F8F8] border border-[#DDD] flex items-center justify-center text-[#5b4fb8]">
                     <span className="material-symbols-outlined text-[24px]">collections_bookmark</span>
                   </div>
                 </div>
@@ -637,13 +843,13 @@ export default function HomeScreen() {
               </div>
             </div>
 
-            <div className="bg-white p-7 sm:p-8 rounded-[2px] flex flex-col justify-between relative group border border-[#DDD] hover:border-[#E63946] transition-colors duration-200 shadow-sm">
+            <div className="bg-white p-7 sm:p-8 rounded-3xl flex flex-col justify-between relative group shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_30px_rgba(91,79,184,0.15)] transition-all duration-300">
               <div className="flex flex-col gap-6">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E63946]/40">
-                  <span className="font-display text-6xl font-bold leading-none text-[#E63946]">
+                <div className="flex items-center justify-between pb-3 border-b border-[#5b4fb8]/40">
+                  <span className="font-display text-6xl font-bold leading-none text-[#5b4fb8]">
                     02
                   </span>
-                  <div className="w-11 h-11 rounded-[2px] bg-[#F8F8F8] border border-[#DDD] flex items-center justify-center text-[#E63946]">
+                  <div className="w-11 h-11 rounded-xl bg-[#F8F8F8] border border-[#DDD] flex items-center justify-center text-[#5b4fb8]">
                     <span className="material-symbols-outlined text-[24px]">shopping_cart_checkout</span>
                   </div>
                 </div>
@@ -661,13 +867,13 @@ export default function HomeScreen() {
               </div>
             </div>
 
-            <div className="bg-white p-7 sm:p-8 rounded-[2px] flex flex-col justify-between relative group border border-[#DDD] hover:border-[#E63946] transition-colors duration-200 shadow-sm">
+            <div className="bg-white p-7 sm:p-8 rounded-3xl flex flex-col justify-between relative group shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_30px_rgba(91,79,184,0.15)] transition-all duration-300">
               <div className="flex flex-col gap-6">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E63946]/40">
-                  <span className="font-display text-6xl font-bold leading-none text-[#E63946]">
+                <div className="flex items-center justify-between pb-3 border-b border-[#5b4fb8]/40">
+                  <span className="font-display text-6xl font-bold leading-none text-[#5b4fb8]">
                     03
                   </span>
-                  <div className="w-11 h-11 rounded-[2px] bg-[#F8F8F8] border border-[#DDD] flex items-center justify-center text-[#E63946]">
+                  <div className="w-11 h-11 rounded-xl bg-[#F8F8F8] border border-[#DDD] flex items-center justify-center text-[#5b4fb8]">
                     <span className="material-symbols-outlined text-[24px]">local_shipping</span>
                   </div>
                 </div>
@@ -680,7 +886,7 @@ export default function HomeScreen() {
                   </p>
                 </div>
               </div>
-              <div className="pt-5 mt-8 border-t border-[#DDD] text-[#E63946] text-xs font-bold uppercase tracking-wider">
+              <div className="pt-5 mt-8 border-t border-[#DDD] text-[#5b4fb8] text-xs font-bold uppercase tracking-wider">
                 Garantía 12-14 días en piel
               </div>
             </div>
@@ -694,11 +900,11 @@ export default function HomeScreen() {
       <section className="w-full bg-[#F2F2F2] py-16 sm:py-24 px-4 sm:px-6 lg:px-8 scroll-mt-20 relative overflow-hidden" id="pagos">
         <div className="max-w-7xl mx-auto flex flex-col gap-12 relative z-10">
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#E63946] px-3 py-1 rounded-[2px] bg-white border-b border-[#E63946] w-fit">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#5b4fb8] px-3 py-1 rounded-[2px] bg-white border-b border-[#5b4fb8] w-fit">
               Logística y Medios de Pago
             </span>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-black mt-3 leading-[0.96]">
-              ENTREGAS, RESERVA Y PAGOS<span className="text-[#E63946]">.</span>
+              ENTREGAS, RESERVA Y PAGOS<span className="text-[#5b4fb8]">.</span>
             </h2>
             <p className="font-body text-[#666] text-sm sm:text-base max-w-xl mt-1 leading-relaxed">
               Facilidad de entrega presencial en Lima Metropolitana y despachos diarios blindados a nivel nacional.
@@ -707,45 +913,47 @@ export default function HomeScreen() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
             <div className="lg:col-span-7 flex flex-col gap-6">
-              <div className="p-6 sm:p-8 rounded-[2px] bg-white flex flex-col justify-between gap-6 border border-[#DDD] hover:border-[#E63946]/50 transition-colors shadow-sm">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-[2px] bg-[#E63946] text-white shrink-0">
-                    <span className="material-symbols-outlined text-[26px]">train</span>
+              <div className="p-8 rounded-3xl bg-white flex flex-col gap-6 shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_30px_rgba(91,79,184,0.15)] transition-all duration-300">
+                <div className="flex items-start gap-5">
+                  <div className="p-4 rounded-2xl bg-[#5b4fb8] text-white shrink-0">
+                    <span className="material-symbols-outlined text-[32px]">train</span>
                   </div>
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-2.5 flex-wrap">
-                      <h3 className="font-display text-2xl font-bold uppercase text-black tracking-tight">
-                        Método A: Estación del Tren Eléctrico (Lima)
+                  <div className="flex flex-col gap-3 flex-1">
+                    <div className="flex items-start justify-between gap-3 flex-wrap">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold uppercase text-black tracking-tight">
+                        Estación del Tren Eléctrico
                       </h3>
-                      <span className="px-3 py-1 rounded-[2px] bg-[#E63946] text-white text-xs uppercase font-bold">
+                      <span className="px-4 py-1.5 rounded-full bg-[#5b4fb8] text-white text-xs uppercase font-bold whitespace-nowrap">
                         Envío Gratis
                       </span>
                     </div>
                     <p className="font-body text-[#666] text-sm leading-relaxed">
                       Entregas coordinadas en las estaciones principales de la Línea 1 (Gamarra, La Cultura, Angamos, Cabitos, Villa El Salvador y estaciones céntricas).
                     </p>
-                    <div className="flex items-center gap-2 mt-1 text-[#666] text-xs uppercase font-semibold">
-                      <span className="material-symbols-outlined text-[16px] text-[#E63946]">schedule</span>
-                      <span>{STUDIO_DATA.trenSchedule}</span>
+                    <div className="flex items-center gap-2 mt-1">
+                      <span className="material-symbols-outlined text-[18px] text-[#5b4fb8]">schedule</span>
+                      <span className="text-[#666] text-xs font-medium">{STUDIO_DATA.trenSchedule}</span>
                     </div>
                   </div>
                 </div>
-                <div className="p-4 rounded-[2px] bg-[#F8F8F8] text-[#666] text-xs border-l-2 border-[#E63946]">
-                  <span className="text-black font-semibold">Opciones de pago:</span> Puedes pagar por adelantado con Yape para asegurar tu pedido, o abonar el total al momento de recibir en la estación elegida.
+                <div className="p-4 rounded-xl bg-[#F8F8F8] border-l-4 border-[#5b4fb8]">
+                  <p className="text-[#666] text-xs leading-relaxed">
+                    <span className="text-black font-semibold">Opciones de pago:</span> Yape por adelantado para asegurar tu pedido, o pago en efectivo al momento de recibir en la estación elegida.
+                  </p>
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 rounded-[2px] bg-white flex flex-col justify-between gap-6 border border-[#DDD] hover:border-[#E63946]/50 transition-colors shadow-sm">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-[2px] bg-[#E63946] text-white shrink-0">
-                    <span className="material-symbols-outlined text-[26px]">local_shipping</span>
+              <div className="p-8 rounded-3xl bg-white flex flex-col gap-6 shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_30px_rgba(91,79,184,0.15)] transition-all duration-300">
+                <div className="flex items-start gap-5">
+                  <div className="p-4 rounded-2xl bg-[#5b4fb8] text-white shrink-0">
+                    <span className="material-symbols-outlined text-[32px]">local_shipping</span>
                   </div>
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-2.5 flex-wrap">
-                      <h3 className="font-display text-2xl font-bold uppercase text-black tracking-tight">
-                        Método B: Envíos por Shalom a todo el Perú
+                  <div className="flex flex-col gap-3 flex-1">
+                    <div className="flex items-start justify-between gap-3 flex-wrap">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold uppercase text-black tracking-tight">
+                        Envíos por Shalom
                       </h3>
-                      <span className="px-3 py-1 rounded-[2px] bg-[#E63946] text-white text-xs uppercase font-bold">
+                      <span className="px-4 py-1.5 rounded-full bg-[#5b4fb8] text-white text-xs uppercase font-bold whitespace-nowrap">
                         S/. 1.50 (1 tattoo) · Gratis (2+)
                       </span>
                     </div>
@@ -754,16 +962,18 @@ export default function HomeScreen() {
                     </p>
                   </div>
                 </div>
-                <div className="p-4 rounded-[2px] bg-[#F8F8F8] text-[#666] text-xs border-l-2 border-[#E63946]">
-                  <span className="text-black font-semibold">Opciones de pago:</span> Puedes pagar por adelantado con Yape (recomendado para asegurar envío rápido) o coordinar pago contra entrega con el repartidor.
+                <div className="p-4 rounded-xl bg-[#F8F8F8] border-l-4 border-[#5b4fb8]">
+                  <p className="text-[#666] text-xs leading-relaxed">
+                    <span className="text-black font-semibold">Opciones de pago:</span> Yape por adelantado (recomendado para asegurar envío rápido) o pago contra entrega con el repartidor.
+                  </p>
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-5 flex flex-col gap-6">
-              <div className="p-6 sm:p-8 rounded-[2px] bg-gradient-to-br from-[#722B85] to-[#520E5D] flex flex-col gap-6 border-2 border-[#A850C8]/30">
-                <div className="flex items-center gap-3">
-                  <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center shrink-0">
+              <div className="p-8 rounded-3xl bg-gradient-to-br from-[#722B85] to-[#520E5D] flex flex-col gap-6 shadow-[0_4px_20px_rgba(0,0,0,0.12)]">
+                <div className="flex items-center gap-4">
+                  <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shrink-0">
                     <img 
                       src="/assets/yape-logo.png"
                       alt="Yape"
@@ -780,35 +990,35 @@ export default function HomeScreen() {
                   </div>
                 </div>
 
-                <div className="bg-black/30 p-5 rounded-lg flex flex-col gap-3">
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[20px] text-white">smartphone</span>
+                <div className="bg-black/30 p-6 rounded-2xl flex flex-col gap-4">
+                  <div className="flex items-center gap-3">
+                    <span className="material-symbols-outlined text-[24px] text-white">smartphone</span>
                     <span className="text-white font-mono text-lg font-semibold">{STUDIO_DATA.yapeNumber}</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[20px] text-white">person</span>
+                  <div className="flex items-center gap-3">
+                    <span className="material-symbols-outlined text-[24px] text-white">person</span>
                     <span className="text-white text-sm">{STUDIO_DATA.yapeOwner}</span>
                   </div>
                 </div>
 
-                <div className="text-white/80 text-xs leading-relaxed">
-                  <p className="mb-2">
+                <div className="text-white/90 text-xs leading-relaxed space-y-3">
+                  <p>
                     <span className="font-bold text-white">Paso 1:</span> Agrega tus diseños al carrito y completa el formulario de pedido.
                   </p>
-                  <p className="mb-2">
+                  <p>
                     <span className="font-bold text-white">Paso 2:</span> Elige tu método de entrega (Tren o Shalom) y revisa el total.
                   </p>
-                  <p className="mb-2">
+                  <p>
                     <span className="font-bold text-white">Paso 3 (Opcional):</span> Si deseas asegurar tu pedido, realiza el Yape y adjunta la captura del comprobante.
                   </p>
-                  <p className="pt-2 border-t border-white/20">
+                  <p className="pt-3 border-t border-white/20">
                     <span className="font-bold text-white">También puedes:</span> Pagar en la entrega sin adelantar nada.
                   </p>
                 </div>
               </div>
 
-              <div className="p-5 rounded-[2px] bg-white border border-[#DDD] flex items-start gap-3 shadow-sm">
-                <span className="material-symbols-outlined text-[22px] text-[#E63946] shrink-0">verified</span>
+              <div className="p-6 rounded-3xl bg-white flex items-start gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.08)]">
+                <span className="material-symbols-outlined text-[24px] text-[#5b4fb8] shrink-0">verified</span>
                 <p className="text-[#666] text-xs leading-relaxed">
                   <span className="text-black font-semibold">Garantía de autenticidad:</span> Todos nuestros tatuajes son originales del estudio con tinta orgánica certificada. Duración promedio de 12-14 días visibles en piel.
                 </p>

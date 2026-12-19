@@ -22,7 +22,7 @@ export default function Toast({ message, isVisible, onClose, type = 'success' }:
 
   if (!isVisible) return null;
 
-  const bgColor = type === 'success' ? 'bg-[#16A34A]' : type === 'error' ? 'bg-[#E63946]' : 'bg-[#0C0C0E]';
+  const bgColor = type === 'success' ? 'bg-[#16A34A]' : type === 'error' ? 'bg-[#5b4fb8]' : 'bg-[#0C0C0E]';
   const icon = type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info';
 
   return (

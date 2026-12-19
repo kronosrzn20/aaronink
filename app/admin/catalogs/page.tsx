@@ -173,7 +173,7 @@ export default function CatalogsPage() {
         <div className="bg-white p-5 md:p-6 rounded-2xl custom-shadow border border-[#c5c6cd]/20">
           <div className="flex items-center justify-between mb-4">
             <div className="p-3 bg-red-100 rounded-xl">
-              <svg className="w-6 h-6 text-[#E63946]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-6 h-6 text-[#5b4fb8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
               </svg>
             </div>
@@ -244,13 +244,13 @@ export default function CatalogsPage() {
                 placeholder="Buscar catálogo..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-white pl-9 pr-4 py-2 border border-[#c5c6cd] rounded-xl text-xs font-medium text-[#091426] placeholder:text-[#45474c] outline-none focus:ring-2 focus:ring-[#E63946]"
+                className="w-full bg-white pl-9 pr-4 py-2 border border-[#c5c6cd] rounded-xl text-xs font-medium text-[#091426] placeholder:text-[#45474c] outline-none focus:ring-2 focus:ring-[#5b4fb8]"
               />
             </div>
             
             <button 
               onClick={openCreateModal}
-              className="px-4 py-2 bg-[#E63946] hover:bg-[#D62839] text-white rounded-xl font-bold text-xs uppercase tracking-wide transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
+              className="px-4 py-2 bg-[#5b4fb8] hover:bg-[#4a3f9a] text-white rounded-xl font-bold text-xs uppercase tracking-wide transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -290,8 +290,8 @@ export default function CatalogsPage() {
                 <tr>
                   <td colSpan={6} className="px-6 py-12 text-center">
                     <div className="flex flex-col items-center gap-3">
-                      <div className="w-12 h-12 bg-[#E63946]/10 rounded-xl flex items-center justify-center">
-                        <svg className="w-6 h-6 text-[#E63946]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <div className="w-12 h-12 bg-[#5b4fb8]/10 rounded-xl flex items-center justify-center">
+                        <svg className="w-6 h-6 text-[#5b4fb8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
                         </svg>
                       </div>
@@ -360,10 +360,10 @@ export default function CatalogsPage() {
                       <div className="flex items-center justify-end gap-2">
                         <button 
                           onClick={() => openEditModal(cat)}
-                          className="p-2 hover:bg-[#E63946]/10 rounded-lg transition-colors group"
+                          className="p-2 hover:bg-[#5b4fb8]/10 rounded-lg transition-colors group"
                           title="Editar"
                         >
-                          <svg className="w-5 h-5 text-[#45474c] group-hover:text-[#E63946]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <svg className="w-5 h-5 text-[#45474c] group-hover:text-[#5b4fb8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                           </svg>
                         </button>
@@ -389,8 +389,8 @@ export default function CatalogsPage() {
         <div className="md:hidden p-4 space-y-3">
           {filteredCatalogs.length === 0 ? (
             <div className="py-12 text-center">
-              <div className="w-12 h-12 bg-[#E63946]/10 rounded-xl flex items-center justify-center mx-auto mb-3">
-                <svg className="w-6 h-6 text-[#E63946]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-12 h-12 bg-[#5b4fb8]/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+                <svg className="w-6 h-6 text-[#5b4fb8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
                 </svg>
               </div>
@@ -442,7 +442,7 @@ export default function CatalogsPage() {
                 <div className="flex gap-2 pt-2 border-t border-[#c5c6cd]/20">
                   <button 
                     onClick={() => openEditModal(cat)}
-                    className="flex-1 px-3 py-2 text-[#E63946] hover:bg-[#E63946]/10 rounded-lg transition-colors text-sm font-medium"
+                    className="flex-1 px-3 py-2 text-[#5b4fb8] hover:bg-[#5b4fb8]/10 rounded-lg transition-colors text-sm font-medium"
                   >
                     Editar
                   </button>
@@ -496,7 +496,7 @@ export default function CatalogsPage() {
                         .trim();
                       setFormData({ ...formData, title, slug });
                     }}
-                    className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#E63946]"
+                    className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#5b4fb8]"
                     placeholder="Ej: Brazo Completo"
                   />
                 </div>
@@ -510,7 +510,7 @@ export default function CatalogsPage() {
                   type="text"
                   value={formData.subtitle}
                   onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })}
-                  className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#E63946]"
+                  className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#5b4fb8]"
                   placeholder="Descripción corta"
                 />
               </div>
@@ -523,7 +523,7 @@ export default function CatalogsPage() {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   rows={3}
-                  className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#E63946]"
+                  className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#5b4fb8]"
                   placeholder="Descripción completa del catálogo"
                 />
               </div>
@@ -535,7 +535,7 @@ export default function CatalogsPage() {
                 
                 <div className="flex gap-3 mb-3">
                   <label className="flex-1 cursor-pointer">
-                    <div className="px-4 py-2.5 bg-[#E63946] hover:bg-[#D62839] text-white rounded-xl font-bold text-sm uppercase tracking-wide transition-colors text-center flex items-center justify-center gap-2">
+                    <div className="px-4 py-2.5 bg-[#5b4fb8] hover:bg-[#4a3f9a] text-white rounded-xl font-bold text-sm uppercase tracking-wide transition-colors text-center flex items-center justify-center gap-2">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                       </svg>
@@ -576,7 +576,7 @@ export default function CatalogsPage() {
                     type="text"
                     value={formData.badge_label}
                     onChange={(e) => setFormData({ ...formData, badge_label: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#E63946]"
+                    className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#5b4fb8]"
                     placeholder="Ej: 20 Diseños"
                   />
                 </div>
@@ -589,7 +589,7 @@ export default function CatalogsPage() {
                     type="number"
                     value={formData.order_index}
                     onChange={(e) => setFormData({ ...formData, order_index: parseInt(e.target.value) })}
-                    className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#E63946]"
+                    className="w-full px-4 py-2.5 bg-white border border-[#c5c6cd] rounded-xl text-[#091426] text-sm font-medium outline-none focus:ring-2 focus:ring-[#5b4fb8]"
                   />
                 </div>
               </div>
@@ -600,7 +600,7 @@ export default function CatalogsPage() {
                   id="is_visible"
                   checked={formData.is_visible}
                   onChange={(e) => setFormData({ ...formData, is_visible: e.target.checked })}
-                  className="w-5 h-5 rounded bg-white border-[#c5c6cd] text-[#E63946] focus:ring-[#E63946]"
+                  className="w-5 h-5 rounded bg-white border-[#c5c6cd] text-[#5b4fb8] focus:ring-[#5b4fb8]"
                 />
                 <label htmlFor="is_visible" className="text-[#091426] text-sm font-semibold">
                   Visible en la web pública
@@ -617,7 +617,7 @@ export default function CatalogsPage() {
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 px-6 py-3 bg-[#E63946] hover:bg-[#D62839] text-white rounded-xl font-bold text-sm uppercase tracking-wide transition-colors"
+                  className="flex-1 px-6 py-3 bg-[#5b4fb8] hover:bg-[#4a3f9a] text-white rounded-xl font-bold text-sm uppercase tracking-wide transition-colors"
                 >
                   {editingCatalog ? 'Actualizar' : 'Crear'}
                 </button>

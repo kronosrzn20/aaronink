@@ -161,7 +161,7 @@ export default function MyOrdersScreen() {
           <div className="mb-6">
             <button
               onClick={() => setSelectedOrder(null)}
-              className="flex items-center gap-2 text-[#666] hover:text-[#E63946] transition-colors mb-4"
+              className="flex items-center gap-2 text-[#666] hover:text-[#5b4fb8] transition-colors mb-4"
               type="button"
             >
               <span className="material-symbols-outlined text-[20px]">arrow_back</span>
@@ -191,7 +191,7 @@ export default function MyOrdersScreen() {
               {/* Productos */}
               <div>
                 <h3 className="text-sm font-bold text-[#000] uppercase tracking-wide mb-3 flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[20px] text-[#E63946]">palette</span>
+                  <span className="material-symbols-outlined text-[20px] text-[#5b4fb8]">palette</span>
                   Productos
                 </h3>
                 <div className="space-y-2">
@@ -232,14 +232,14 @@ export default function MyOrdersScreen() {
                 </div>
                 <div className="pt-2 border-t border-[#E0E0E0] flex items-center justify-between">
                   <span className="text-[#000] font-bold text-base">Total</span>
-                  <span className="text-[#E63946] font-bold text-xl">S/. {order.total_amount?.toFixed(2) || '0.00'}</span>
+                  <span className="text-[#5b4fb8] font-bold text-xl">S/. {order.total_amount?.toFixed(2) || '0.00'}</span>
                 </div>
               </div>
 
               {/* Info de entrega */}
               <div>
                 <h3 className="text-sm font-bold text-[#000] uppercase tracking-wide mb-3 flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[20px] text-[#E63946]">local_shipping</span>
+                  <span className="material-symbols-outlined text-[20px] text-[#5b4fb8]">local_shipping</span>
                   Información de Entrega
                 </h3>
                 <div className="bg-[#F9F9F9] rounded-lg p-4 space-y-2">
@@ -306,7 +306,7 @@ export default function MyOrdersScreen() {
               {/* Botón eliminar */}
               <button
                 onClick={() => removeOrder(order.order_number)}
-                className="w-full text-[#999] hover:text-[#E63946] text-sm font-medium py-2 transition-colors flex items-center justify-center gap-2"
+                className="w-full text-[#999] hover:text-[#5b4fb8] text-sm font-medium py-2 transition-colors flex items-center justify-center gap-2"
                 type="button"
               >
                 <span className="material-symbols-outlined text-[18px]">delete</span>
@@ -327,7 +327,7 @@ export default function MyOrdersScreen() {
         <div className="mb-8">
           <button
             onClick={() => setActiveScreen('home')}
-            className="flex items-center gap-2 text-[#666] hover:text-[#E63946] transition-colors mb-4"
+            className="flex items-center gap-2 text-[#666] hover:text-[#5b4fb8] transition-colors mb-4"
             type="button"
           >
             <span className="material-symbols-outlined text-[20px]">arrow_back</span>
@@ -340,7 +340,7 @@ export default function MyOrdersScreen() {
         {/* Loading */}
         {loading && (
           <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-[#E63946] border-t-transparent"></div>
+            <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-[#5b4fb8] border-t-transparent"></div>
             <p className="text-[#666] mt-4">Cargando tus pedidos...</p>
           </div>
         )}
@@ -355,7 +355,7 @@ export default function MyOrdersScreen() {
             <p className="text-[#666] text-sm mb-6">Explora nuestros catálogos y realiza tu primer pedido</p>
             <button
               onClick={() => setActiveScreen('home')}
-              className="bg-[#E63946] hover:bg-[#D62839] text-white font-bold text-sm py-3 px-6 rounded-lg transition-colors"
+              className="bg-[#5b4fb8] hover:bg-[#4a3f9a] text-white font-bold text-sm py-3 px-6 rounded-lg transition-colors"
               type="button"
             >
               Ver catálogos
@@ -397,7 +397,7 @@ export default function MyOrdersScreen() {
                         </p>
                         <p className="text-[#000] font-bold text-xl">S/. {details.total_amount?.toFixed(2) || '0.00'}</p>
                       </div>
-                      <div className="flex items-center gap-2 text-[#E63946] font-medium text-sm">
+                      <div className="flex items-center gap-2 text-[#5b4fb8] font-medium text-sm">
                         <span>Ver detalles</span>
                         <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
                       </div>

@@ -15,21 +15,21 @@
   --color-inverse-on-surface: #050505;
   --color-outline: #7c7870;
   --color-outline-variant: #262523;
-  --color-surface-tint: #e63946;
-  --color-primary: #e63946;
+  --color-surface-tint: #5b4fb8;
+  --color-primary: #5b4fb8;
   --color-on-primary: #f4f1ea;
-  --color-primary-container: #e63946;
+  --color-primary-container: #5b4fb8;
   --color-on-primary-container: #f4f1ea;
-  --color-inverse-primary: #d62839;
-  --color-secondary: #e63946;
+  --color-inverse-primary: #4a3f9a;
+  --color-secondary: #5b4fb8;
   --color-on-secondary: #f4f1ea;
-  --color-secondary-container: #e63946;
+  --color-secondary-container: #5b4fb8;
   --color-on-secondary-container: #f4f1ea;
-  --color-tertiary: #e63946;
+  --color-tertiary: #5b4fb8;
   --color-on-tertiary: #f4f1ea;
-  --color-tertiary-container: #e63946;
+  --color-tertiary-container: #5b4fb8;
   --color-on-tertiary-container: #f4f1ea;
-  --color-error: #e63946;
+  --color-error: #5b4fb8;
   --color-on-error: #f4f1ea;
   --color-error-container: #5c141a;
   --color-on-error-container: #f4f1ea;
@@ -90,7 +90,7 @@
 
 .font-display {
   font-family: var(--font-oswald), 'Oswald', sans-serif;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.015em;
 }
 
@@ -320,10 +320,10 @@
 /* Marquee animation - infinite scroll */
 @keyframes marquee {
   0% {
-    transform: translateX(0%);
+    transform: translateX(-100%);
   }
   100% {
-    transform: translateX(-100%);
+    transform: translateX(0%);
   }
 }
 

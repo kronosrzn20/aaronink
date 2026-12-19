@@ -115,7 +115,7 @@ export default function CartDrawer() {
                   {/* Delete button */}
                   <button
                     onClick={() => removeFromCart(item.id)}
-                    className="text-[#999] hover:text-[#E63946] transition-colors flex-shrink-0"
+                    className="text-[#999] hover:text-[#5b4fb8] transition-colors flex-shrink-0"
                     aria-label="Eliminar"
                     type="button"
                   >

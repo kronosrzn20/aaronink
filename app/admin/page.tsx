@@ -45,7 +45,7 @@ export default async function AdminDashboard() {
       {/* Header Premium */}
       <div className="relative overflow-hidden rounded-2xl bg-white border border-[#c5c6cd]/20 custom-shadow p-8">
         <div className="relative">
-          <div className="inline-block px-3 py-1 bg-[#E63946]/10 rounded-full text-[#E63946] text-xs font-semibold uppercase tracking-wider mb-3">
+          <div className="inline-block px-3 py-1 bg-[#5b4fb8]/10 rounded-full text-[#5b4fb8] text-xs font-semibold uppercase tracking-wider mb-3">
             Panel de Control
           </div>
           <h1 className="text-4xl font-bold text-[#091426] mb-2">
@@ -106,7 +106,7 @@ export default async function AdminDashboard() {
         </div>
 
         {/* Total Diseños */}
-        <div className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#E63946] to-[#C01828] p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+        <div className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#5b4fb8] to-[#C01828] p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
           <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
           <div className="relative">
             <div className="flex items-center justify-between mb-4">
@@ -206,7 +206,7 @@ export default async function AdminDashboard() {
       {/* Quick Actions Premium */}
       <div className="bg-white border border-[#c5c6cd]/20 rounded-2xl custom-shadow p-8">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 bg-gradient-to-br from-[#E63946] to-[#C01828] rounded-xl flex items-center justify-center">
+          <div className="w-10 h-10 bg-gradient-to-br from-[#5b4fb8] to-[#C01828] rounded-xl flex items-center justify-center">
             <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
@@ -219,15 +219,15 @@ export default async function AdminDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <Link
             href="/admin/designs"
-            className="group relative overflow-hidden px-6 py-4 bg-gradient-to-br from-[#E63946]/20 to-[#C01828]/20 hover:from-[#E63946] hover:to-[#C01828] border border-[#E63946]/30 hover:border-[#E63946] rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-[#E63946]/20"
+            className="group relative overflow-hidden px-6 py-4 bg-gradient-to-br from-[#5b4fb8]/20 to-[#C01828]/20 hover:from-[#5b4fb8] hover:to-[#C01828] border border-[#5b4fb8]/30 hover:border-[#5b4fb8] rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-[#5b4fb8]/20"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-white/10 group-hover:bg-white/20 rounded-lg flex items-center justify-center transition-colors">
-                <svg className="w-5 h-5 text-[#E63946] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-[#5b4fb8] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                 </svg>
               </div>
-              <span className="text-[#E63946] group-hover:text-white font-semibold transition-colors">
+              <span className="text-[#5b4fb8] group-hover:text-white font-semibold transition-colors">
                 Nuevo Diseño
               </span>
             </div>
@@ -235,15 +235,15 @@ export default async function AdminDashboard() {
 
           <Link
             href="/admin/catalogs"
-            className="group relative overflow-hidden px-6 py-4 bg-gradient-to-br from-[#E63946]/20 to-[#C01828]/20 hover:from-[#E63946] hover:to-[#C01828] border border-[#E63946]/30 hover:border-[#E63946] rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-[#E63946]/20"
+            className="group relative overflow-hidden px-6 py-4 bg-gradient-to-br from-[#5b4fb8]/20 to-[#C01828]/20 hover:from-[#5b4fb8] hover:to-[#C01828] border border-[#5b4fb8]/30 hover:border-[#5b4fb8] rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-[#5b4fb8]/20"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-white/10 group-hover:bg-white/20 rounded-lg flex items-center justify-center transition-colors">
-                <svg className="w-5 h-5 text-[#E63946] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-[#5b4fb8] group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                 </svg>
               </div>
-              <span className="text-[#E63946] group-hover:text-white font-semibold transition-colors">
+              <span className="text-[#5b4fb8] group-hover:text-white font-semibold transition-colors">
                 Nuevo Catálogo
               </span>
             </div>

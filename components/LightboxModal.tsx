@@ -52,12 +52,12 @@ export default function LightboxModal({
       {/* Top bar */}
       <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-6 py-5">
         <div className="flex items-center gap-3">
-          <span className="text-sm font-bold text-[#E63946]">{current.code}</span>
+          <span className="text-sm font-bold text-[#5b4fb8]">{current.code}</span>
           <span className="text-sm font-semibold text-white">{current.title}</span>
         </div>
         <button
           onClick={onClose}
-          className="w-9 h-9 flex items-center justify-center text-white hover:text-[#E63946] transition-colors"
+          className="w-9 h-9 flex items-center justify-center text-white hover:text-[#5b4fb8] transition-colors"
           aria-label="Cerrar"
         >
           <span className="material-symbols-outlined text-[26px]">close</span>
@@ -70,7 +70,7 @@ export default function LightboxModal({
           e.stopPropagation();
           onNavigate((currentIndex - 1 + designs.length) % designs.length);
         }}
-        className="absolute left-6 w-10 h-10 flex items-center justify-center text-white hover:text-[#E63946] transition-colors"
+        className="absolute left-6 w-10 h-10 flex items-center justify-center text-white hover:text-[#5b4fb8] transition-colors"
         aria-label="Anterior"
       >
         <span className="material-symbols-outlined text-[32px]">chevron_left</span>
@@ -90,7 +90,7 @@ export default function LightboxModal({
         <div className="flex items-center gap-3 text-white text-xs">
           <span className="font-semibold">{current.dims}</span>
           <span className="text-gray-600">|</span>
-          <span className="text-[#E63946] font-semibold">{current.style}</span>
+          <span className="text-[#5b4fb8] font-semibold">{current.style}</span>
           <span className="text-gray-600">|</span>
           <span className="font-semibold">{current.duration}</span>
         </div>
@@ -102,7 +102,7 @@ export default function LightboxModal({
           e.stopPropagation();
           onNavigate((currentIndex + 1) % designs.length);
         }}
-        className="absolute right-6 w-10 h-10 flex items-center justify-center text-white hover:text-[#E63946] transition-colors"
+        className="absolute right-6 w-10 h-10 flex items-center justify-center text-white hover:text-[#5b4fb8] transition-colors"
         aria-label="Siguiente"
       >
         <span className="material-symbols-outlined text-[32px]">chevron_right</span>

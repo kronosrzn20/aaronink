@@ -69,8 +69,8 @@ export default function Header({ onNavigateSection }: HeaderProps) {
 
   return (
     <>
-      {/* Top Banner - Verde como OVLEM */}
-      <div className="fixed top-0 left-0 w-full z-50 bg-[#E53D48] text-white text-center py-2 text-xs font-semibold">
+      {/* Top Banner */}
+      <div className="fixed top-0 left-0 w-full z-50 bg-[#5b4fb8] text-white text-center py-2 text-xs font-semibold">
         Envíos a TODO el PERÚ
       </div>
 
@@ -132,6 +132,18 @@ export default function Header({ onNavigateSection }: HeaderProps) {
                 <img src="/whatsapp-icon.png" alt="WhatsApp" className="w-[16px] h-[16px]" />
               </a>
 
+              <a
+                className="w-10 h-10 rounded bg-[#000000] hover:bg-[#1a1a1a] text-white flex items-center justify-center transition-colors duration-200"
+                href="https://www.tiktok.com/@aron.tatoo?_r=1&_t=ZS-9CMPO4D2Pzg"
+                rel="noopener noreferrer"
+                target="_blank"
+                aria-label="Seguir en TikTok"
+              >
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+              </a>
+
               <button
                 aria-label="Ver Carrito"
                 className="relative w-10 h-10 rounded bg-[#1a1a1a] hover:bg-[#2a2a2a] text-white flex items-center justify-center transition-colors duration-200 cursor-pointer"
@@ -157,7 +169,7 @@ export default function Header({ onNavigateSection }: HeaderProps) {
                   <div className="relative w-10 rounded bg-[#1a1a1a] hover:bg-[#2a2a2a] text-white flex items-center justify-center transition-colors duration-200" style={{ height: '28px' }}>
                     <span className="material-symbols-outlined text-[20px]">receipt_long</span>
                     {orderCount > 0 && (
-                      <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-[#E63946] text-white text-[10px] font-bold flex items-center justify-center rounded-full">
+                      <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-[#5b4fb8] text-white text-[10px] font-bold flex items-center justify-center rounded-full">
                         {orderCount}
                       </span>
                     )}
@@ -231,7 +243,7 @@ export default function Header({ onNavigateSection }: HeaderProps) {
                 }}
                 className="text-sm font-medium text-white hover:text-[#16A34A] transition-colors duration-200 cursor-pointer whitespace-nowrap"
               >
-                Correcta aplicación
+                Proceso de aplicación
               </button>
               <button
                 onClick={() => {
@@ -240,13 +252,13 @@ export default function Header({ onNavigateSection }: HeaderProps) {
                 }}
                 className="text-sm font-medium text-white hover:text-[#16A34A] transition-colors duration-200 cursor-pointer whitespace-nowrap"
               >
-                Q&A
+                Preguntas frecuentes
               </button>
               <button
                 onClick={() => handleNavClick('pagos')}
                 className="text-sm font-medium text-white hover:text-[#16A34A] transition-colors duration-200 cursor-pointer whitespace-nowrap"
               >
-                Entregas y pagos
+                Pagos y envíos
               </button>
             </nav>
 
@@ -261,6 +273,18 @@ export default function Header({ onNavigateSection }: HeaderProps) {
               >
                 <img src="/whatsapp-icon.png" alt="WhatsApp" className="w-[16px] h-[16px]" />
                 <span>Consulta</span>
+              </a>
+
+              <a
+                className="w-10 h-10 rounded bg-[#000000] hover:bg-[#1a1a1a] text-white flex items-center justify-center transition-colors duration-200"
+                href="https://www.tiktok.com/@aron.tatoo?_r=1&_t=ZS-9CMPO4D2Pzg"
+                rel="noopener noreferrer"
+                target="_blank"
+                aria-label="Seguir en TikTok"
+              >
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
               </a>
 
               <button
@@ -288,7 +312,7 @@ export default function Header({ onNavigateSection }: HeaderProps) {
                   <div className="relative w-10 rounded bg-[#1a1a1a] hover:bg-[#2a2a2a] text-white flex items-center justify-center transition-colors duration-200" style={{ height: '28px' }}>
                     <span className="material-symbols-outlined text-[20px]">receipt_long</span>
                     {orderCount > 0 && (
-                      <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-[#E63946] text-white text-[10px] font-bold flex items-center justify-center rounded-full">
+                      <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 bg-[#5b4fb8] text-white text-[10px] font-bold flex items-center justify-center rounded-full">
                         {orderCount}
                       </span>
                     )}
@@ -300,7 +324,7 @@ export default function Header({ onNavigateSection }: HeaderProps) {
           </div>
         </div>
 
-        {/* Mobile Bottom Nav - Horizontal Scroll like OVLEM */}
+        {/* Mobile Bottom Nav - Horizontal Scroll */}
         <div className="lg:hidden border-t border-[#222] overflow-x-auto scrollbar-hide">
           <nav className="flex items-center gap-0 px-4 min-w-max">
             <button
@@ -322,7 +346,7 @@ export default function Header({ onNavigateSection }: HeaderProps) {
               }}
               className="text-sm font-medium text-white hover:text-[#16A34A] py-3 px-4 transition-colors duration-200 cursor-pointer whitespace-nowrap border-b-2 border-transparent hover:border-[#16A34A]"
             >
-              Q&A
+              Dudas frecuentes
             </button>
             <button
               onClick={() => {
@@ -395,7 +419,7 @@ export default function Header({ onNavigateSection }: HeaderProps) {
             }}
             className="text-sm font-medium text-white hover:text-[#16A34A] py-3 px-4 transition-colors duration-200 cursor-pointer text-left border-b border-[#222]"
           >
-            Q&A
+            Dudas frecuentes
           </button>
           <button
             onClick={() => {

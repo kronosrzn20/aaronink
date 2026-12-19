@@ -287,7 +287,7 @@ export default function CheckoutScreen() {
                           <div className="flex gap-4">
                             <button
                               onClick={() => removeFromCart(item.id)}
-                              className="text-[#999] hover:text-[#E63946] transition-colors"
+                              className="text-[#999] hover:text-[#5b4fb8] transition-colors"
                               aria-label="Eliminar"
                               type="button"
                             >
@@ -347,7 +347,7 @@ export default function CheckoutScreen() {
                           <div className="col-span-5 flex items-center gap-3">
                             <button
                               onClick={() => removeFromCart(item.id)}
-                              className="text-[#999] hover:text-[#E63946] transition-colors flex-shrink-0"
+                              className="text-[#999] hover:text-[#5b4fb8] transition-colors flex-shrink-0"
                               aria-label="Eliminar"
                               type="button"
                             >
@@ -662,7 +662,7 @@ export default function CheckoutScreen() {
                 
                 {/* Shipping info message */}
                 {deliveryMode === 'shalom' && totalItems < 2 && (
-                  <div className="text-xs text-[#E63946] bg-red-50 border border-red-200 rounded p-3 mt-4">
+                  <div className="text-xs text-[#5b4fb8] bg-red-50 border border-red-200 rounded p-3 mt-4">
                     ⚠️ <strong>Envío por Shalom requiere mínimo 2 tatuajes.</strong> Por favor agrega más productos o elige "Estación del Tren".
                   </div>
                 )}

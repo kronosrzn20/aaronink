@@ -67,7 +67,7 @@ function MainApp() {
     return (
       <div className="min-h-screen bg-[#050505] text-[#F4F1EA] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 border-4 border-[#E63946] border-t-transparent rounded-full animate-spin" />
+          <div className="w-12 h-12 border-4 border-[#5b4fb8] border-t-transparent rounded-full animate-spin" />
           <span className="text-[#A6A29A] text-sm">Cargando...</span>
         </div>
       </div>
@@ -77,7 +77,7 @@ function MainApp() {
   // Si hay datos de orden, mostrar OrderViewScreen
   if (orderViewData) {
     return (
-      <div className="min-h-screen bg-[#050505] text-[#F4F1EA] flex flex-col justify-between selection:bg-[#E63946] selection:text-[#F4F1EA]">
+      <div className="min-h-screen bg-[#050505] text-[#F4F1EA] flex flex-col justify-between selection:bg-[#5b4fb8] selection:text-[#F4F1EA]">
         <Header />
         <main className="w-full flex-1 pt-24">
           <OrderViewScreen orderData={orderViewData} />
@@ -88,7 +88,7 @@ function MainApp() {
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] text-[#F4F1EA] flex flex-col justify-between selection:bg-[#E63946] selection:text-[#F4F1EA]">
+    <div className="min-h-screen bg-[#050505] text-[#F4F1EA] flex flex-col justify-between selection:bg-[#5b4fb8] selection:text-[#F4F1EA]">
       <Header />
 
       {/* Dynamic Screen Content */}

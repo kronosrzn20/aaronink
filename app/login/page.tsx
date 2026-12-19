@@ -87,7 +87,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="tu@email.com"
-                  className="w-full pl-12 pr-4 py-4 border-2 border-[#e5e7eb] rounded-xl text-base font-semibold text-[#091426] placeholder-[#9ca3af] focus:ring-2 focus:ring-[#E63946] focus:border-[#E63946] outline-none transition-all"
+                  className="w-full pl-12 pr-4 py-4 border-2 border-[#e5e7eb] rounded-xl text-base font-semibold text-[#091426] placeholder-[#9ca3af] focus:ring-2 focus:ring-[#5b4fb8] focus:border-[#5b4fb8] outline-none transition-all"
                 />
               </div>
             </div>
@@ -107,7 +107,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-12 pr-4 py-4 border-2 border-[#e5e7eb] rounded-xl text-base font-semibold text-[#091426] focus:ring-2 focus:ring-[#E63946] focus:border-[#E63946] outline-none transition-all"
+                  className="w-full pl-12 pr-4 py-4 border-2 border-[#e5e7eb] rounded-xl text-base font-semibold text-[#091426] focus:ring-2 focus:ring-[#5b4fb8] focus:border-[#5b4fb8] outline-none transition-all"
                 />
               </div>
             </div>
@@ -126,7 +126,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#E63946] hover:bg-[#D62839] text-white font-black py-5 rounded-xl transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-base shadow-xl hover:shadow-2xl"
+              className="w-full bg-[#5b4fb8] hover:bg-[#4a3f9a] text-white font-black py-5 rounded-xl transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider text-base shadow-xl hover:shadow-2xl"
             >
               {loading ? 'Iniciando Sesión...' : 'Iniciar Sesión'}
             </button>

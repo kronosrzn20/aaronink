@@ -52,12 +52,12 @@ export default function MyOrdersBanner() {
     <div className="fixed bottom-24 md:bottom-6 right-4 md:right-6 z-40 animate-slide-up">
       <button
         onClick={() => setActiveScreen('my-orders')}
-        className="group bg-gradient-to-r from-[#E63946] to-[#D62839] text-white px-4 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-3 hover:scale-105"
+        className="group bg-gradient-to-r from-[#5b4fb8] to-[#4a3f9a] text-white px-4 py-3 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-3 hover:scale-105"
         type="button"
       >
         <div className="relative">
           <span className="material-symbols-outlined text-[24px]">shopping_bag</span>
-          <span className="absolute -top-1 -right-1 bg-white text-[#E63946] text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">
+          <span className="absolute -top-1 -right-1 bg-white text-[#5b4fb8] text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">
             {orderCount}
           </span>
         </div>

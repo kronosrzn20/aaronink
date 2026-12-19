@@ -91,7 +91,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       setToastVisible(true);
       return [...prev, { ...item, quantity: item.quantity || 1 }];
     });
-    // Abrir el drawer automáticamente como en OVLEM
+    // Abrir el drawer automáticamente
     setIsDrawerOpen(true);
   };
 

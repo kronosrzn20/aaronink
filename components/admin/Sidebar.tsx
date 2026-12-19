@@ -66,7 +66,7 @@ export default function Sidebar() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="lg:hidden fixed top-4 left-4 z-50 p-3 bg-[#E63946] text-white rounded-xl shadow-lg"
+          className="lg:hidden fixed top-4 left-4 z-50 p-3 bg-[#5b4fb8] text-white rounded-xl shadow-lg"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
@@ -85,19 +85,19 @@ export default function Sidebar() {
       {/* Sidebar - Solid professional design like LendClear */}
       <aside
         className={`
-        w-64 bg-[#E63946] fixed left-0 top-0 z-50 
-        border-r border-[#D62839]/50 shadow-xl
+        w-64 bg-[#5b4fb8] fixed left-0 top-0 z-50 
+        border-r border-[#4a3f9a]/50 shadow-xl
         transition-transform duration-300 ease-in-out
         ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         h-screen flex flex-col
       `}
       >
         {/* Logo Header */}
-        <div className="p-4 md:p-6 pb-3 md:pb-4 flex-shrink-0 border-b border-[#D62839]/30">
+        <div className="p-4 md:p-6 pb-3 md:pb-4 flex-shrink-0 border-b border-[#4a3f9a]/30">
           {/* Botón cerrar SOLO en móvil - Arriba a la derecha */}
           <button
             onClick={() => setIsOpen(false)}
-            className="lg:hidden absolute top-4 right-4 p-2 bg-[#D62839]/50 rounded-lg text-white hover:bg-[#D62839] transition-colors z-50"
+            className="lg:hidden absolute top-4 right-4 p-2 bg-[#4a3f9a]/50 rounded-lg text-white hover:bg-[#4a3f9a] transition-colors z-50"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -128,9 +128,9 @@ export default function Sidebar() {
 
           {/* User Profile */}
           {session?.user && (
-            <div className="mt-3 md:mt-4 p-2.5 md:p-3 bg-[#D62839]/30 rounded-xl border border-white/20">
+            <div className="mt-3 md:mt-4 p-2.5 md:p-3 bg-[#4a3f9a]/30 rounded-xl border border-white/20">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 md:w-10 md:h-10 bg-white rounded-full flex items-center justify-center text-[#E63946] font-black text-xs md:text-sm flex-shrink-0">
+                <div className="w-8 h-8 md:w-10 md:h-10 bg-white rounded-full flex items-center justify-center text-[#5b4fb8] font-black text-xs md:text-sm flex-shrink-0">
                   {session.user.name?.charAt(0).toUpperCase() || 'A'}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -165,8 +165,8 @@ export default function Sidebar() {
                   onClick={() => setIsOpen(false)}
                   className={`w-full flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2.5 md:py-3 rounded-xl md:rounded-2xl text-[10px] md:text-xs font-black uppercase tracking-wider transition-all duration-200 ${
                     isActive
-                      ? 'bg-[#D62839]/50 text-white shadow-inner border border-white/25'
-                      : 'text-white/70 hover:bg-[#D62839]/30 hover:text-white'
+                      ? 'bg-[#4a3f9a]/50 text-white shadow-inner border border-white/25'
+                      : 'text-white/70 hover:bg-[#4a3f9a]/30 hover:text-white'
                   }`}
                 >
                   <span className="flex-shrink-0">{item.icon}</span>
@@ -178,7 +178,7 @@ export default function Sidebar() {
             {/* Botón Cerrar Sesión como item del menú */}
             <button
               onClick={() => signOut({ callbackUrl: '/login' })}
-              className="w-full flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2.5 md:py-3 rounded-xl md:rounded-2xl text-[10px] md:text-xs font-black uppercase tracking-wider transition-all duration-200 text-white/70 hover:bg-[#D62839]/30 hover:text-white mt-2"
+              className="w-full flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2.5 md:py-3 rounded-xl md:rounded-2xl text-[10px] md:text-xs font-black uppercase tracking-wider transition-all duration-200 text-white/70 hover:bg-[#4a3f9a]/30 hover:text-white mt-2"
             >
               <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path

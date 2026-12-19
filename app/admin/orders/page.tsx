@@ -296,7 +296,7 @@ export default function OrdersPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar por nº de orden o cliente..."
-                className="pl-10 pr-10 py-2 border border-[#c5c6cd]/30 rounded-lg text-sm text-[#091426] placeholder:text-[#999] focus:outline-none focus:border-[#E63946] w-full md:w-80"
+                className="pl-10 pr-10 py-2 border border-[#c5c6cd]/30 rounded-lg text-sm text-[#091426] placeholder:text-[#999] focus:outline-none focus:border-[#5b4fb8] w-full md:w-80"
               />
               <svg className="w-5 h-5 text-[#45474c] absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -304,7 +304,7 @@ export default function OrdersPage() {
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-2.5 text-[#45474c] hover:text-[#E63946] transition-colors"
+                  className="absolute right-3 top-2.5 text-[#45474c] hover:text-[#5b4fb8] transition-colors"
                   title="Limpiar búsqueda"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -385,10 +385,10 @@ export default function OrdersPage() {
                       <div className="flex items-center justify-end gap-2">
                         <button 
                           onClick={() => handleViewOrder(order)}
-                          className="p-2 hover:bg-[#E63946]/10 rounded-lg transition-colors group"
+                          className="p-2 hover:bg-[#5b4fb8]/10 rounded-lg transition-colors group"
                           title="Ver detalles"
                         >
-                          <svg className="w-5 h-5 text-[#45474c] group-hover:text-[#E63946]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <svg className="w-5 h-5 text-[#45474c] group-hover:text-[#5b4fb8]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                           </svg>
@@ -455,7 +455,7 @@ export default function OrdersPage() {
                   <span className="font-bold text-lg text-[#091426]">S/. {order.total_amount.toFixed(2)}</span>
                   <button
                     onClick={() => handleViewOrder(order)}
-                    className="px-4 py-2 bg-[#E63946] text-white text-sm font-semibold rounded hover:bg-[#D62839] transition-colors"
+                    className="px-4 py-2 bg-[#5b4fb8] text-white text-sm font-semibold rounded hover:bg-[#4a3f9a] transition-colors"
                   >
                     Ver
                   </button>
@@ -497,7 +497,7 @@ export default function OrdersPage() {
                       <div key={index} className="flex items-center gap-4 p-3 bg-[#f8f9ff] rounded-lg border border-[#c5c6cd]/20">
                         <button
                           onClick={() => setLightboxImage(item.design_image)}
-                          className="w-16 h-16 flex-shrink-0 bg-white rounded overflow-hidden hover:ring-2 hover:ring-[#E63946] transition-all cursor-zoom-in relative group"
+                          className="w-16 h-16 flex-shrink-0 bg-white rounded overflow-hidden hover:ring-2 hover:ring-[#5b4fb8] transition-all cursor-zoom-in relative group"
                           title="Click para ver en grande"
                         >
                           {item.design_image ? (
@@ -531,7 +531,7 @@ export default function OrdersPage() {
                         </div>
                         <div className="text-right">
                           <p className="text-xs text-[#45474c]">Subtotal</p>
-                          <p className="text-lg font-bold text-[#E63946]">
+                          <p className="text-lg font-bold text-[#5b4fb8]">
                             S/. {(item.quantity * item.price_at_purchase).toFixed(2)}
                           </p>
                         </div>
@@ -624,7 +624,7 @@ export default function OrdersPage() {
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#45474c]">Total:</span>
-                    <span className="font-bold text-lg text-[#E63946]">S/. {selectedOrder.total_amount.toFixed(2)}</span>
+                    <span className="font-bold text-lg text-[#5b4fb8]">S/. {selectedOrder.total_amount.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-[#45474c]">Estado:</span>
