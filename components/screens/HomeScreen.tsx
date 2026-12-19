@@ -182,14 +182,14 @@ export default function HomeScreen() {
         {/* Navigation Arrows */}
         <button
           onClick={prevSlide}
-          className="absolute left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 flex items-center justify-center bg-black/40 hover:bg-[#5b4fb8] backdrop-blur-sm rounded-full text-white transition-all duration-200"
+          className="absolute left-4 bottom-20 z-30 w-10 h-10 flex items-center justify-center bg-black/40 hover:bg-[#5b4fb8] backdrop-blur-sm rounded-full text-white transition-all duration-200 sm:left-6 sm:top-1/2 sm:-translate-y-1/2 sm:bottom-auto"
           aria-label="Slide anterior"
         >
           <span className="material-symbols-outlined text-[24px]">chevron_left</span>
         </button>
         <button
           onClick={nextSlide}
-          className="absolute right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 flex items-center justify-center bg-black/40 hover:bg-[#5b4fb8] backdrop-blur-sm rounded-full text-white transition-all duration-200"
+          className="absolute right-4 bottom-20 z-30 w-10 h-10 flex items-center justify-center bg-black/40 hover:bg-[#5b4fb8] backdrop-blur-sm rounded-full text-white transition-all duration-200 sm:right-6 sm:top-1/2 sm:-translate-y-1/2 sm:bottom-auto"
           aria-label="Siguiente slide"
         >
           <span className="material-symbols-outlined text-[24px]">chevron_right</span>
